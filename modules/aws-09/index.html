@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-09 · Billing, Pricing & Support</title>
+  <meta name="description" content="CLF-C02: AWS pricing models, cost tools, consolidated billing, Organizations and support plans.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-09" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-09 · Domain 4 · Billing and support</div>
+        <h1>Billing, Pricing & Support</h1>
+        <p class="lead">This domain is 12% of the exam. Know the four pricing ideas, the main cost tools, how consolidated billing works, and which support plan includes which features.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 4</span>
+          <span class="badge">Reading: ~30 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#pricing-models">Pricing models</a></li>
+          <li><a href="#cost-tools">Cost tools</a></li>
+          <li><a href="#organizations-billing">Organizations and billing</a></li>
+          <li><a href="#support-plans">Support plans</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="pricing-models">
+        <h2>1. Pricing models</h2>
+
+        <p>AWS uses <a class="term" href="../../glossary.html#pay-as-you-go" data-def="A pricing model where you pay only for the resources you use, with no long-term contract.">pay-as-you-go</a> pricing. You pay for compute, storage and data transfer, and you can lower cost by committing, by using more, or by choosing the right option for the workload.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th>How it saves money</th><th>Best for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>On-Demand</strong></td><td>No commitment; pay by the second or hour</td><td>Short, unpredictable or testing workloads</td></tr>
+              <tr><td><strong>Reserved Instances</strong></td><td>Up to about 72% off for a 1- or 3-year commitment</td><td>Steady, predictable EC2 or RDS usage</td></tr>
+              <tr><td><strong>Savings Plans</strong></td><td>Commit to a spend amount for 1 or 3 years</td><td>Flexible compute usage across instance families and Regions</td></tr>
+              <tr><td><strong>Spot Instances</strong></td><td>Up to about 90% off, but can be interrupted</td><td>Fault-tolerant batch, rendering, CI jobs</td></tr>
+              <tr><td><strong>Dedicated Hosts</strong></td><td>Pay for a physical host; helps with licensing and compliance</td><td>Bring-your-own-license and strict isolation</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>What drives the bill</h3>
+        <ul>
+          <li><strong>Compute</strong>: instance hours or seconds, function requests and duration, container resources.</li>
+          <li><strong>Storage</strong>: GB-month, plus requests and retrieval fees for some classes.</li>
+          <li><strong>Data transfer</strong>: inbound is usually free; outbound to the internet is charged. Cross-AZ traffic and NAT Gateway processing can add cost.</li>
+          <li><strong>Idle resources</strong>: unattached EBS volumes, idle Elastic IPs and unused load balancers still cost money.</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-title">TCO and right-sizing</div>
+          <p><a class="term" href="../../glossary.html#tco" data-def="Total Cost of Ownership: the full cost of a system, including hardware, operations, power and people.">TCO</a> compares the full cost of on-premises versus AWS, including people and facilities. <a class="term" href="../../glossary.html#right-sizing" data-def="Choosing the instance size and type that matches the workload without over-provisioning.">Right-sizing</a> means choosing the smallest resource that meets the need.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Spot</strong> is cheapest but can be interrupted; it is not for critical, stateful workloads.</li>
+            <li><strong>Reserved Instances</strong> are a commitment; they are not flexible across all services.</li>
+            <li><strong>Savings Plans</strong> are more flexible than Reserved Instances for compute.</li>
+            <li>Inbound data transfer is usually free; outbound is not.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#pay-as-you-go">Pay-as-you-go</a>
+          <a class="chip" href="../../glossary.html#reserved-instances">Reserved Instance</a>
+          <a class="chip" href="../../glossary.html#savings-plans">Savings Plans</a>
+          <a class="chip" href="../../glossary.html#spot-instances">Spot Instance</a>
+          <a class="chip" href="../../glossary.html#tco">TCO</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="cost-tools">
+        <h2>2. Cost tools</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Tool</th><th>What it does</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#cost-explorer" data-def="AWS Cost Explorer: visualizes past cost and usage and forecasts future spend.">AWS Cost Explorer</a></strong></td><td>Visualise, filter and forecast cost and usage</td><td>Also shows Savings Plans and Reserved Instance recommendations.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#aws-budgets" data-def="AWS Budgets: sets cost, usage or reservation budgets and sends alerts.">AWS Budgets</a></strong></td><td>Set budgets and alerts</td><td>Alerts when actual or forecast spend exceeds a threshold.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cost-and-usage-report" data-def="AWS Cost and Usage Report: the most detailed billing data, delivered to S3.">Cost and Usage Report</a></strong></td><td>Detailed line-item billing data</td><td>Most granular report; delivered to S3 for analysis.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cost-allocation-tags" data-def="Tags used to assign AWS costs to teams, projects or environments.">Cost allocation tags</a></strong></td><td>Attribute cost to teams or projects</td><td>Activate tags in the Billing console to use them in reports.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#pricing-calculator" data-def="AWS Pricing Calculator: estimates the cost of an AWS architecture before you build it.">AWS Pricing Calculator</a></strong></td><td>Estimate cost before deployment</td><td>Use for new architecture estimates, not actual spend.</td></tr>
+              <tr><td><strong>Trusted Advisor</strong></td><td>Cost optimisation recommendations</td><td>Checks idle resources and other best practices.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#compute-optimizer" data-def="AWS Compute Optimizer: recommends right-sized compute resources.">Compute Optimizer</a></strong></td><td>Right-sizing recommendations</td><td>Analyses utilisation and recommends instance types.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cost-anomaly-detection" data-def="A feature that detects unusual cost increases and alerts you.">Cost Anomaly Detection</a></strong></td><td>Finds unexpected spend</td><td>Uses machine learning to alert on anomalies.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Which tool when?</div>
+          <p><strong>Before</strong> you build: Pricing Calculator. <strong>During</strong> operations: Cost Explorer, Budgets and Cost Anomaly Detection. <strong>For detailed analysis</strong>: Cost and Usage Report plus cost allocation tags.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Cost Explorer</strong> shows and forecasts spend; <strong>Pricing Calculator</strong> estimates a future architecture.</li>
+            <li><strong>Budgets</strong> alerts; it does not automatically stop resources unless you configure an action.</li>
+            <li><strong>Cost and Usage Report</strong> is the most detailed, not the easiest dashboard.</li>
+            <li>Tags must be activated as cost allocation tags before they appear in cost reports.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="organizations-billing">
+        <h2>3. Organizations and billing</h2>
+
+        <p><a class="term" href="../../glossary.html#organizations" data-def="AWS Organizations: centrally manage multiple AWS accounts.">AWS Organizations</a> lets you manage many AWS accounts from one place. The management account (payer account) pays the bill for member accounts.</p>
+
+        <h3>Consolidated billing</h3>
+        <ul>
+          <li>One bill for all accounts in the organization.</li>
+          <li>Usage from all accounts is combined for <strong>volume discounts</strong>.</li>
+          <li>Shared Reserved Instances and Savings Plans benefits can apply across accounts.</li>
+          <li>There is no extra charge for consolidated billing.</li>
+          <li>The management account can see costs, but member accounts can be restricted from seeing each other's data.</li>
+        </ul>
+
+        <p><a class="term" href="../../glossary.html#organizational-unit" data-def="An organizational unit (OU) groups accounts in AWS Organizations for policy application.">Organizational units (OUs)</a> group accounts so you can apply policies. <a class="term" href="../../glossary.html#scp" data-def="Service control policy: sets the maximum permissions for accounts in Organizations.">SCPs</a> set maximum permissions; they do not grant permissions.</p>
+
+        <h3>Visual: support plan ladder</h3>
+        <svg viewBox="0 0 760 280" role="img" aria-label="AWS support plans from Basic to Enterprise" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <rect x="24" y="220" width="136" height="34" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="92" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Basic</text>
+          <rect x="176" y="184" width="136" height="70" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="244" y="210" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Developer</text>
+          <text x="244" y="228" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">business hours email</text>
+          <rect x="328" y="140" width="136" height="114" rx="6" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="396" y="166" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--amber)">Business</text>
+          <text x="396" y="184" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">24/7 phone, chat, email</text>
+          <text x="396" y="200" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">faster production response</text>
+          <rect x="480" y="96" width="136" height="158" rx="6" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="548" y="122" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--blue)">Enterprise On-Ramp</text>
+          <text x="548" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">pooled TAM</text>
+          <text x="548" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">30-minute critical</text>
+          <rect x="632" y="52" width="104" height="202" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="684" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--green)">Enterprise</text>
+          <text x="684" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">designated TAM</text>
+          <text x="684" y="112" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">15-minute critical</text>
+          <text x="684" y="128" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">concierge</text>
+          <text x="24" y="30" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">Support plans: more response, more features, higher cost</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Consolidated billing</strong> combines usage for discounts; it does not merge accounts into one identity.</li>
+            <li><strong>SCPs</strong> limit maximum permissions; they do not grant access.</li>
+            <li>The <strong>management account</strong> pays the bill; member accounts still have their own resources.</li>
+            <li>Organizations is for account governance, not for creating IAM users.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="support-plans">
+        <h2>4. Support plans</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Plan</th><th>Support channel</th><th>Key features</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Basic</strong></td><td>Account and billing support, docs, forums</td><td>Free; AWS Health; core Trusted Advisor checks; no technical support.</td></tr>
+              <tr><td><strong>Developer</strong></td><td>Business-hours email</td><td>Technical guidance; good for development and testing.</td></tr>
+              <tr><td><strong>Business</strong></td><td>24/7 phone, chat and email</td><td>Faster response for production issues; full Trusted Advisor checks; support API.</td></tr>
+              <tr><td><strong>Enterprise On-Ramp</strong></td><td>24/7</td><td>Pooled Technical Account Manager; faster critical response; operations support.</td></tr>
+              <tr><td><strong>Enterprise</strong></td><td>24/7</td><td>Designated TAM, concierge, fastest critical response, proactive reviews.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A <a class="term" href="../../glossary.html#technical-account-manager" data-def="A named AWS advisor who provides proactive guidance and advocacy for Enterprise customers.">Technical Account Manager (TAM)</a> provides proactive guidance. Enterprise includes a designated TAM; Enterprise On-Ramp includes a pooled TAM. <a class="term" href="../../glossary.html#support-concierge" data-def="A billing and account support team available on Enterprise support.">Support Concierge</a> helps with billing and account questions.</p>
+
+        <div class="callout note">
+          <div class="callout-title">Response times change</div>
+          <p>Exact response-time targets can change. For the exam, remember the order: Basic < Developer < Business < Enterprise On-Ramp < Enterprise. Higher plans add faster response, more Trusted Advisor checks and more proactive help.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Basic</strong> does not include technical support.</li>
+            <li><strong>Developer</strong> is business-hours email, not 24/7 phone support.</li>
+            <li><strong>Business</strong> is the first plan with 24/7 phone, chat and email.</li>
+            <li><strong>Enterprise</strong> includes a designated TAM; On-Ramp includes a pooled TAM.</li>
+            <li>Trusted Advisor has only core checks on Basic and Developer.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-09</h3>
+        <ul>
+          <li><strong>On-Demand</strong> = flexible; <strong>Reserved</strong> = commitment discount; <strong>Spot</strong> = cheapest but interruptible.</li>
+          <li><strong>Savings Plans</strong> are flexible compute commitments.</li>
+          <li><strong>Cost Explorer</strong> visualises and forecasts; <strong>Budgets</strong> alerts; <strong>Pricing Calculator</strong> estimates.</li>
+          <li><strong>Consolidated billing</strong> gives one bill and volume discounts.</li>
+          <li><strong>Organizations</strong> manages accounts; <strong>SCPs</strong> set maximum permissions.</li>
+          <li><strong>Basic</strong> = free, no technical support; <strong>Business</strong> = 24/7 technical support.</li>
+          <li><strong>Enterprise</strong> = designated TAM and fastest response.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not use Spot for a critical database that cannot be interrupted.</li>
+            <li>Do not use the Pricing Calculator to see last month's actual bill; use Cost Explorer.</li>
+            <li>Do not say SCPs grant permissions; they only limit them.</li>
+            <li>Do not say Basic support includes 24/7 technical phone support.</li>
+            <li>Do not forget data transfer out and idle resources when estimating cost.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can choose On-Demand, Reserved, Savings Plans or Spot.</span></li>
+          <li><span class="box">✓</span><span>I know what drives compute, storage and data transfer cost.</span></li>
+          <li><span class="box">✓</span><span>I can match Cost Explorer, Budgets, CUR and Pricing Calculator.</span></li>
+          <li><span class="box">✓</span><span>I can explain consolidated billing and volume discounts.</span></li>
+          <li><span class="box">✓</span><span>I know the support plan order and key differences.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: budget and cost review</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 20 minutes · no resources needed</div>
+          <ol class="mb-0">
+            <li>Open Billing and Cost Management and review the current month by service.</li>
+            <li>Create a monthly cost budget with an alert at 50% and 80% of a small amount.</li>
+            <li>Open Cost Explorer and group cost by service for the last 30 days.</li>
+            <li>Activate a cost allocation tag and add it to one test resource.</li>
+            <li>Use the Pricing Calculator to estimate one t3.micro instance for 730 hours.</li>
+            <li>Delete the budget if you no longer need it.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>Separate "estimate before build" (Pricing Calculator) from "understand actual spend" (Cost Explorer/CUR) from "alert me" (Budgets). That one distinction answers many questions.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-09 · Billing, Pricing & Support · Domain 4. Next: AWS-10 Further AWS Services.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

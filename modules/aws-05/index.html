@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-05 · Amazon S3 & Storage</title>
+  <meta name="description" content="CLF-C02: S3 buckets, storage classes, lifecycle, encryption, EBS, EFS, FSx and data transfer.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-05" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-05 · Domain 3 · Storage</div>
+        <h1>Amazon S3 & Storage</h1>
+        <p class="lead">AWS has three main storage shapes: block, file and object. Amazon S3 is the object store. EBS provides block volumes for EC2. EFS and FSx provide shared file systems. Choosing the right shape and storage class is a core exam skill.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 3</span>
+          <span class="badge">Reading: ~30 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#s3-basics">S3 basics</a></li>
+          <li><a href="#storage-classes">Storage classes and lifecycle</a></li>
+          <li><a href="#security-encryption">Security and encryption</a></li>
+          <li><a href="#other-storage">Other storage services</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="s3-basics">
+        <h2>1. S3 basics</h2>
+
+        <div class="callout note">
+          <div class="callout-title">Definition to remember</div>
+          <p><a class="term" href="../../glossary.html#s3" data-def="Amazon Simple Storage Service: highly durable object storage in buckets.">Amazon S3</a> is highly durable <a class="term" href="../../glossary.html#object-storage" data-def="Storage that keeps data as objects with keys, metadata and data, not as blocks or files.">object storage</a>. Data lives in a <a class="term" href="../../glossary.html#bucket" data-def="A container for objects in Amazon S3; bucket names are globally unique.">bucket</a> as an <a class="term" href="../../glossary.html#object" data-def="A file plus its metadata stored in an S3 bucket.">object</a>.</p>
+        </div>
+
+        <h3>Key facts</h3>
+        <ul>
+          <li>Bucket names are <strong>globally unique</strong> across all AWS accounts.</li>
+          <li>A bucket is created in one <strong>Region</strong>, but you can access it from anywhere with permissions.</li>
+          <li>Each object has a <a class="term" href="../../glossary.html#object-key" data-def="The unique name that identifies an object inside an S3 bucket.">key</a> (its name), data, metadata and a version ID if versioning is on.</li>
+          <li>S3 is designed for <strong>11 nines of durability</strong> (99.999999999%). Durability is not the same as availability.</li>
+          <li>Objects can be up to <strong>5 TB</strong>; use <a class="term" href="../../glossary.html#multipart-upload" data-def="Uploading a large object in parts to improve speed and reliability.">multipart upload</a> for large files.</li>
+          <li>S3 can host a <strong>static website</strong>. It does not run server-side code.</li>
+          <li>S3 supports <strong>versioning</strong>, replication, lifecycle rules, event notifications and access logging.</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-title">Static website use case</div>
+          <p>Put HTML, CSS, JavaScript and images in an S3 bucket, enable static website hosting, and serve the files. For a custom domain and HTTPS, put Amazon CloudFront in front of the bucket.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>S3 is <strong>object storage</strong>, not block storage. Do not attach an S3 bucket as a disk to EC2.</li>
+            <li>A bucket name is global, but the bucket's data is stored in the Region you choose.</li>
+            <li>S3 is not a file system. For shared Linux file storage, use EFS.</li>
+            <li>Durability (11 nines) does not mean the service is always available; availability is a different measure.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#s3">Amazon S3</a>
+          <a class="chip" href="../../glossary.html#bucket">Bucket</a>
+          <a class="chip" href="../../glossary.html#object">Object</a>
+          <a class="chip" href="../../glossary.html#durability">Durability</a>
+          <a class="chip" href="../../glossary.html#versioning">Versioning</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="storage-classes">
+        <h2>2. Storage classes and lifecycle</h2>
+
+        <p>Choose a storage class based on how often you access the data, how fast you need it, and how much you want to pay. Lower-cost classes usually have retrieval fees, minimum storage durations or slower access.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Storage class</th><th>Best for</th><th>Key trade-off</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-standard" data-def="The default S3 storage class for frequently accessed data across multiple Availability Zones.">S3 Standard</a></strong></td><td>Frequently accessed data</td><td>Highest storage cost, no retrieval fee, multi-AZ.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-intelligent-tiering" data-def="An S3 storage class that automatically moves objects between access tiers based on usage.">S3 Intelligent-Tiering</a></strong></td><td>Unknown or changing access patterns</td><td>Small monitoring fee; automatic tiering.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-standard-ia" data-def="S3 Standard-Infrequent Access: lower storage cost for data accessed less often.">S3 Standard-IA</a></strong></td><td>Infrequent access, rapid retrieval</td><td>Retrieval fee; 30-day minimum.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-one-zone-ia" data-def="S3 One Zone-IA: lower-cost infrequent access stored in a single Availability Zone.">S3 One Zone-IA</a></strong></td><td>Re-creatable infrequent data</td><td>Single AZ; not for critical data.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-glacier-instant-retrieval" data-def="An S3 archive class with millisecond retrieval for archived data accessed about once a quarter.">Glacier Instant Retrieval</a></strong></td><td>Archive with immediate access</td><td>90-day minimum; retrieval fee.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-glacier-flexible-retrieval" data-def="An S3 archive class with retrieval times from minutes to hours.">Glacier Flexible Retrieval</a></strong></td><td>Archive accessed a few times a year</td><td>Minutes to hours retrieval; 90-day minimum.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#s3-glacier-deep-archive" data-def="The lowest-cost S3 archive class for long-term data that is rarely accessed.">Glacier Deep Archive</a></strong></td><td>Long-term compliance archives</td><td>Slowest retrieval (hours); 180-day minimum.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A <a class="term" href="../../glossary.html#lifecycle-policy" data-def="Rules that automatically transition or expire S3 objects after a set time.">lifecycle policy</a> can move objects to cheaper classes as they age, and delete them when they are no longer needed. For example: keep in Standard for 30 days, move to Standard-IA for 90 days, then archive to Glacier Deep Archive, then delete after 7 years.</p>
+
+        <div class="callout tip">
+          <div class="callout-title">Replication</div>
+          <p><a class="term" href="../../glossary.html#replication" data-def="Automatic copying of S3 objects to another bucket, possibly in another Region.">S3 replication</a> copies objects to another bucket. Same-Region replication (SRR) keeps copies in one Region; Cross-Region replication (CRR) copies to a different Region for disaster recovery or latency. Versioning must be enabled on both buckets.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Glacier Deep Archive</strong> is the cheapest archive class, but retrieval takes hours.</li>
+            <li><strong>One Zone-IA</strong> is not appropriate for critical data because it uses one AZ.</li>
+            <li>Intelligent-Tiering is best when access patterns are <strong>unknown or changing</strong>.</li>
+            <li>Lifecycle rules can transition and expire objects, but they do not make objects public.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#s3-standard">S3 Standard</a>
+          <a class="chip" href="../../glossary.html#s3-intelligent-tiering">Intelligent-Tiering</a>
+          <a class="chip" href="../../glossary.html#s3-standard-ia">Standard-IA</a>
+          <a class="chip" href="../../glossary.html#s3-glacier-deep-archive">Deep Archive</a>
+          <a class="chip" href="../../glossary.html#lifecycle-policy">Lifecycle policy</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="security-encryption">
+        <h2>3. Security and encryption</h2>
+
+        <p>S3 access is controlled mainly by IAM policies and bucket policies. IAM policies attach to users, groups or roles. A <a class="term" href="../../glossary.html#bucket-policy" data-def="A resource-based policy attached to an S3 bucket that controls access to the bucket and its objects.">bucket policy</a> is a resource-based policy attached to the bucket.</p>
+
+        <h3>Access controls</h3>
+        <ul>
+          <li><strong>IAM policies</strong> define what an identity can do.</li>
+          <li><strong>Bucket policies</strong> define who can access the bucket and its objects, including other accounts.</li>
+          <li><strong>ACLs</strong> are legacy access controls; prefer bucket policies and IAM.</li>
+          <li><a class="term" href="../../glossary.html#block-public-access" data-def="An S3 setting that blocks public access to buckets and objects.">Block Public Access</a> blocks public bucket and object access at the account or bucket level. Leave it on unless you intentionally host public content.</li>
+          <li>A <a class="term" href="../../glossary.html#presigned-url" data-def="A time-limited URL that grants temporary access to a private S3 object.">presigned URL</a> gives temporary access to a private object without making the bucket public.</li>
+        </ul>
+
+        <h3>Encryption at rest</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Who manages the keys?</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#sse-s3" data-def="S3-managed server-side encryption using AES-256 keys managed by AWS.">SSE-S3</a></strong></td><td>AWS manages everything</td><td>Simplest; AES-256; default encryption option.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#sse-kms" data-def="Server-side encryption in S3 using AWS KMS customer managed or AWS managed keys.">SSE-KMS</a></strong></td><td>AWS KMS manages keys; you control permissions and rotation</td><td>Audit key use in CloudTrail; useful for compliance.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#sse-c" data-def="Server-side encryption where the customer provides and manages the encryption keys.">SSE-C</a></strong></td><td>You provide the key with each request</td><td>AWS does not store the key.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#client-side-encryption" data-def="Encrypting data before sending it to S3, so AWS never sees plaintext.">Client-side encryption</a></strong></td><td>You encrypt before upload</td><td>AWS never sees the plaintext data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Use <strong>TLS/HTTPS</strong> for encryption in transit. Enable <strong>versioning</strong> to protect against accidental overwrite and deletion. <a class="term" href="../../glossary.html#object-lock" data-def="An S3 feature that prevents objects from being deleted or overwritten for a fixed time or indefinitely.">Object Lock</a> supports WORM (write once, read many) retention for compliance. <a class="term" href="../../glossary.html#mfa-delete" data-def="An S3 setting that requires multi-factor authentication to delete object versions or change versioning.">MFA Delete</a> adds extra protection for versioned buckets.</p>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>SSE-S3</strong> = AWS-managed keys. <strong>SSE-KMS</strong> = KMS keys with audit and permission control. <strong>SSE-C</strong> = customer-provided key.</li>
+            <li>A bucket policy is resource-based; an IAM policy is identity-based. Both can grant access.</li>
+            <li>Presigned URLs grant temporary access; they do not make the object public forever.</li>
+            <li>Encryption at rest protects stored data; TLS protects data in transit.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#bucket-policy">Bucket policy</a>
+          <a class="chip" href="../../glossary.html#block-public-access">Block Public Access</a>
+          <a class="chip" href="../../glossary.html#presigned-url">Presigned URL</a>
+          <a class="chip" href="../../glossary.html#sse-s3">SSE-S3</a>
+          <a class="chip" href="../../glossary.html#sse-kms">SSE-KMS</a>
+          <a class="chip" href="../../glossary.html#object-lock">Object Lock</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="other-storage">
+        <h2>4. Other storage services</h2>
+
+        <h3>Choose the storage shape</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Shape</th><th>Service</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Block</strong></td><td><a class="term" href="../../glossary.html#ebs" data-def="Amazon Elastic Block Store: network block volumes for EC2 instances.">Amazon EBS</a></td><td>Disk volumes for one EC2 instance, databases, boot volumes.</td></tr>
+              <tr><td><strong>File</strong></td><td><a class="term" href="../../glossary.html#efs" data-def="Amazon Elastic File System: scalable shared file storage for Linux workloads.">Amazon EFS</a></td><td>Shared Linux file system across multiple EC2 instances and AZs.</td></tr>
+              <tr><td><strong>File</strong></td><td><a class="term" href="../../glossary.html#fsx" data-def="Amazon FSx: managed file systems for Windows, Lustre, NetApp and OpenZFS.">Amazon FSx</a></td><td>Windows file shares, high-performance computing, NetApp or OpenZFS.</td></tr>
+              <tr><td><strong>Object</strong></td><td><a class="term" href="../../glossary.html#s3">Amazon S3</a></td><td>Backups, media, static websites, data lakes, archives.</td></tr>
+              <tr><td><strong>Block (local)</strong></td><td><a class="term" href="../../glossary.html#instance-store" data-def="Temporary local storage physically attached to an EC2 host.">Instance store</a></td><td>Temporary high-speed storage; data is lost if the instance stops or fails.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Moving and protecting data</h3>
+        <ul>
+          <li><strong><a class="term" href="../../glossary.html#snowball" data-def="A physical AWS device used to move large amounts of data into or out of AWS.">AWS Snowball</a></strong>: physical device for large offline data transfers when the network is too slow or expensive.</li>
+          <li><strong><a class="term" href="../../glossary.html#storage-gateway" data-def="A hybrid storage service that connects on-premises applications to AWS storage.">AWS Storage Gateway</a></strong>: hybrid connection between on-premises storage and AWS storage.</li>
+          <li><strong><a class="term" href="../../glossary.html#datasync" data-def="A service that moves data between on-premises storage and AWS storage over the network.">AWS DataSync</a></strong>: online data transfer between on-premises storage and AWS.</li>
+          <li><strong><a class="term" href="../../glossary.html#aws-backup" data-def="A managed backup service that centralizes and automates backups across AWS services.">AWS Backup</a></strong>: centralized backup across services with policies and retention.</li>
+        </ul>
+
+        <h3>Visual: block, file and object storage</h3>
+        <svg viewBox="0 0 760 280" role="img" aria-label="Comparison of block storage EBS, file storage EFS and FSx, and object storage S3" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <rect x="24" y="42" width="220" height="196" rx="12" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="134" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="var(--text)">Block storage</text>
+          <text x="134" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">Amazon EBS</text>
+          <rect x="52" y="112" width="164" height="26" rx="5" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <rect x="52" y="146" width="164" height="26" rx="5" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <rect x="52" y="180" width="164" height="26" rx="5" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="134" y="226" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">disk volume for one EC2 instance</text>
+
+          <rect x="270" y="42" width="220" height="196" rx="12" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="380" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="var(--text)">File storage</text>
+          <text x="380" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">EFS / FSx</text>
+          <rect x="298" y="112" width="164" height="94" rx="8" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="380" y="145" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--blue)">shared folders</text>
+          <text x="380" y="164" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">many clients</text>
+          <text x="380" y="182" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Linux or Windows</text>
+          <text x="380" y="226" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">shared file system</text>
+
+          <rect x="516" y="42" width="220" height="196" rx="12" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="626" y="70" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="var(--text)">Object storage</text>
+          <text x="626" y="90" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">Amazon S3</text>
+          <circle cx="580" cy="130" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <circle cx="626" cy="130" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <circle cx="672" cy="130" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <circle cx="580" cy="170" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <circle cx="626" cy="170" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <circle cx="672" cy="170" r="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="626" y="226" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">objects in a bucket</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>EBS</strong> is block storage for EC2 and is tied to one AZ. It is not a shared file system.</li>
+            <li><strong>EFS</strong> is shared file storage for Linux; <strong>FSx for Windows File Server</strong> is for Windows SMB shares.</li>
+            <li><strong>Instance store</strong> is temporary. Data is lost if the instance stops, terminates or fails.</li>
+            <li>Use <strong>Snowball</strong> for large offline transfers; use <strong>DataSync</strong> for online transfers.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#ebs">Amazon EBS</a>
+          <a class="chip" href="../../glossary.html#efs">Amazon EFS</a>
+          <a class="chip" href="../../glossary.html#fsx">Amazon FSx</a>
+          <a class="chip" href="../../glossary.html#snowball">Snowball</a>
+          <a class="chip" href="../../glossary.html#storage-gateway">Storage Gateway</a>
+          <a class="chip" href="../../glossary.html#aws-backup">AWS Backup</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-05</h3>
+        <ul>
+          <li><strong>S3</strong> = object storage, globally unique bucket names, 11 nines durability.</li>
+          <li><strong>S3 Standard</strong> = frequent access; <strong>Standard-IA</strong> = infrequent but rapid access.</li>
+          <li><strong>Intelligent-Tiering</strong> = unknown or changing access patterns.</li>
+          <li><strong>Glacier Deep Archive</strong> = cheapest archive, slowest retrieval.</li>
+          <li><strong>Lifecycle policies</strong> transition and expire objects automatically.</li>
+          <li><strong>Block Public Access</strong> blocks public access; <strong>presigned URLs</strong> give temporary private access.</li>
+          <li><strong>SSE-S3</strong> = AWS-managed keys; <strong>SSE-KMS</strong> = KMS keys; <strong>SSE-C</strong> = customer-provided keys.</li>
+          <li><strong>EBS</strong> = block; <strong>EFS/FSx</strong> = file; <strong>S3</strong> = object.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not choose S3 for a shared file system that multiple EC2 instances mount.</li>
+            <li>Do not choose EBS for data that must be shared across AZs; EBS volumes are AZ-scoped.</li>
+            <li>Do not confuse durability with availability or backup.</li>
+            <li>Do not choose Glacier when the data must be read in milliseconds; use Glacier Instant Retrieval or Standard-IA.</li>
+            <li>Do not make a bucket public when a presigned URL solves the need.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can explain buckets, objects, keys and globally unique names.</span></li>
+          <li><span class="box">✓</span><span>I can choose an S3 storage class for a scenario.</span></li>
+          <li><span class="box">✓</span><span>I can explain lifecycle transitions and expiration.</span></li>
+          <li><span class="box">✓</span><span>I know the difference between IAM policies and bucket policies.</span></li>
+          <li><span class="box">✓</span><span>I can choose SSE-S3, SSE-KMS, SSE-C or client-side encryption.</span></li>
+          <li><span class="box">✓</span><span>I can choose block, file or object storage for a use case.</span></li>
+          <li><span class="box">✓</span><span>I know when to use Snowball, Storage Gateway or DataSync.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: S3 lifecycle and versioning</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 20 minutes · clean up to avoid charges</div>
+          <ol class="mb-0">
+            <li>Create a globally unique S3 bucket in your nearest Region. Keep Block Public Access on.</li>
+            <li>Enable versioning. Upload a small text file, then upload a new version with different text.</li>
+            <li>Open the object's version list and restore the older version.</li>
+            <li>Add a lifecycle rule: transition objects to Standard-IA after 30 days and expire them after 90 days.</li>
+            <li>Create a presigned URL for the object and confirm it works for a short time.</li>
+            <li>Check the bucket's default encryption setting and note which SSE option is used.</li>
+            <li>Delete the object versions and the bucket.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>When a question says "shared file system for Linux", think <strong>EFS</strong>. "Windows file share", think <strong>FSx</strong>. "Object", think <strong>S3</strong>. "Disk for one EC2 instance", think <strong>EBS</strong>.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-05 · Amazon S3 & Storage · Domain 3. Next: AWS-06 Database Fundamentals.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

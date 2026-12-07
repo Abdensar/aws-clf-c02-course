@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-04 Quiz · Elastic Load Balancing & Auto Scaling</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-04-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-04 · Quiz · Domain 3</div>
+        <h1>Elastic Load Balancing & Auto Scaling quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-04 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-04-quiz",
+      title: "AWS-04 Quiz · Elastic Load Balancing & Auto Scaling",
+      pass: 70,
+      questions: [
+        {
+          q: "What is Elastic Load Balancing designed to do?",
+          options: [
+            "Store objects durably across multiple Availability Zones",
+            "Distribute incoming traffic across multiple healthy targets",
+            "Run code without provisioning or managing servers",
+            "Create isolated virtual networks for AWS resources"
+          ],
+          answer: [1],
+          explain: "Elastic Load Balancing distributes incoming traffic across targets such as EC2 instances, containers or IP addresses."
+        },
+        {
+          q: "Which load balancer operates at Layer 7 and supports path-based routing?",
+          options: ["Network Load Balancer", "Application Load Balancer", "Gateway Load Balancer", "Classic Load Balancer"],
+          answer: [1],
+          explain: "The Application Load Balancer works at Layer 7 and can route based on HTTP host, path, headers and methods."
+        },
+        {
+          q: "Which load balancer is best for ultra-high-performance TCP traffic and static IP addresses?",
+          options: ["Application Load Balancer", "Network Load Balancer", "Gateway Load Balancer", "Classic Load Balancer"],
+          answer: [1],
+          explain: "The Network Load Balancer operates at Layer 4, handles millions of requests per second, and supports static IP addresses."
+        },
+        {
+          q: "What is Gateway Load Balancer mainly used for?",
+          options: [
+            "Routing HTTP requests by URL path",
+            "Serving static websites from S3",
+            "Distributing traffic through third-party security appliances such as firewalls",
+            "Caching content at edge locations"
+          ],
+          answer: [2],
+          explain: "Gateway Load Balancer operates at Layer 3 and is designed for virtual appliances such as firewalls, intrusion detection systems and deep packet inspection."
+        },
+        {
+          q: "A target fails its load balancer health check. What happens?",
+          options: [
+            "The target is automatically rebooted by the load balancer",
+            "The load balancer stops sending traffic to that target",
+            "The load balancer deletes the target's security group",
+            "The load balancer creates a new Availability Zone"
+          ],
+          answer: [1],
+          explain: "The load balancer removes unhealthy targets from rotation and sends traffic only to healthy targets."
+        },
+        {
+          q: "What is a target group?",
+          options: [
+            "A group of Availability Zones used by a VPC",
+            "A group of targets that receive traffic from a load balancer",
+            "A set of IAM users allowed to access a load balancer",
+            "A billing group for load balancer usage"
+          ],
+          answer: [1],
+          explain: "A target group contains the targets, such as EC2 instances or IP addresses, that a listener rule routes traffic to."
+        },
+        {
+          q: "What is the main purpose of an Auto Scaling group?",
+          options: [
+            "To keep a desired number of EC2 instances and scale with demand",
+            "To distribute traffic across multiple Regions",
+            "To store and retrieve objects in buckets",
+            "To manage DNS records for a domain"
+          ],
+          answer: [0],
+          explain: "An Auto Scaling group maintains a desired capacity, respects minimum and maximum limits, and adds or removes EC2 instances as demand changes."
+        },
+        {
+          q: "An Auto Scaling group has minimum 2, desired 3 and maximum 6. How many instances does it try to keep running normally?",
+          options: ["2", "3", "6", "11"],
+          answer: [1],
+          explain: "Desired capacity is the number the group tries to maintain. Minimum and maximum are the lower and upper bounds."
+        },
+        {
+          q: "Which scaling policy keeps average CPU at a chosen target value?",
+          options: ["Scheduled scaling", "Target tracking", "Simple scaling", "Manual scaling"],
+          answer: [1],
+          explain: "Target tracking adjusts capacity automatically to keep a metric, such as average CPU utilization, at the target value."
+        },
+        {
+          q: "What does an Auto Scaling launch template contain?",
+          options: [
+            "The AMI, instance type, security groups and user data for new instances",
+            "The DNS records for the application",
+            "The billing plan for the AWS account",
+            "The CloudTrail audit logs"
+          ],
+          answer: [0],
+          explain: "A launch template defines how new EC2 instances are launched, including the AMI, instance type, security groups, key pair and user data."
+        },
+        {
+          q: "Why does Auto Scaling use a cooldown period?",
+          options: [
+            "To prevent another scaling activity from starting too soon",
+            "To cool down the physical data center",
+            "To stop all traffic to the load balancer",
+            "To delete old CloudWatch logs"
+          ],
+          answer: [0],
+          explain: "A cooldown gives the application time to stabilize after a scaling activity before another scaling action can begin."
+        },
+        {
+          q: "Which design protects an application against the failure of one Availability Zone?",
+          options: [
+            "Run all instances in one subnet in one AZ",
+            "Deploy instances across multiple Availability Zones",
+            "Use a single EC2 instance with a larger instance type",
+            "Store all data on one EBS volume"
+          ],
+          answer: [1],
+          explain: "Spreading resources across multiple Availability Zones provides high availability if one AZ fails."
+        },
+        {
+          q: "What does Recovery Time Objective (RTO) measure?",
+          options: [
+            "The maximum acceptable amount of data loss",
+            "The maximum acceptable time to restore a service",
+            "The monthly cost of backups",
+            "The number of Availability Zones in a Region"
+          ],
+          answer: [1],
+          explain: "RTO is the maximum acceptable time to restore a service after a disaster. RPO is the maximum acceptable data loss."
+        },
+        {
+          q: "Which statements about disaster recovery strategies are correct? (Select all that apply.)",
+          options: [
+            "Backup and restore has the lowest cost and usually the highest RTO.",
+            "Pilot light keeps a minimal core environment running in the recovery Region.",
+            "Warm standby runs a scaled-down but fully functional copy of production.",
+            "Multi-site active-active serves traffic from multiple Regions at the same time.",
+            "Backup and restore always has the lowest RTO.",
+            "Warm standby is cheaper than backup and restore."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "Backup and restore is cheapest but slowest. Pilot light keeps core services running. Warm standby runs a scaled-down full environment. Active-active serves traffic from multiple Regions. Backup and restore does not have the lowest RTO, and warm standby costs more than backup and restore."
+        },
+        {
+          q: "Which statements about load balancing and Auto Scaling are correct? (Select all that apply.)",
+          options: [
+            "ALB can route requests based on URL path.",
+            "NLB can preserve the source IP address of clients.",
+            "An Auto Scaling group can span multiple Availability Zones.",
+            "An Auto Scaling group can replace an instance that fails an ELB health check.",
+            "Auto Scaling groups directly scale AWS Lambda functions.",
+            "Gateway Load Balancer is the best choice for path-based web routing."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "ALB supports path routing, NLB preserves source IP, ASGs can span AZs, and an ASG can replace instances that fail health checks. ASGs scale EC2 instances, not Lambda, and GWLB is for security appliances, not path-based web routing."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

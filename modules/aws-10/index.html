@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-10 · Further AWS Services</title>
+  <meta name="description" content="CLF-C02: migration, developer tools, end-user computing, IoT, blockchain, game tech and sustainability.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-10" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-10 · Cross-domain · Service breadth</div>
+        <h1>Further AWS Services</h1>
+        <p class="lead">This final module covers migration and transfer, developer tools, end-user computing, IoT, blockchain, game tech and sustainability. These services appear across the exam as "which service fits this job?" questions.</p>
+        <div class="meta-row">
+          <span class="badge brand">Cross-domain</span>
+          <span class="badge">Reading: ~30 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#migration-transfer">Migration and transfer</a></li>
+          <li><a href="#developer-tools">Developer tools</a></li>
+          <li><a href="#end-user-iot">End-user computing and IoT</a></li>
+          <li><a href="#sustainability">Sustainability</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="migration-transfer">
+        <h2>1. Migration and transfer</h2>
+
+        <p>Moving to AWS is not one service. You assess the portfolio, move servers and databases, transfer files, and then modernise. The exam asks you to match the tool to the migration job.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#migration-hub" data-def="AWS Migration Hub: a central place to track application migrations across tools.">AWS Migration Hub</a></strong></td><td>Track migrations</td><td>One dashboard for migration progress across tools.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#application-migration-service" data-def="AWS Application Migration Service: lift-and-shift server migration to AWS.">Application Migration Service</a></strong></td><td>Lift-and-shift servers</td><td>Rehost physical, virtual or cloud servers to EC2.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#dms">AWS DMS</a></strong></td><td>Migrate databases</td><td>Move data with minimal downtime; pair with SCT for engine changes.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#schema-conversion-tool">Schema Conversion Tool</a></strong></td><td>Convert schemas</td><td>Heterogeneous migrations between database engines.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#datasync">AWS DataSync</a></strong></td><td>Online file transfer</td><td>Move files between on-premises storage and S3, EFS or FSx.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#snowball">AWS Snowball</a></strong></td><td>Offline data transfer</td><td>Large datasets when the network is too slow or expensive.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#transfer-family" data-def="AWS Transfer Family: managed SFTP, FTPS and FTP access to S3 or EFS.">AWS Transfer Family</a></strong></td><td>Managed file transfer protocol</td><td>Keep using SFTP/FTPS/FTP while storing files in S3 or EFS.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#storage-gateway">AWS Storage Gateway</a></strong></td><td>Hybrid storage</td><td>Connect on-premises applications to AWS storage.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>The migration paths</h3>
+        <ul>
+          <li><strong><a class="term" href="../../glossary.html#rehost" data-def="Rehost: lift-and-shift a workload to AWS with minimal changes.">Rehost</a></strong>: lift-and-shift, often with Application Migration Service.</li>
+          <li><strong><a class="term" href="../../glossary.html#replatform" data-def="Replatform: move to AWS with some optimisation, such as a managed database.">Replatform</a></strong>: move with small optimisations, such as RDS instead of self-managed MySQL.</li>
+          <li><strong><a class="term" href="../../glossary.html#refactor" data-def="Refactor: redesign an application to use cloud-native services.">Refactor</a></strong>: redesign for cloud-native services such as Lambda or containers.</li>
+          <li><strong><a class="term" href="../../glossary.html#retire" data-def="Retire: decommission applications that are no longer needed.">Retire</a></strong>: turn off applications that are no longer needed.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>DMS</strong> moves data; <strong>SCT</strong> converts schemas. Heterogeneous migrations often need both.</li>
+            <li><strong>DataSync</strong> is online transfer; <strong>Snowball</strong> is offline physical transfer.</li>
+            <li><strong>Application Migration Service</strong> is for servers; <strong>DMS</strong> is for databases.</li>
+            <li><strong>Transfer Family</strong> keeps SFTP/FTPS/FTP workflows; it does not replace S3.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="developer-tools">
+        <h2>2. Developer tools</h2>
+
+        <p>AWS developer tools support source control, build, test, deploy and release automation.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#codecommit" data-def="AWS CodeCommit: a managed Git repository service.">AWS CodeCommit</a></strong></td><td>Git repositories</td><td>Private source control; often compared with GitHub.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#codebuild" data-def="AWS CodeBuild: a managed build and test service.">AWS CodeBuild</a></strong></td><td>Build and test</td><td>Compiles code and runs tests; pay for build minutes.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#codedeploy" data-def="AWS CodeDeploy: automates application deployments to EC2, Lambda or on-premises.">AWS CodeDeploy</a></strong></td><td>Deploy applications</td><td>Supports blue/green and rolling deployments.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#codepipeline" data-def="AWS CodePipeline: orchestrates continuous integration and continuous delivery workflows.">AWS CodePipeline</a></strong></td><td>CI/CD orchestration</td><td>Connects source, build, test and deploy stages.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#codeartifact" data-def="AWS CodeArtifact: a managed package repository for software dependencies.">AWS CodeArtifact</a></strong></td><td>Package repository</td><td>Stores and shares npm, Maven, PyPI and other packages.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cloud9" data-def="AWS Cloud9: a cloud-based integrated development environment.">AWS Cloud9</a></strong></td><td>Cloud IDE</td><td>Write and debug code in a browser-based IDE.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#amplify" data-def="AWS Amplify: tools for building and hosting full-stack web and mobile apps.">AWS Amplify</a></strong></td><td>Web and mobile apps</td><td>Build, connect and host front-end apps.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#appsync" data-def="AWS AppSync: a managed GraphQL API service.">AWS AppSync</a></strong></td><td>GraphQL APIs</td><td>Managed GraphQL with real-time data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">CI/CD chain</div>
+          <p>A common pipeline is <strong>CodeCommit</strong> (source) → <strong>CodeBuild</strong> (build/test) → <strong>CodeDeploy</strong> (deploy), orchestrated by <strong>CodePipeline</strong>.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>CodeBuild</strong> builds and tests; <strong>CodeDeploy</strong> deploys.</li>
+            <li><strong>CodePipeline</strong> orchestrates the stages; it does not compile code itself.</li>
+            <li><strong>CodeCommit</strong> stores source; <strong>CodeArtifact</strong> stores packages.</li>
+            <li><strong>Cloud9</strong> is an IDE; <strong>CloudFormation</strong> is infrastructure as code.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="end-user-iot">
+        <h2>3. End-user computing and IoT</h2>
+
+        <h3>End-user computing</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#workspaces" data-def="Amazon WorkSpaces: managed virtual desktop infrastructure in the cloud.">Amazon WorkSpaces</a></strong></td><td>Virtual desktops</td><td>Remote employees get a full desktop from any device.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#appstream" data-def="Amazon AppStream 2.0: stream desktop applications to users in a browser.">Amazon AppStream 2.0</a></strong></td><td>Application streaming</td><td>Stream one app without giving a full desktop.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#connect" data-def="Amazon Connect: a cloud contact center service.">Amazon Connect</a></strong></td><td>Cloud contact center</td><td>Customer calls, routing and agents.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#pinpoint" data-def="Amazon Pinpoint: customer engagement and targeted messaging.">Amazon Pinpoint</a></strong></td><td>Customer engagement</td><td>Email, SMS, push and targeted campaigns.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#ses" data-def="Amazon SES: a managed email sending and receiving service.">Amazon SES</a></strong></td><td>Email</td><td>Transactional and marketing email at scale.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>IoT and edge</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#iot-core" data-def="AWS IoT Core: connects and manages IoT devices and messages.">AWS IoT Core</a></strong></td><td>Device connectivity</td><td>Connect devices securely and route messages.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iot-greengrass" data-def="AWS IoT Greengrass: runs IoT software and ML at the edge.">AWS IoT Greengrass</a></strong></td><td>Edge computing</td><td>Run logic locally when connectivity is limited.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iot-analytics" data-def="AWS IoT Analytics: analytics for IoT device data.">AWS IoT Analytics</a></strong></td><td>IoT analytics</td><td>Process and analyse device telemetry.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iot-device-defender" data-def="AWS IoT Device Defender: audits and monitors IoT device security.">AWS IoT Device Defender</a></strong></td><td>IoT security</td><td>Detect abnormal device behavior and security issues.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong><a class="term" href="../../glossary.html#managed-blockchain" data-def="Amazon Managed Blockchain: a managed blockchain network service.">Amazon Managed Blockchain</a></strong> provides managed blockchain networks. <strong><a class="term" href="../../glossary.html#gamelift" data-def="Amazon GameLift: managed game server hosting and matchmaking.">Amazon GameLift</a></strong> hosts game servers and handles matchmaking. <strong>Amazon Ground Station</strong> connects satellite data.</p>
+
+        <h3>Visual: migration path</h3>
+        <svg viewBox="0 0 760 260" role="img" aria-label="Migration path from assess to move to modernise to operate" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <defs>
+            <marker id="arrow10" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+          <rect x="24" y="78" width="150" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="99" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">Assess</text>
+          <text x="99" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Migration Hub</text>
+          <text x="99" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">portfolio discovery</text>
+          <text x="99" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">business case</text>
+
+          <line x1="176" y1="124" x2="216" y2="124" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow10)"/>
+
+          <rect x="220" y="78" width="150" height="92" rx="10" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="295" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--amber)">Move</text>
+          <text x="295" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">MGN, DMS, DataSync</text>
+          <text x="295" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Snowball, Transfer Family</text>
+          <text x="295" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">rehost or replatform</text>
+
+          <line x1="372" y1="124" x2="412" y2="124" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow10)"/>
+
+          <rect x="416" y="78" width="150" height="92" rx="10" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="491" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--blue)">Modernise</text>
+          <text x="491" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">containers, Lambda</text>
+          <text x="491" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">managed databases</text>
+          <text x="491" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">refactor</text>
+
+          <line x1="568" y1="124" x2="608" y2="124" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow10)"/>
+
+          <rect x="612" y="78" width="124" height="92" rx="10" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="674" y="104" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--green)">Operate</text>
+          <text x="674" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">CloudWatch</text>
+          <text x="674" y="140" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Systems Manager</text>
+          <text x="674" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">optimise</text>
+
+          <text x="380" y="218" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">Choose the migration path per application: retire, rehost, replatform or refactor.</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>WorkSpaces</strong> gives a full virtual desktop; <strong>AppStream 2.0</strong> streams a single application.</li>
+            <li><strong>IoT Core</strong> connects devices; <strong>Greengrass</strong> runs compute at the edge.</li>
+            <li><strong>Pinpoint</strong> is for customer engagement; <strong>SES</strong> is for email sending.</li>
+            <li><strong>Managed Blockchain</strong> is not the same as QLDB; QLDB is a ledger database.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="sustainability">
+        <h2>4. Sustainability</h2>
+
+        <p>Sustainability is the sixth pillar of the AWS Well-Architected Framework. It focuses on reducing the environmental impact of cloud workloads.</p>
+
+        <ul>
+          <li><strong>Amazon's goal</strong>: net-zero carbon by 2040, with a target of 100% renewable energy for its operations.</li>
+          <li><strong><a class="term" href="../../glossary.html#customer-carbon-footprint-tool" data-def="A free AWS tool that estimates the carbon emissions associated with your AWS usage.">Customer Carbon Footprint Tool</a></strong>: estimates the carbon emissions of your AWS usage.</li>
+          <li><strong>Right-sizing</strong> and turning off idle resources reduce energy waste.</li>
+          <li><strong><a class="term" href="../../glossary.html#graviton" data-def="AWS Graviton: Arm-based processors designed for better price-performance and energy efficiency.">AWS Graviton</a></strong> processors offer better performance per watt for many workloads.</li>
+          <li><strong>Managed services</strong> can improve utilisation by sharing infrastructure across customers.</li>
+          <li><strong>Region selection</strong> can affect the energy mix and water use of the local grid.</li>
+        </ul>
+
+        <div class="callout note">
+          <div class="callout-title">Shared responsibility for sustainability</div>
+          <p>AWS improves the efficiency of its facilities and hardware. The customer designs efficient workloads: right-size, use managed services, reduce idle capacity and choose efficient processors.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>Sustainability is a <strong>Well-Architected pillar</strong>, not a support plan.</li>
+            <li>The Customer Carbon Footprint Tool reports emissions; it does not automatically reduce them.</li>
+            <li>Graviton is about price-performance and energy efficiency, not a database service.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-10</h3>
+        <ul>
+          <li><strong>Migration Hub</strong> tracks migrations; <strong>MGN</strong> rehosts servers; <strong>DMS</strong> moves databases.</li>
+          <li><strong>DataSync</strong> = online transfer; <strong>Snowball</strong> = offline transfer.</li>
+          <li><strong>Transfer Family</strong> = managed SFTP/FTPS/FTP for S3 or EFS.</li>
+          <li><strong>CodePipeline</strong> orchestrates CI/CD; <strong>CodeBuild</strong> builds; <strong>CodeDeploy</strong> deploys.</li>
+          <li><strong>WorkSpaces</strong> = virtual desktop; <strong>AppStream 2.0</strong> = app streaming.</li>
+          <li><strong>IoT Core</strong> = device connectivity; <strong>Greengrass</strong> = edge compute.</li>
+          <li><strong>Sustainability</strong> = sixth Well-Architected pillar; Carbon Footprint Tool measures emissions.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not use Snowball for a small ongoing file sync; use DataSync.</li>
+            <li>Do not use DMS alone for a different database engine without schema conversion.</li>
+            <li>Do not confuse WorkSpaces with AppStream.</li>
+            <li>Do not confuse CodeBuild with CodeDeploy.</li>
+            <li>Do not treat sustainability as optional; it is a formal design pillar.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can choose the right migration tool for servers, databases, files or offline data.</span></li>
+          <li><span class="box">✓</span><span>I know the CI/CD roles of CodeCommit, CodeBuild, CodeDeploy and CodePipeline.</span></li>
+          <li><span class="box">✓</span><span>I can distinguish WorkSpaces from AppStream 2.0.</span></li>
+          <li><span class="box">✓</span><span>I know IoT Core, Greengrass, IoT Analytics and Device Defender.</span></li>
+          <li><span class="box">✓</span><span>I can explain the sustainability pillar and the Carbon Footprint Tool.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: migration and developer tools tour</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 20 minutes · no resources needed</div>
+          <ol class="mb-0">
+            <li>Open AWS Migration Hub and review the migration dashboard.</li>
+            <li>Open the AWS Pricing Calculator and estimate a small EC2 + S3 architecture.</li>
+            <li>Create a CodeCommit repository and push a small README file.</li>
+            <li>Create a CodePipeline with a source stage and a manual approval stage.</li>
+            <li>Open the Customer Carbon Footprint Tool and review the emissions summary.</li>
+            <li>Delete the CodeCommit repository and pipeline.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>For migration questions, ask "what is moving?" Servers → MGN. Databases → DMS. Files online → DataSync. Huge offline dataset → Snowball. File protocol → Transfer Family.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-10 · Further AWS Services · Cross-domain. Next: flashcards, cheat sheet and the 65-question mock exam.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

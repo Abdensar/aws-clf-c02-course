@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-10 Quiz · Further AWS Services</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-10-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-10 · Quiz · Cross-domain</div>
+        <h1>Further AWS Services quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-10 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-10-quiz",
+      title: "AWS-10 Quiz · Further AWS Services",
+      pass: 70,
+      questions: [
+        {
+          q: "Which service is designed for lift-and-shift migration of servers to AWS?",
+          options: ["AWS DMS", "AWS Application Migration Service", "AWS DataSync", "AWS Snowball"],
+          answer: [1],
+          explain: "AWS Application Migration Service (MGN) rehosts physical, virtual or cloud servers to AWS with minimal changes."
+        },
+        {
+          q: "Which service migrates databases to AWS with minimal downtime?",
+          options: ["AWS DataSync", "AWS DMS", "AWS Migration Hub", "AWS Transfer Family"],
+          answer: [1],
+          explain: "AWS Database Migration Service (DMS) migrates databases. Use the Schema Conversion Tool when the source and target engines differ."
+        },
+        {
+          q: "A company has 100 TB of data and a very slow internet link. Which service is best for the transfer?",
+          options: ["AWS DataSync", "AWS Snowball", "AWS Transfer Family", "AWS Storage Gateway"],
+          answer: [1],
+          explain: "AWS Snowball is a physical device for large offline transfers when the network is too slow or expensive."
+        },
+        {
+          q: "Which service moves files online between on-premises storage and Amazon S3 or EFS?",
+          options: ["AWS DataSync", "AWS Snowball", "AWS DMS", "Amazon WorkSpaces"],
+          answer: [0],
+          explain: "AWS DataSync is an online data transfer service for files and objects between on-premises storage and AWS storage."
+        },
+        {
+          q: "A company must keep using SFTP while storing files in Amazon S3. Which service fits?",
+          options: ["AWS Transfer Family", "AWS DataSync", "AWS Snowball", "Amazon AppStream 2.0"],
+          answer: [0],
+          explain: "AWS Transfer Family provides managed SFTP, FTPS and FTP access to S3 or EFS."
+        },
+        {
+          q: "Which service gives a central dashboard to track application migrations across tools?",
+          options: ["AWS Migration Hub", "AWS DMS", "AWS Application Migration Service", "AWS Control Tower"],
+          answer: [0],
+          explain: "AWS Migration Hub provides a central place to track migration progress across multiple migration tools."
+        },
+        {
+          q: "Which service orchestrates continuous integration and continuous delivery stages?",
+          options: ["AWS CodeBuild", "AWS CodeDeploy", "AWS CodePipeline", "AWS CodeCommit"],
+          answer: [2],
+          explain: "AWS CodePipeline orchestrates the stages of a CI/CD workflow, connecting source, build, test and deploy."
+        },
+        {
+          q: "Which service compiles code and runs tests in a CI/CD pipeline?",
+          options: ["AWS CodeBuild", "AWS CodeDeploy", "AWS CodePipeline", "AWS CodeArtifact"],
+          answer: [0],
+          explain: "AWS CodeBuild is a managed build and test service."
+        },
+        {
+          q: "Which service automates application deployments to EC2, Lambda or on-premises servers?",
+          options: ["AWS CodeBuild", "AWS CodeDeploy", "AWS CodeCommit", "AWS Cloud9"],
+          answer: [1],
+          explain: "AWS CodeDeploy automates deployments, including rolling and blue/green deployments."
+        },
+        {
+          q: "Which service provides managed Git repositories?",
+          options: ["AWS CodeCommit", "AWS CodeBuild", "AWS CodeArtifact", "AWS CodePipeline"],
+          answer: [0],
+          explain: "AWS CodeCommit is a managed source control service for Git repositories."
+        },
+        {
+          q: "Which service provides a full virtual desktop in the cloud for remote employees?",
+          options: ["Amazon AppStream 2.0", "Amazon WorkSpaces", "Amazon Connect", "Amazon Pinpoint"],
+          answer: [1],
+          explain: "Amazon WorkSpaces provides managed virtual desktops. AppStream 2.0 streams individual applications instead."
+        },
+        {
+          q: "Which service streams a single desktop application to users in a browser?",
+          options: ["Amazon WorkSpaces", "Amazon AppStream 2.0", "Amazon Connect", "Amazon SES"],
+          answer: [1],
+          explain: "Amazon AppStream 2.0 streams applications without giving users a full virtual desktop."
+        },
+        {
+          q: "Which service connects and manages IoT devices securely?",
+          options: ["AWS IoT Core", "AWS IoT Greengrass", "Amazon GameLift", "Amazon Managed Blockchain"],
+          answer: [0],
+          explain: "AWS IoT Core connects devices and routes their messages. Greengrass runs compute at the edge."
+        },
+        {
+          q: "Which statements about migration services are correct? (Select all that apply.)",
+          options: [
+            "AWS Application Migration Service is used for lift-and-shift server migration.",
+            "AWS DMS migrates databases.",
+            "AWS DataSync transfers files online.",
+            "AWS Snowball is used for large offline data transfers.",
+            "AWS DMS automatically converts all database schemas without SCT.",
+            "AWS Snowball is the best choice for continuous small file synchronization."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "MGN rehosts servers, DMS migrates databases, DataSync transfers files online and Snowball handles large offline transfers. DMS may need SCT for schema conversion, and Snowball is not for continuous small syncs."
+        },
+        {
+          q: "Which statements about developer, end-user and sustainability services are correct? (Select all that apply.)",
+          options: [
+            "AWS CodePipeline orchestrates CI/CD stages.",
+            "Amazon WorkSpaces provides virtual desktops.",
+            "AWS IoT Greengrass runs compute at the edge.",
+            "The Customer Carbon Footprint Tool estimates AWS usage emissions.",
+            "AWS CodeBuild is a deployment service.",
+            "Sustainability is not part of the Well-Architected Framework."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "CodePipeline orchestrates CI/CD, WorkSpaces provides virtual desktops, Greengrass runs edge compute and the Carbon Footprint Tool estimates emissions. CodeBuild builds and tests, and sustainability is the sixth Well-Architected pillar."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

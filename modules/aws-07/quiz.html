@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-07 Quiz · Security & Compliance</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-07-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-07 · Quiz · Domain 2</div>
+        <h1>Security & Compliance quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-07 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-07-quiz",
+      title: "AWS-07 Quiz · Security & Compliance",
+      pass: 70,
+      questions: [
+        {
+          q: "Under the shared responsibility model, which task belongs to the customer?",
+          options: [
+            "Securing the physical data center",
+            "Patching the hypervisor",
+            "Managing IAM permissions and data",
+            "Maintaining the underlying network hardware"
+          ],
+          answer: [2],
+          explain: "The customer is responsible for security in the cloud, including data, identities, IAM permissions and configuration. AWS secures the physical infrastructure and hypervisor."
+        },
+        {
+          q: "What is the best practice for the AWS account root user?",
+          options: [
+            "Use it for daily administration",
+            "Enable MFA and avoid using it for everyday tasks",
+            "Create access keys for it and share them with the team",
+            "Disable MFA to simplify login"
+          ],
+          answer: [1],
+          explain: "Enable MFA on the root user and avoid daily use. Root has full access and should be reserved for rare account-level tasks."
+        },
+        {
+          q: "What does the principle of least privilege mean?",
+          options: [
+            "Give every user administrator access",
+            "Grant only the permissions needed for the task",
+            "Use one shared account for all users",
+            "Disable logging to reduce costs"
+          ],
+          answer: [1],
+          explain: "Least privilege means granting only the permissions required to perform a task, and no more."
+        },
+        {
+          q: "An application running on EC2 needs to read an S3 bucket. What is the best way to grant access?",
+          options: [
+            "Store an IAM user's access keys in the application code",
+            "Attach an IAM role to the EC2 instance",
+            "Make the bucket public",
+            "Use the root user's access keys"
+          ],
+          answer: [1],
+          explain: "Attach an IAM role to the EC2 instance so the application gets temporary credentials automatically. Do not embed long-term access keys in code."
+        },
+        {
+          q: "In IAM, what happens when an explicit Deny and an Allow both apply?",
+          options: ["The Allow wins", "The Deny wins", "IAM returns an error", "The permissions are combined"],
+          answer: [1],
+          explain: "An explicit Deny always overrides an Allow in IAM policy evaluation."
+        },
+        {
+          q: "Which service records AWS API calls for auditing and investigation?",
+          options: ["Amazon CloudWatch", "AWS CloudTrail", "Amazon GuardDuty", "AWS Config"],
+          answer: [1],
+          explain: "AWS CloudTrail records API activity and account events, which supports auditing and investigations."
+        },
+        {
+          q: "Which service detects malicious or unusual activity such as compromised credentials?",
+          options: ["Amazon Inspector", "Amazon Macie", "Amazon GuardDuty", "AWS Artifact"],
+          answer: [2],
+          explain: "Amazon GuardDuty is a threat detection service that finds malicious or unusual activity."
+        },
+        {
+          q: "Which service scans EC2 instances and containers for software vulnerabilities?",
+          options: ["Amazon Inspector", "AWS Shield", "AWS WAF", "Amazon Macie"],
+          answer: [0],
+          explain: "Amazon Inspector is a vulnerability management service that scans workloads for software vulnerabilities and network exposure."
+        },
+        {
+          q: "Which service helps discover sensitive data such as personal information in S3 buckets?",
+          options: ["Amazon Macie", "Amazon GuardDuty", "AWS Config", "AWS KMS"],
+          answer: [0],
+          explain: "Amazon Macie uses machine learning and pattern matching to discover and protect sensitive data in Amazon S3."
+        },
+        {
+          q: "Which service provides managed protection against Distributed Denial of Service (DDoS) attacks?",
+          options: ["AWS WAF", "AWS Shield", "Amazon Inspector", "AWS Secrets Manager"],
+          answer: [1],
+          explain: "AWS Shield provides managed DDoS protection. Shield Advanced adds enhanced protection and response support."
+        },
+        {
+          q: "Which service filters HTTP and HTTPS requests to block SQL injection or bad bots?",
+          options: ["AWS WAF", "AWS Shield", "Amazon GuardDuty", "AWS KMS"],
+          answer: [0],
+          explain: "AWS WAF is a web application firewall that filters HTTP and HTTPS requests based on rules."
+        },
+        {
+          q: "Which service creates and manages encryption keys used by other AWS services?",
+          options: ["AWS Secrets Manager", "AWS KMS", "AWS Certificate Manager", "Amazon Cognito"],
+          answer: [1],
+          explain: "AWS Key Management Service (KMS) creates and manages encryption keys and controls their use."
+        },
+        {
+          q: "Where can a customer download AWS compliance reports such as SOC and ISO reports?",
+          options: ["AWS Artifact", "AWS Config", "Amazon CloudWatch", "AWS Trusted Advisor"],
+          answer: [0],
+          explain: "AWS Artifact is the portal for AWS compliance reports and agreements."
+        },
+        {
+          q: "Which statements about the shared responsibility model are correct? (Select all that apply.)",
+          options: [
+            "AWS is responsible for the physical security of data centers.",
+            "The customer is responsible for managing IAM permissions.",
+            "The customer is responsible for patching the guest operating system on EC2.",
+            "AWS is responsible for customer data classification.",
+            "The customer is responsible for the hypervisor.",
+            "Responsibility can shift depending on whether the service is IaaS, PaaS or SaaS."
+          ],
+          answer: [0, 1, 2, 5],
+          explain: "AWS secures facilities and the hypervisor. The customer manages identities, guest OS patching and data classification. The split changes with the service model."
+        },
+        {
+          q: "Which security service matches are correct? (Select all that apply.)",
+          options: [
+            "CloudTrail records API activity.",
+            "GuardDuty detects threats.",
+            "Inspector finds software vulnerabilities.",
+            "Shield protects against DDoS attacks.",
+            "Macie is a web application firewall.",
+            "KMS stores and rotates database passwords."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "CloudTrail audits API calls, GuardDuty detects threats, Inspector finds vulnerabilities and Shield protects against DDoS. Macie discovers sensitive S3 data, and Secrets Manager stores and rotates secrets."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

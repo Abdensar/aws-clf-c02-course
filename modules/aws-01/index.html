@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-01 · Cloud Computing Fundamentals</title>
+  <meta name="description" content="CLF-C02 Domain 1: cloud computing basics, IaaS/PaaS/SaaS, benefits, global infrastructure, Well-Architected Framework and CAF.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-01" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-01 · Domain 1 · 24% of the exam</div>
+        <h1>Cloud Computing Fundamentals</h1>
+        <p class="lead">This is the foundation of the whole exam. If you understand what the cloud is, the three service models, why companies move to AWS, and how AWS is built around the world, many questions become easy.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 1</span>
+          <span class="badge">Reading: ~35 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#what-is-cloud">What is cloud computing?</a></li>
+          <li><a href="#cloud-models">Cloud service and deployment models</a></li>
+          <li><a href="#benefits">Benefits and cloud economics</a></li>
+          <li><a href="#global-infrastructure">AWS global infrastructure</a></li>
+          <li><a href="#well-architected">Well-Architected Framework and CAF</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="what-is-cloud">
+        <h2>1. What is cloud computing?</h2>
+
+        <div class="callout note">
+          <div class="callout-title">Definition to remember</div>
+          <p><a class="term" href="../../glossary.html#cloud-computing" data-def="On-demand delivery of IT resources over the internet with pay-as-you-go pricing.">Cloud computing</a> is the <strong>on-demand delivery of IT resources over the internet</strong> with <strong>pay-as-you-go pricing</strong>. You do not buy or maintain the physical servers. You use computing power, storage, databases and other services when you need them.</p>
+        </div>
+
+        <p>Before the cloud, a company that needed a website bought servers, rented space in a data center, paid for power and cooling, hired people to maintain everything, and guessed how much capacity it would need. If the guess was wrong, the company either wasted money or crashed under traffic.</p>
+
+        <p>With AWS, you open a browser, choose a service, and start using it in minutes. You pay for what you use, and you can stop when you are done. AWS owns and maintains the physical <a class="term" href="../../glossary.html#data-center" data-def="A physical building full of servers, storage and networking equipment.">data centers</a>; you focus on your application and your data.</p>
+
+        <div class="callout tip">
+          <div class="callout-title">Simple analogy</div>
+          <p>Think of electricity. You do not build a power plant to light your house. You plug into the grid and pay for the electricity you use. Cloud computing is the same idea for servers, storage and databases: <strong>computing as a utility</strong>.</p>
+        </div>
+
+        <h3>Five key characteristics</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Characteristic</th><th>What it means in plain English</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>On-demand self-service</strong></td><td>You create resources yourself, without calling or emailing AWS.</td></tr>
+              <tr><td><strong>Broad network access</strong></td><td>You can reach services over the internet from laptops, phones and servers.</td></tr>
+              <tr><td><strong>Resource pooling</strong></td><td>AWS shares huge pools of hardware between many customers securely.</td></tr>
+              <tr><td><strong>Rapid elasticity</strong></td><td>Resources can grow or shrink quickly as demand changes.</td></tr>
+              <tr><td><strong>Measured service</strong></td><td>Usage is measured, so you pay only for what you consume.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Traditional data center vs cloud</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Question</th><th>Traditional data center</th><th>AWS Cloud</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Who owns the hardware?</td><td>Your company</td><td>AWS</td></tr>
+              <tr><td>Upfront cost</td><td>Large <a class="term" href="../../glossary.html#capex" data-def="Capital expenditure: money spent upfront on physical assets such as servers and buildings.">CapEx</a></td><td>Low upfront cost, mostly <a class="term" href="../../glossary.html#opex" data-def="Operational expenditure: ongoing pay-as-you-go costs.">OpEx</a></td></tr>
+              <tr><td>Capacity planning</td><td>Guess and buy ahead of time</td><td>Scale up or down on demand</td></tr>
+              <tr><td>Time to launch</td><td>Weeks or months</td><td>Minutes</td></tr>
+              <tr><td>Maintenance</td><td>You patch, replace and upgrade</td><td>AWS maintains the physical infrastructure</td></tr>
+              <tr><td>Global reach</td><td>Build or rent new sites</td><td>Deploy in AWS Regions worldwide</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam trap</div>
+          <p>If a question says <strong>"pay only for what you use"</strong>, <strong>"no upfront investment"</strong> or <strong>"on-demand"</strong>, it is describing cloud computing and its <a class="term" href="../../glossary.html#opex" data-def="Operational expenditure: ongoing pay-as-you-go costs.">OpEx</a> model. Do not confuse this with buying reserved hardware.</p>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#cloud-computing">Cloud computing</a>
+          <a class="chip" href="../../glossary.html#data-center">Data center</a>
+          <a class="chip" href="../../glossary.html#capex">CapEx</a>
+          <a class="chip" href="../../glossary.html#opex">OpEx</a>
+          <a class="chip" href="../../glossary.html#elasticity">Elasticity</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="cloud-models">
+        <h2>2. Cloud service and deployment models</h2>
+
+        <p>The exam loves to ask: <em>"Who manages what?"</em> The service model tells you how much AWS manages and how much you manage.</p>
+
+        <h3>The four service models</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th>You manage</th><th>AWS manages</th><th>AWS examples</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#iaas" data-def="Infrastructure as a Service: you rent virtual infrastructure and manage the OS and applications.">IaaS</a></strong><br><span class="muted small">Infrastructure as a Service</span></td>
+                <td>Operating system, middleware, runtime, applications, data</td>
+                <td>Servers, storage, networking, virtualization</td>
+                <td>Amazon EC2, Amazon EBS, Amazon VPC</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#paas" data-def="Platform as a Service: AWS manages the platform; you deploy your application.">PaaS</a></strong><br><span class="muted small">Platform as a Service</span></td>
+                <td>Applications and data</td>
+                <td>Infrastructure, OS, runtime, middleware</td>
+                <td>AWS Elastic Beanstalk, Amazon RDS</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#saas" data-def="Software as a Service: a complete application managed by the provider.">SaaS</a></strong><br><span class="muted small">Software as a Service</span></td>
+                <td>Only your users and their data</td>
+                <td>Everything: infrastructure, platform and application</td>
+                <td>Amazon WorkMail, Amazon Chime</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#faas" data-def="Function as a Service: run code on demand without managing servers.">FaaS</a></strong><br><span class="muted small">Function as a Service / serverless</span></td>
+                <td>Only your function code and configuration</td>
+                <td>Servers, scaling, runtime, availability</td>
+                <td>AWS Lambda</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Memory hook</div>
+          <p><strong>IaaS</strong> = you get the raw building blocks. <strong>PaaS</strong> = you get a ready platform. <strong>SaaS</strong> = you get the finished software. <strong>FaaS</strong> = you get to run one function, and AWS handles everything else.</p>
+        </div>
+
+        <h3>Who manages what? (responsibility view)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Data and access</td><td>You</td><td>You</td><td>You</td></tr>
+              <tr><td>Applications</td><td>You</td><td>You</td><td>AWS</td></tr>
+              <tr><td>Runtime and middleware</td><td>You</td><td>AWS</td><td>AWS</td></tr>
+              <tr><td>Operating system</td><td>You</td><td>AWS</td><td>AWS</td></tr>
+              <tr><td>Virtualization</td><td>AWS</td><td>AWS</td><td>AWS</td></tr>
+              <tr><td>Servers, storage, network</td><td>AWS</td><td>AWS</td><td>AWS</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">Exam pattern</div>
+          <ul class="mb-0">
+            <li>"Which model gives the customer the <strong>most control</strong>?" → <strong>IaaS</strong>.</li>
+            <li>"Which model requires the <strong>least management</strong> from the customer?" → <strong>SaaS</strong>.</li>
+            <li>"Run code without provisioning or managing servers." → <strong>FaaS / AWS Lambda</strong>.</li>
+          </ul>
+        </div>
+
+        <h3>Deployment models</h3>
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#public-cloud" data-def="Cloud resources owned by a provider and shared over the internet, such as AWS.">Public cloud</a></h4>
+            <p class="mb-0 small">Resources are owned and operated by a cloud provider and shared securely by many customers. AWS itself is a public cloud. Fast to start, no hardware to buy.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#private-cloud" data-def="Cloud infrastructure dedicated to one organization, often on-premises.">Private cloud</a></h4>
+            <p class="mb-0 small">Cloud infrastructure used by a single organization. It can be on-premises or hosted. Gives more control, but you carry more cost and management.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#hybrid-cloud" data-def="A mix of on-premises or private cloud and public cloud, with data and apps moving between them.">Hybrid cloud</a></h4>
+            <p class="mb-0 small">Combines on-premises or private cloud with a public cloud such as AWS. Common when some data must stay on-site but other workloads can move to AWS.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#multi-cloud" data-def="Using two or more public cloud providers at the same time.">Multi-cloud</a></h4>
+            <p class="mb-0 small">Using two or more public cloud providers. Can reduce lock-in or let each team use the best service for the job. It also adds complexity.</p>
+          </div>
+        </div>
+
+        <p class="small muted" style="margin-top:12px">There is also the <a class="term" href="../../glossary.html#community-cloud" data-def="Cloud infrastructure shared by several organizations with common requirements, such as compliance.">community cloud</a> model: several organizations with shared concerns use the same cloud. It appears on the exam much less often than public, private and hybrid.</p>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam trap</div>
+          <p>"Keep some systems on-premises and move others to AWS" is <strong>hybrid</strong>, not multi-cloud. Multi-cloud means <strong>two or more public cloud providers</strong>.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="benefits">
+        <h2>3. Benefits and cloud economics</h2>
+
+        <p>AWS lists six main advantages of cloud computing. Learn them, because exam questions often paraphrase them.</p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0">1. Trade fixed expense for variable expense</h4>
+            <p class="mb-0 small">Instead of buying servers in advance, you pay only when you use resources. This is the shift from <a class="term" href="../../glossary.html#capex" data-def="Capital expenditure: money spent upfront on physical assets.">CapEx</a> to <a class="term" href="../../glossary.html#opex" data-def="Operational expenditure: ongoing pay-as-you-go costs.">OpEx</a>.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">2. Benefit from massive economies of scale</h4>
+            <p class="mb-0 small">Because AWS buys hardware and bandwidth at enormous scale, the cost per unit is lower, and savings can be passed to customers.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">3. Stop guessing capacity</h4>
+            <p class="mb-0 small">You no longer buy for peak demand and waste money. You scale up when traffic grows and scale down when it drops.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">4. Increase speed and agility</h4>
+            <p class="mb-0 small">New resources are ready in minutes. Teams can experiment, test and release faster.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">5. Stop spending money running data centers</h4>
+            <p class="mb-0 small">AWS handles power, cooling, physical security, hardware replacement and facilities. Your team focuses on the business.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">6. Go global in minutes</h4>
+            <p class="mb-0 small">Deploy your application in multiple <a class="term" href="../../glossary.html#region" data-def="A separate geographic area containing multiple Availability Zones.">Regions</a> to reach users with lower <a class="term" href="../../glossary.html#latency" data-def="The delay before data starts to move; lower latency means faster response.">latency</a>.</p>
+          </div>
+        </div>
+
+        <h3>CapEx vs OpEx</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th></th><th>CapEx (capital expenditure)</th><th>OpEx (operational expenditure)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>What it is</strong></td><td>Large upfront purchase of physical assets</td><td>Ongoing cost of running the business</td></tr>
+              <tr><td><strong>Examples</strong></td><td>Servers, network switches, buildings</td><td>Monthly AWS bill, electricity, subscriptions</td></tr>
+              <tr><td><strong>Cloud model</strong></td><td>Low or none</td><td>Pay-as-you-go</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Scalability vs elasticity</h3>
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#scalability" data-def="The ability of a system to handle growth by adding resources.">Scalability</a></h4>
+            <p class="mb-0 small">The ability to handle growth. <strong>Vertical scaling</strong> means making one server bigger (more CPU or RAM). <strong>Horizontal scaling</strong> means adding more servers.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#elasticity" data-def="The ability to automatically add or remove resources as demand changes.">Elasticity</a></h4>
+            <p class="mb-0 small">The ability to <strong>automatically</strong> add resources when demand rises and remove them when demand falls. Elasticity matches capacity to actual need.</p>
+          </div>
+        </div>
+
+        <div class="callout note">
+          <div class="callout-title">Total cost of ownership (TCO)</div>
+          <p><a class="term" href="../../glossary.html#tco" data-def="Total cost of ownership: the full cost of owning and running IT, including hardware, power, staff and maintenance.">TCO</a> is the full cost of owning IT: hardware, software, power, cooling, real estate, staff and maintenance. Moving to AWS can lower TCO because you stop paying for idle capacity and data center operations.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam trap</div>
+          <p>"Variable expense" means you <strong>pay only for what you use</strong>. "Economies of scale" means <strong>AWS's size lowers unit costs</strong>. Do not mix the two.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="global-infrastructure">
+        <h2>4. AWS global infrastructure</h2>
+
+        <p>AWS runs physical infrastructure all over the world. The exam expects you to know the difference between a Region, an Availability Zone and an edge location.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Component</th><th>What it is</th><th>Why it matters</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#region" data-def="A separate geographic area with multiple isolated Availability Zones.">Region</a></strong></td>
+                <td>A geographic area, such as Europe (Paris), that contains multiple Availability Zones.</td>
+                <td>Choose a Region for compliance, latency, service availability and price.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#availability-zone" data-def="One or more isolated data centers in a Region, with redundant power and networking.">Availability Zone (AZ)</a></strong></td>
+                <td>One or more discrete data centers with redundant power, networking and connectivity inside a Region.</td>
+                <td>Use multiple AZs so one failure does not take down your application.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#edge-location" data-def="A site close to users that caches content for services such as Amazon CloudFront.">Edge location</a></strong></td>
+                <td>A point of presence close to users, used by Amazon CloudFront and Route 53.</td>
+                <td>Delivers content with lower latency. It is not where you run EC2 instances.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#local-zone" data-def="A small extension of an AWS Region placed close to a large population center.">Local Zone</a></strong></td>
+                <td>An extension of a Region placed in a large city.</td>
+                <td>Brings compute and storage closer to users for very low latency.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#wavelength" data-def="AWS infrastructure placed at the edge of 5G networks for ultra-low-latency mobile apps.">Wavelength Zone</a></strong></td>
+                <td>AWS infrastructure inside 5G networks.</td>
+                <td>For mobile and edge applications that need ultra-low latency.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#outposts" data-def="AWS hardware installed in your own data center for a hybrid experience.">AWS Outposts</a></strong></td>
+                <td>AWS hardware rack installed in your own data center.</td>
+                <td>Run AWS services on-premises for hybrid workloads.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Visual: how a Region is built</h3>
+        <svg viewBox="0 0 760 320" role="img" aria-label="Diagram of an AWS Region with three Availability Zones and separate edge locations" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+          <rect x="16" y="16" width="500" height="288" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 6"/>
+          <text x="36" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">AWS Region</text>
+          <text x="132" y="46" font-family="Segoe UI, sans-serif" font-size="11.5" fill="var(--muted)">e.g. eu-west-3 (Paris)</text>
+
+          <g font-family="Segoe UI, sans-serif">
+            <rect x="36" y="62" width="140" height="220" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="52" y="86" font-size="12.5" font-weight="700" fill="var(--text)">Availability Zone A</text>
+            <rect x="52" y="100" width="108" height="66" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+            <text x="64" y="122" font-size="11" fill="var(--text-soft)">Data center(s)</text>
+            <text x="64" y="138" font-size="10" fill="var(--muted)">redundant power</text>
+            <text x="64" y="153" font-size="10" fill="var(--muted)">redundant network</text>
+            <text x="52" y="196" font-size="10.5" fill="var(--muted)">Isolated failure domain</text>
+            <text x="52" y="214" font-size="10.5" fill="var(--muted)">Low-latency link to</text>
+            <text x="52" y="229" font-size="10.5" fill="var(--muted)">other AZs</text>
+          </g>
+
+          <g font-family="Segoe UI, sans-serif">
+            <rect x="196" y="62" width="140" height="220" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="212" y="86" font-size="12.5" font-weight="700" fill="var(--text)">Availability Zone B</text>
+            <rect x="212" y="100" width="108" height="66" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+            <text x="224" y="122" font-size="11" fill="var(--text-soft)">Data center(s)</text>
+            <text x="224" y="138" font-size="10" fill="var(--muted)">redundant power</text>
+            <text x="224" y="153" font-size="10" fill="var(--muted)">redundant network</text>
+            <text x="212" y="196" font-size="10.5" fill="var(--muted)">Isolated failure domain</text>
+            <text x="212" y="214" font-size="10.5" fill="var(--muted)">Low-latency link to</text>
+            <text x="212" y="229" font-size="10.5" fill="var(--muted)">other AZs</text>
+          </g>
+
+          <g font-family="Segoe UI, sans-serif">
+            <rect x="356" y="62" width="140" height="220" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="372" y="86" font-size="12.5" font-weight="700" fill="var(--text)">Availability Zone C</text>
+            <rect x="372" y="100" width="108" height="66" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+            <text x="384" y="122" font-size="11" fill="var(--text-soft)">Data center(s)</text>
+            <text x="384" y="138" font-size="10" fill="var(--muted)">redundant power</text>
+            <text x="384" y="153" font-size="10" fill="var(--muted)">redundant network</text>
+            <text x="372" y="196" font-size="10.5" fill="var(--muted)">Isolated failure domain</text>
+            <text x="372" y="214" font-size="10.5" fill="var(--muted)">Low-latency link to</text>
+            <text x="372" y="229" font-size="10.5" fill="var(--muted)">other AZs</text>
+          </g>
+
+          <rect x="540" y="16" width="204" height="288" rx="16" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="560" y="46" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="var(--amber)">Edge locations</text>
+          <text x="560" y="68" font-family="Segoe UI, sans-serif" font-size="11" fill="var(--muted)">CloudFront caches content</text>
+          <text x="560" y="84" font-family="Segoe UI, sans-serif" font-size="11" fill="var(--muted)">close to users</text>
+          <circle cx="600" cy="130" r="22" fill="var(--surface)" stroke="var(--brand)"/>
+          <text x="600" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">PoP</text>
+          <circle cx="664" cy="130" r="22" fill="var(--surface)" stroke="var(--brand)"/>
+          <text x="664" y="135" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">PoP</text>
+          <circle cx="632" cy="186" r="22" fill="var(--surface)" stroke="var(--brand)"/>
+          <text x="632" y="191" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">PoP</text>
+          <text x="560" y="238" font-family="Segoe UI, sans-serif" font-size="11" fill="var(--muted)">Hundreds worldwide</text>
+          <text x="560" y="256" font-family="Segoe UI, sans-serif" font-size="11" fill="var(--muted)">Not for EC2 workloads</text>
+
+          <line x1="520" y1="160" x2="536" y2="160" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow)"/>
+        </svg>
+
+        <h3>How to choose a Region</h3>
+        <ol>
+          <li><strong>Compliance and data residency:</strong> laws may require data to stay in a country or region. This is often the first factor.</li>
+          <li><strong>Latency:</strong> choose a Region close to your users for faster responses.</li>
+          <li><strong>Service availability:</strong> not every AWS service is available in every Region.</li>
+          <li><strong>Pricing:</strong> prices vary between Regions.</li>
+          <li><strong>Disaster recovery:</strong> you may use a second Region for business continuity.</li>
+        </ol>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>An <strong>Availability Zone is not the same as a data center</strong>. An AZ is one or more data centers.</li>
+            <li>A <strong>Region must have at least two AZs</strong> (most have three or more).</li>
+            <li><strong>Edge locations</strong> are for content delivery and DNS, not for running your EC2 servers.</li>
+            <li>If a question mentions <strong>data sovereignty or local laws</strong>, choose the Region based on <strong>compliance</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#region">Region</a>
+          <a class="chip" href="../../glossary.html#availability-zone">Availability Zone</a>
+          <a class="chip" href="../../glossary.html#edge-location">Edge location</a>
+          <a class="chip" href="../../glossary.html#local-zone">Local Zone</a>
+          <a class="chip" href="../../glossary.html#wavelength">Wavelength</a>
+          <a class="chip" href="../../glossary.html#outposts">Outposts</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="well-architected">
+        <h2>5. Well-Architected Framework and CAF</h2>
+
+        <h3>The AWS Well-Architected Framework</h3>
+        <p>The <a class="term" href="../../glossary.html#well-architected-framework" data-def="A set of best practices and design principles for building secure, reliable, efficient and cost-effective workloads on AWS.">Well-Architected Framework</a> is a set of best practices for designing workloads on AWS. It is built on <strong>six pillars</strong>.</p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0">1. Operational excellence</h4>
+            <p class="mb-0 small">Run and monitor systems, improve processes and automate changes. <em>Question: can you operate and improve this workload?</em></p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">2. Security</h4>
+            <p class="mb-0 small">Protect data, systems and assets with identity, encryption and least privilege. <em>Question: is it secure?</em></p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">3. Reliability</h4>
+            <p class="mb-0 small">Recover from failures, meet demand and plan for disaster recovery. <em>Question: will it keep working?</em></p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">4. Performance efficiency</h4>
+            <p class="mb-0 small">Use resources efficiently and choose the right size and type. <em>Question: is it fast and efficient?</em></p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">5. Cost optimization</h4>
+            <p class="mb-0 small">Avoid unnecessary cost and choose the right pricing model. <em>Question: are you paying only for what you need?</em></p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">6. Sustainability</h4>
+            <p class="mb-0 small">Reduce the environmental impact of your workloads. <em>Question: are you using resources responsibly?</em></p>
+          </div>
+        </div>
+
+        <div class="callout note">
+          <div class="callout-title">Well-Architected Tool</div>
+          <p>The <strong>AWS Well-Architected Tool</strong> is a free service in the AWS console. It asks questions about your workload, compares your answers with the six pillars, and creates an improvement plan.</p>
+        </div>
+
+        <h3>General design principles</h3>
+        <ul>
+          <li><strong>Stop guessing capacity.</strong> Scale based on real demand.</li>
+          <li><strong>Test at production scale.</strong> Validate before real traffic arrives.</li>
+          <li><strong>Automate</strong> to make experimentation and recovery easier.</li>
+          <li><strong>Allow for evolutionary architectures.</strong> Systems should be able to change over time.</li>
+          <li><strong>Drive architecture with data.</strong> Measure, then decide.</li>
+          <li><strong>Prepare for failure.</strong> Assume components will fail and design around it.</li>
+          <li><strong>Implement security at every layer.</strong> Do not rely on one control.</li>
+          <li><strong>Apply least privilege.</strong> Give only the permissions that are needed.</li>
+        </ul>
+
+        <h3>The AWS Cloud Adoption Framework (CAF)</h3>
+        <p>The <a class="term" href="../../glossary.html#caf" data-def="AWS Cloud Adoption Framework: guidance to help organizations plan and execute their move to the cloud.">AWS Cloud Adoption Framework (CAF)</a> helps an <strong>organization</strong> plan and manage its move to the cloud. It is about people, process and governance, not just technology.</p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0">Six perspectives</h4>
+            <ul class="mb-0 small">
+              <li><strong>Business</strong> — business value and outcomes</li>
+              <li><strong>People</strong> — roles, skills and change management</li>
+              <li><strong>Governance</strong> — controls, risk and compliance</li>
+              <li><strong>Platform</strong> — architecture and technology</li>
+              <li><strong>Security</strong> — security and compliance controls</li>
+              <li><strong>Operations</strong> — running the cloud environment</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">Four phases</h4>
+            <ol class="mb-0 small">
+              <li><strong>Envision</strong> — define the cloud vision and goals</li>
+              <li><strong>Align</strong> — identify gaps and plan work</li>
+              <li><strong>Launch</strong> — deliver pilot workloads</li>
+              <li><strong>Scale</strong> — expand and improve across the organization</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">Do not confuse them</div>
+          <p><strong>Well-Architected Framework</strong> = how to design a good <em>workload</em>. <strong>CAF</strong> = how an <em>organization</em> adopts the cloud. If the question mentions business, people, governance or adoption phases, it is CAF. If it mentions pillars, reliability or cost optimization, it is Well-Architected.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam trap</div>
+          <p>There are <strong>six</strong> Well-Architected pillars, not five. <strong>Sustainability</strong> was added in 2021. A common wrong answer lists "scalability" as a pillar — scalability is a design concept, not a pillar.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>6. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for Domain 1</h3>
+        <ul>
+          <li>Cloud = <strong>on-demand, pay-as-you-go</strong>, no upfront hardware purchase.</li>
+          <li><strong>IaaS</strong> gives the most control; <strong>SaaS</strong> requires the least management; <strong>FaaS</strong> means running code without servers (Lambda).</li>
+          <li>Deployment models: <strong>public</strong>, <strong>private</strong>, <strong>hybrid</strong>, <strong>multi-cloud</strong>.</li>
+          <li>The six advantages include trading <strong>CapEx for OpEx</strong>, economies of scale, stopping capacity guessing, speed, no data center operations and going global in minutes.</li>
+          <li><strong>Scalability</strong> = ability to grow. <strong>Elasticity</strong> = automatic grow and shrink.</li>
+          <li>A <strong>Region</strong> contains at least two <strong>Availability Zones</strong>. An AZ contains one or more data centers.</li>
+          <li><strong>Edge locations</strong> are used by CloudFront to cache content near users.</li>
+          <li><strong>Six Well-Architected pillars</strong>: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.</li>
+          <li><strong>CAF</strong>: six perspectives (business, people, governance, platform, security, operations) and four phases (envision, align, launch, scale).</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not say an AZ is exactly one data center. It is <strong>one or more</strong>.</li>
+            <li>Do not choose an edge location for general compute. Use a Region and AZ.</li>
+            <li>Do not confuse <strong>hybrid</strong> (on-prem + cloud) with <strong>multi-cloud</strong> (two or more public clouds).</li>
+            <li>Do not call "scalability" a Well-Architected pillar.</li>
+            <li>Do not confuse the <strong>Well-Architected Framework</strong> with the <strong>CAF</strong>.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <p class="small muted">Tick these mentally. If you cannot explain one, reread that section before the quiz.</p>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can define cloud computing in one sentence.</span></li>
+          <li><span class="box">✓</span><span>I can explain IaaS, PaaS, SaaS and FaaS with one AWS example each.</span></li>
+          <li><span class="box">✓</span><span>I can name the four deployment models.</span></li>
+          <li><span class="box">✓</span><span>I can list the six advantages of cloud computing.</span></li>
+          <li><span class="box">✓</span><span>I can explain CapEx vs OpEx and TCO.</span></li>
+          <li><span class="box">✓</span><span>I can explain scalability vs elasticity.</span></li>
+          <li><span class="box">✓</span><span>I can describe a Region, an AZ and an edge location without mixing them up.</span></li>
+          <li><span class="box">✓</span><span>I can name the six Well-Architected pillars.</span></li>
+          <li><span class="box">✓</span><span>I can explain what the CAF is and its six perspectives.</span></li>
+          <li><span class="box">✓</span><span>I know why compliance is often the first factor when choosing a Region.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: explore the AWS global infrastructure</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 15 minutes · no paid resources</div>
+          <ol class="mb-0">
+            <li>Sign in to the AWS Management Console. If you are new, enable MFA on the root user.</li>
+            <li>Look at the <strong>Region selector</strong> in the top-right corner. Switch between two Regions and notice that the service list and prices can differ.</li>
+            <li>Open <strong>Billing and Cost Management</strong> and look at the <strong>Billing dashboard</strong>. Find the Free Tier usage section.</li>
+            <li>Create a <strong>zero-spend budget</strong> in AWS Budgets so you get an alert if any cost appears. Creating a budget is free.</li>
+            <li>Open the <strong>AWS Global Infrastructure</strong> page on the AWS website and find the Region closest to you. Count its Availability Zones.</li>
+            <li>Do not launch paid resources. If you create anything, delete it before you finish.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>Explain the diagram in section 4 out loud, without looking. If you can say "a Region contains multiple isolated Availability Zones, and edge locations cache content near users", you have mastered a common exam topic.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-01 · Cloud Computing Fundamentals · Domain 1 (24%). Next: AWS-02 Amazon EC2.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-06 · Database Fundamentals</title>
+  <meta name="description" content="CLF-C02: relational and NoSQL databases, RDS, Aurora, DynamoDB, Redshift and caching.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-06" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-06 · Domain 3 · Databases</div>
+        <h1>Database Fundamentals</h1>
+        <p class="lead">AWS offers managed relational databases, NoSQL databases, data warehouses, caches, graph databases and more. The exam mostly tests which database fits which job, and the difference between Multi-AZ and read replicas.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 3</span>
+          <span class="badge">Reading: ~30 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#database-basics">Database basics</a></li>
+          <li><a href="#rds-aurora">RDS and Aurora</a></li>
+          <li><a href="#dynamodb">DynamoDB</a></li>
+          <li><a href="#other-databases">Other databases and caching</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="database-basics">
+        <h2>1. Database basics</h2>
+
+        <p>A <a class="term" href="../../glossary.html#relational-database" data-def="A database that stores data in tables with rows, columns and relationships.">relational database</a> stores data in tables with rows and columns. It uses SQL and a fixed schema. A <a class="term" href="../../glossary.html#nosql" data-def="A database designed for flexible schemas and horizontal scaling, often key-value or document based.">NoSQL database</a> is more flexible and is often built for very large scale.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Best for</th><th>AWS examples</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Relational (SQL)</strong></td><td>Transactions, joins, strict schema, business apps</td><td>Amazon RDS, Amazon Aurora</td></tr>
+              <tr><td><strong>Key-value / document</strong></td><td>Sessions, carts, catalogs, high-scale apps</td><td>Amazon DynamoDB, Amazon DocumentDB</td></tr>
+              <tr><td><strong>Data warehouse</strong></td><td>Analytics on large historical data</td><td>Amazon Redshift</td></tr>
+              <tr><td><strong>Cache</strong></td><td>Fast temporary data, reduce database load</td><td>Amazon ElastiCache</td></tr>
+              <tr><td><strong>Graph</strong></td><td>Relationships, social networks, fraud graphs</td><td>Amazon Neptune</td></tr>
+              <tr><td><strong>Time series</strong></td><td>Metrics and events over time</td><td>Amazon Timestream</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong><a class="term" href="../../glossary.html#oltp" data-def="Online Transaction Processing: many small, fast read and write transactions.">OLTP</a></strong> workloads handle many small transactions, such as an online shop. <strong><a class="term" href="../../glossary.html#olap" data-def="Online Analytical Processing: complex queries over large amounts of historical data.">OLAP</a></strong> workloads run complex analysis over large historical data, such as a data warehouse.</p>
+
+        <div class="callout tip">
+          <div class="callout-title">Managed vs self-managed</div>
+          <p>A managed database service handles provisioning, patching, backups, monitoring and failover. You focus on schema, queries and data. Self-managed databases on EC2 give more control but add operational work.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>RDS is relational.</strong> Do not choose RDS for a schemaless key-value workload.</li>
+            <li><strong>DynamoDB is NoSQL</strong> and serverless; it is not a relational database.</li>
+            <li><strong>OLTP</strong> = transactions; <strong>OLAP</strong> = analytics.</li>
+            <li>A read replica improves read scaling; it is not the same as a Multi-AZ standby.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="rds-aurora">
+        <h2>2. RDS and Aurora</h2>
+
+        <p><a class="term" href="../../glossary.html#rds" data-def="Amazon Relational Database Service: a managed service for relational database engines.">Amazon RDS</a> is a managed relational database service. It supports MySQL, PostgreSQL, MariaDB, Oracle and Microsoft SQL Server. AWS handles patching, backups, monitoring and failover.</p>
+
+        <h3>RDS features</h3>
+        <ul>
+          <li><strong><a class="term" href="../../glossary.html#rds-multi-az" data-def="An RDS deployment with a synchronous standby in another Availability Zone for failover.">Multi-AZ</a></strong>: a synchronous standby in another AZ. If the primary fails, RDS fails over automatically. It is for availability, not read scaling.</li>
+          <li><strong><a class="term" href="../../glossary.html#read-replica" data-def="A read-only copy of a database that serves read traffic and reduces load on the primary.">Read replica</a></strong>: an asynchronous copy that serves read-only queries. It reduces read load and can be promoted if needed.</li>
+          <li><strong><a class="term" href="../../glossary.html#automated-backup" data-def="Automatic daily backups and transaction logs that allow point-in-time recovery.">Automated backups</a></strong>: daily backups and transaction logs with point-in-time recovery.</li>
+          <li><strong><a class="term" href="../../glossary.html#db-snapshot" data-def="A manual backup of a database instance or cluster stored in Amazon S3.">DB snapshots</a></strong>: manual backups you control; you can copy them to other Regions.</li>
+          <li><strong>Encryption</strong>: KMS encryption at rest; TLS in transit; IAM database authentication for some engines.</li>
+        </ul>
+
+        <p><a class="term" href="../../glossary.html#aurora" data-def="Amazon Aurora: a MySQL- and PostgreSQL-compatible relational database built for the cloud.">Amazon Aurora</a> is a MySQL- and PostgreSQL-compatible database built by AWS. It is faster than standard MySQL and PostgreSQL and uses a distributed storage layer that keeps <strong>six copies of data across three Availability Zones</strong>. Storage grows automatically. Aurora also offers <a class="term" href="../../glossary.html#aurora-serverless" data-def="An Aurora mode that automatically scales database capacity up and down based on demand.">Aurora Serverless</a>, Global Database and Backtrack.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Multi-AZ</th><th>Read replica</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Purpose</td><td>High availability and failover</td><td>Scale read traffic</td></tr>
+              <tr><td>Replication</td><td>Synchronous</td><td>Asynchronous</td></tr>
+              <tr><td>Reads from standby?</td><td>No, normally</td><td>Yes</td></tr>
+              <tr><td>Automatic failover?</td><td>Yes</td><td>Manual promotion</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Multi-AZ</strong> is for availability. <strong>Read replicas</strong> are for read performance.</li>
+            <li>Multi-AZ replication is synchronous; read replica replication is asynchronous.</li>
+            <li>Aurora storage is replicated across <strong>three AZs</strong> with six copies.</li>
+            <li>RDS is managed, but you still choose the engine, instance class and storage.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#rds">Amazon RDS</a>
+          <a class="chip" href="../../glossary.html#aurora">Amazon Aurora</a>
+          <a class="chip" href="../../glossary.html#rds-multi-az">Multi-AZ</a>
+          <a class="chip" href="../../glossary.html#read-replica">Read replica</a>
+          <a class="chip" href="../../glossary.html#db-snapshot">DB snapshot</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="dynamodb">
+        <h2>3. DynamoDB</h2>
+
+        <p><a class="term" href="../../glossary.html#dynamodb" data-def="Amazon DynamoDB: a fully managed serverless NoSQL key-value and document database.">Amazon DynamoDB</a> is a fully managed, serverless NoSQL database. It provides single-digit millisecond performance at almost any scale. You do not manage servers, patching or replication.</p>
+
+        <h3>Key concepts</h3>
+        <ul>
+          <li><strong>Table</strong>: a collection of items. DynamoDB is schemaless apart from the key.</li>
+          <li><strong><a class="term" href="../../glossary.html#partition-key" data-def="The primary key attribute that determines how DynamoDB distributes items across partitions.">Partition key</a></strong>: determines where an item is stored. A composite key adds a sort key.</li>
+          <li><strong>Capacity modes</strong>: on-demand (pay per request) or provisioned (set read/write capacity).</li>
+          <li><strong><a class="term" href="../../glossary.html#dynamodb-accelerator" data-def="An in-memory cache for DynamoDB that reduces read latency.">DynamoDB Accelerator (DAX)</a></strong>: an in-memory cache for microsecond read performance.</li>
+          <li><strong><a class="term" href="../../glossary.html#global-tables" data-def="A DynamoDB feature that replicates a table across multiple Regions.">Global tables</a></strong>: multi-Region, multi-active replication.</li>
+          <li><strong><a class="term" href="../../glossary.html#dynamodb-streams" data-def="A time-ordered log of item changes in a DynamoDB table.">DynamoDB Streams</a></strong>: a change log that can trigger Lambda or other processing.</li>
+          <li><strong>TTL</strong>: automatically expires old items.</li>
+        </ul>
+
+        <p>Common uses include shopping carts, user sessions, game state, leaderboards, IoT data and high-scale web apps. Choose DynamoDB when you need predictable low latency at scale and can design around access patterns instead of joins.</p>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>DynamoDB is <strong>NoSQL</strong>, not relational. It does not support joins.</li>
+            <li>DAX is a <strong>cache</strong> for DynamoDB, not a separate database.</li>
+            <li>Global tables provide multi-Region replication; they are not the same as RDS read replicas.</li>
+            <li>On-demand capacity is best for unpredictable traffic; provisioned capacity can be cheaper for steady traffic.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#dynamodb">DynamoDB</a>
+          <a class="chip" href="../../glossary.html#partition-key">Partition key</a>
+          <a class="chip" href="../../glossary.html#dynamodb-accelerator">DAX</a>
+          <a class="chip" href="../../glossary.html#global-tables">Global tables</a>
+          <a class="chip" href="../../glossary.html#dynamodb-streams">DynamoDB Streams</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="other-databases">
+        <h2>4. Other databases and caching</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Type</th><th>Best for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#redshift" data-def="Amazon Redshift: a managed data warehouse for large-scale analytics.">Amazon Redshift</a></strong></td><td>Data warehouse (OLAP)</td><td>Analytics, reporting, large historical datasets; columnar storage.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#elasticache" data-def="Amazon ElastiCache: managed in-memory caching with Redis or Memcached.">Amazon ElastiCache</a></strong></td><td>In-memory cache</td><td>Reduce database load, session stores, real-time leaderboards.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#documentdb" data-def="Amazon DocumentDB: a managed document database compatible with MongoDB.">Amazon DocumentDB</a></strong></td><td>Document (NoSQL)</td><td>MongoDB-compatible document workloads.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#neptune" data-def="Amazon Neptune: a managed graph database for highly connected data.">Amazon Neptune</a></strong></td><td>Graph</td><td>Social networks, recommendation engines, fraud detection.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#keyspaces" data-def="Amazon Keyspaces: a managed Apache Cassandra-compatible database.">Amazon Keyspaces</a></strong></td><td>Wide-column (NoSQL)</td><td>Cassandra-compatible workloads.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#qldb" data-def="Amazon QLDB: a managed ledger database with an immutable, verifiable history.">Amazon QLDB</a></strong></td><td>Ledger</td><td>Immutable audit history and verifiable records.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#timestream" data-def="Amazon Timestream: a managed time-series database for metrics and events.">Amazon Timestream</a></strong></td><td>Time series</td><td>IoT telemetry, metrics, events over time.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#opensearch" data-def="Amazon OpenSearch Service: managed search and analytics engine.">Amazon OpenSearch</a></strong></td><td>Search and analytics</td><td>Full-text search, log analytics, dashboards.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>To move databases to AWS, use <strong><a class="term" href="../../glossary.html#dms" data-def="AWS Database Migration Service: migrates databases to AWS with minimal downtime.">AWS Database Migration Service (DMS)</a></strong>. Use the <strong><a class="term" href="../../glossary.html#schema-conversion-tool" data-def="A tool that converts database schemas from one engine to another.">Schema Conversion Tool (SCT)</a></strong> when the source and target engines are different.</p>
+
+        <h3>Visual: choosing a database</h3>
+        <svg viewBox="0 0 760 300" role="img" aria-label="Database selection guide from relational to key-value, warehouse, cache, graph and document" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <rect x="270" y="20" width="220" height="52" rx="10" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="380" y="42" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="var(--amber)">What is the workload?</text>
+          <text x="380" y="58" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">start with the data shape and access pattern</text>
+
+          <line x1="380" y1="74" x2="380" y2="94" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="90" y1="94" x2="670" y2="94" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="90" y1="94" x2="90" y2="112" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="235" y1="94" x2="235" y2="112" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="380" y1="94" x2="380" y2="112" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="525" y1="94" x2="525" y2="112" stroke="var(--muted)" stroke-width="2"/>
+          <line x1="670" y1="94" x2="670" y2="112" stroke="var(--muted)" stroke-width="2"/>
+
+          <rect x="20" y="114" width="140" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="90" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Relational</text>
+          <text x="90" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">RDS / Aurora</text>
+          <text x="90" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">transactions, joins</text>
+          <text x="90" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">strict schema</text>
+
+          <rect x="165" y="114" width="140" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="235" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Key-value</text>
+          <text x="235" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">DynamoDB</text>
+          <text x="235" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">huge scale</text>
+          <text x="235" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">low latency</text>
+
+          <rect x="310" y="114" width="140" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="380" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Warehouse</text>
+          <text x="380" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Redshift</text>
+          <text x="380" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">analytics, OLAP</text>
+          <text x="380" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">large history</text>
+
+          <rect x="455" y="114" width="140" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="525" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Cache</text>
+          <text x="525" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">ElastiCache</text>
+          <text x="525" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">speed up reads</text>
+          <text x="525" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">sessions</text>
+
+          <rect x="600" y="114" width="140" height="92" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="670" y="136" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--text)">Graph</text>
+          <text x="670" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">Neptune</text>
+          <text x="670" y="172" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">relationships</text>
+          <text x="670" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">fraud, social</text>
+
+          <rect x="20" y="228" width="720" height="50" rx="8" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="380" y="248" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--blue)">DocumentDB for MongoDB-compatible documents · Timestream for time series · OpenSearch for search</text>
+          <text x="380" y="266" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">DMS migrates databases; SCT converts schemas between engines</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Redshift</strong> is a data warehouse for analytics, not a replacement for an OLTP application database.</li>
+            <li><strong>ElastiCache</strong> is a cache, not a durable primary database.</li>
+            <li><strong>Neptune</strong> is for graph relationships; <strong>DocumentDB</strong> is for MongoDB-compatible documents.</li>
+            <li>Use <strong>DMS</strong> to migrate data and <strong>SCT</strong> to convert schemas.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-06</h3>
+        <ul>
+          <li><strong>RDS</strong> = managed relational; <strong>Aurora</strong> = faster MySQL/PostgreSQL-compatible relational.</li>
+          <li><strong>RDS Multi-AZ</strong> = availability and failover; <strong>read replica</strong> = read scaling.</li>
+          <li><strong>Aurora</strong> keeps six copies of data across three AZs and scales storage automatically.</li>
+          <li><strong>DynamoDB</strong> = serverless NoSQL key-value/document with millisecond latency.</li>
+          <li><strong>DAX</strong> = in-memory cache for DynamoDB.</li>
+          <li><strong>Redshift</strong> = data warehouse; <strong>ElastiCache</strong> = in-memory cache.</li>
+          <li><strong>Neptune</strong> = graph; <strong>DocumentDB</strong> = document; <strong>Timestream</strong> = time series.</li>
+          <li><strong>DMS</strong> migrates databases; <strong>SCT</strong> converts schemas.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not use Multi-AZ to solve a read-heavy workload; use read replicas.</li>
+            <li>Do not use DynamoDB when the workload needs complex joins and transactions across many tables.</li>
+            <li>Do not use Redshift for a small transactional app.</li>
+            <li>Do not call ElastiCache a durable system of record.</li>
+            <li>Do not confuse Aurora with DynamoDB; both are managed, but Aurora is relational.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can choose relational vs NoSQL for a workload.</span></li>
+          <li><span class="box">✓</span><span>I can explain RDS Multi-AZ vs read replicas.</span></li>
+          <li><span class="box">✓</span><span>I know Aurora's six copies across three AZs.</span></li>
+          <li><span class="box">✓</span><span>I can explain DynamoDB keys, capacity modes and DAX.</span></li>
+          <li><span class="box">✓</span><span>I can match Redshift, ElastiCache, Neptune, DocumentDB and Timestream to use cases.</span></li>
+          <li><span class="box">✓</span><span>I know when to use DMS and SCT.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: RDS and DynamoDB</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 30 minutes · clean up to avoid charges</div>
+          <ol class="mb-0">
+            <li>Create a free-tier eligible RDS database with a small instance class and a new security group.</li>
+            <li>Enable automated backups and note the backup retention period.</li>
+            <li>Create a manual DB snapshot, then restore it to a new instance.</li>
+            <li>Create a DynamoDB table with a partition key. Add two items in the console.</li>
+            <li>Query one item by its key and note the latency.</li>
+            <li>Enable TTL on an attribute and set an expiry time on one item.</li>
+            <li>Delete the RDS instances, snapshots and DynamoDB table.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>Ask two questions: "Does it need SQL joins and transactions?" If yes, think <strong>RDS/Aurora</strong>. "Does it need massive scale with simple key access?" If yes, think <strong>DynamoDB</strong>. "Is it analytics over history?" Think <strong>Redshift</strong>.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-06 · Database Fundamentals · Domain 3. Next: AWS-07 Security & Compliance.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

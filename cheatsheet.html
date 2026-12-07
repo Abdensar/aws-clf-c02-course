@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat Sheet · AWS CLF-C02</title>
+  <meta name="description" content="Printable one-page AWS Certified Cloud Practitioner cheat sheet: domains, services, pricing, support and exam traps.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="cheatsheet" data-type="page">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">Study tool · last-minute review</div>
+        <h1>CLF-C02 Cheat Sheet</h1>
+        <p class="lead">The highest-yield facts, service matches and exam traps in one printable page. Use it after you finish the modules, not instead of them.</p>
+        <div class="meta-row">
+          <span class="badge brand">65 questions · 90 min</span>
+          <span class="badge">Pass 700/1000</span>
+          <span class="badge blue">Printable</span>
+        </div>
+      </header>
+
+      <div class="callout info">
+        <div class="callout-title">Exam at a glance</div>
+        <p class="mb-0">65 questions (50 scored + 15 unscored) · 90 minutes · multiple choice and multiple response · no penalty for guessing · results are pass/fail with a scaled score of 700.</p>
+      </div>
+
+      <h2>Domain weights</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Domain</th><th>Weight</th><th>Focus</th></tr></thead>
+          <tbody>
+            <tr><td>1. Cloud Concepts</td><td>24%</td><td>Value, models, economics, Well-Architected, migration basics</td></tr>
+            <tr><td>2. Security &amp; Compliance</td><td>30%</td><td>Shared responsibility, IAM, detection, encryption, compliance</td></tr>
+            <tr><td>3. Cloud Technology &amp; Services</td><td>34%</td><td>Compute, storage, databases, networking, management, AI/ML</td></tr>
+            <tr><td>4. Billing, Pricing &amp; Support</td><td>12%</td><td>Pricing models, cost tools, Organizations, support plans</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Global infrastructure</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Region</td><td>Geographic area with multiple isolated Availability Zones.</td></tr>
+            <tr><td>Availability Zone (AZ)</td><td>One or more data centers in a region; design for multi-AZ.</td></tr>
+            <tr><td>Edge location</td><td>CloudFront cache close to users; not for running EC2.</td></tr>
+            <tr><td>Local Zone</td><td>Compute/storage closer to a metro area; extends a region.</td></tr>
+            <tr><td>Wavelength</td><td>Ultra-low latency at the 5G edge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Compute</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Use it when…</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon EC2</td><td>You need virtual servers and full control of the OS.</td></tr>
+            <tr><td>AWS Lambda</td><td>Event-driven code, no server management, pay per request/time.</td></tr>
+            <tr><td>Amazon ECS / EKS</td><td>You run containers; EKS is managed Kubernetes.</td></tr>
+            <tr><td>AWS Fargate</td><td>Serverless containers; no EC2 instances to manage.</td></tr>
+            <tr><td>Elastic Beanstalk</td><td>Deploy an app while AWS manages the underlying infrastructure.</td></tr>
+            <tr><td>AWS Batch</td><td>Batch computing jobs at scale.</td></tr>
+            <tr><td>Lightsail</td><td>Simple, low-cost virtual private server for small projects.</td></tr>
+            <tr><td>Outposts</td><td>AWS hardware in your own data center.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>EC2 purchasing options</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td>On-Demand</td><td>Short, unpredictable workloads; no commitment.</td></tr>
+            <tr><td>Reserved Instances</td><td>Steady, predictable use for 1 or 3 years; big discount.</td></tr>
+            <tr><td>Savings Plans</td><td>Flexible commitment to compute usage; discount across families.</td></tr>
+            <tr><td>Spot Instances</td><td>Fault-tolerant, interruptible work; cheapest, can be reclaimed.</td></tr>
+            <tr><td>Dedicated Hosts</td><td>Physical server for licensing/compliance; most expensive.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Storage</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon S3</td><td>Object storage; 11 nines durability; buckets are global namespace.</td></tr>
+            <tr><td>S3 Standard</td><td>Frequent access, low latency.</td></tr>
+            <tr><td>S3 Intelligent-Tiering</td><td>Unknown or changing access; automatic cost savings.</td></tr>
+            <tr><td>S3 Glacier Instant Retrieval</td><td>Archive with millisecond access.</td></tr>
+            <tr><td>S3 Glacier Flexible Retrieval</td><td>Minutes-to-hours archive retrieval.</td></tr>
+            <tr><td>S3 Glacier Deep Archive</td><td>Cheapest archive; retrieval in hours.</td></tr>
+            <tr><td>Amazon EBS</td><td>Block storage for one EC2 instance/AZ; snapshots to S3.</td></tr>
+            <tr><td>Amazon EFS</td><td>Shared Linux file storage; multi-AZ; scales automatically.</td></tr>
+            <tr><td>Amazon FSx</td><td>Managed Windows/Lustre/NetApp/OpenZFS file systems.</td></tr>
+            <tr><td>AWS Storage Gateway</td><td>Hybrid bridge between on-premises and AWS storage.</td></tr>
+            <tr><td>AWS Snow Family</td><td>Physical devices to move large data when the network is slow.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Databases</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon RDS</td><td>Managed relational DB: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server.</td></tr>
+            <tr><td>Amazon Aurora</td><td>AWS-built MySQL/PostgreSQL-compatible DB; high performance.</td></tr>
+            <tr><td>Amazon DynamoDB</td><td>Serverless NoSQL key-value/document; single-digit ms.</td></tr>
+            <tr><td>Amazon Redshift</td><td>Data warehouse for analytics.</td></tr>
+            <tr><td>Amazon ElastiCache</td><td>In-memory cache: Redis or Memcached.</td></tr>
+            <tr><td>Amazon Neptune</td><td>Graph database.</td></tr>
+            <tr><td>Amazon DocumentDB</td><td>MongoDB-compatible document database.</td></tr>
+            <tr><td>Amazon QLDB</td><td>Ledger database with immutable history.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Networking &amp; delivery</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon VPC</td><td>Your isolated virtual network; spans AZs in one region.</td></tr>
+            <tr><td>Subnet</td><td>One AZ; public or private.</td></tr>
+            <tr><td>Internet Gateway</td><td>Connects a VPC to the internet.</td></tr>
+            <tr><td>NAT Gateway</td><td>Lets private subnets reach the internet outbound.</td></tr>
+            <tr><td>Security group</td><td>Stateful, instance-level firewall; allow rules only.</td></tr>
+            <tr><td>Network ACL</td><td>Stateless, subnet-level firewall; allow and deny rules.</td></tr>
+            <tr><td>Route 53</td><td>DNS and domain registration.</td></tr>
+            <tr><td>CloudFront</td><td>CDN with edge caching.</td></tr>
+            <tr><td>Direct Connect</td><td>Dedicated private network link to AWS.</td></tr>
+            <tr><td>Site-to-Site VPN</td><td>Encrypted connection over the public internet.</td></tr>
+            <tr><td>API Gateway</td><td>Create, publish and secure APIs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Security, identity &amp; compliance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>IAM</td><td>Users, groups, roles, policies; global service; least privilege.</td></tr>
+            <tr><td>IAM role</td><td>Temporary credentials for AWS services or federated users.</td></tr>
+            <tr><td>AWS Organizations</td><td>Central management, consolidated billing, SCPs.</td></tr>
+            <tr><td>AWS CloudTrail</td><td>Records API activity and account actions.</td></tr>
+            <tr><td>Amazon CloudWatch</td><td>Metrics, logs, alarms and dashboards.</td></tr>
+            <tr><td>AWS Config</td><td>Tracks resource configuration changes and compliance.</td></tr>
+            <tr><td>Amazon GuardDuty</td><td>Threat detection from logs and network activity.</td></tr>
+            <tr><td>Amazon Inspector</td><td>Vulnerability scanning for workloads.</td></tr>
+            <tr><td>AWS Shield</td><td>DDoS protection; Advanced adds response team.</td></tr>
+            <tr><td>AWS WAF</td><td>Web application firewall for HTTP/S traffic.</td></tr>
+            <tr><td>AWS KMS</td><td>Create and manage encryption keys.</td></tr>
+            <tr><td>AWS Secrets Manager</td><td>Store and rotate secrets such as DB passwords.</td></tr>
+            <tr><td>Amazon Macie</td><td>Finds sensitive data such as PII in S3.</td></tr>
+            <tr><td>AWS Artifact</td><td>On-demand compliance reports and agreements.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Shared responsibility model</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>AWS is responsible for</th><th>You are responsible for</th></tr></thead>
+          <tbody>
+            <tr><td>Security <em>of</em> the cloud: facilities, hardware, network, managed service patching.</td><td>Security <em>in</em> the cloud: data, IAM, OS patching on EC2, firewall rules, encryption choices.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Management, monitoring &amp; governance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>AWS CloudFormation</td><td>Infrastructure as code using templates.</td></tr>
+            <tr><td>AWS CDK</td><td>Define infrastructure in a programming language.</td></tr>
+            <tr><td>AWS Systems Manager</td><td>Operate and patch fleets; Session Manager.</td></tr>
+            <tr><td>AWS Trusted Advisor</td><td>Best-practice checks: cost, security, performance, fault tolerance, quotas.</td></tr>
+            <tr><td>AWS Health Dashboard</td><td>Service health and account-specific events.</td></tr>
+            <tr><td>AWS Service Catalog</td><td>Curated approved products for users.</td></tr>
+            <tr><td>AWS Control Tower</td><td>Set up and govern a multi-account landing zone.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Analytics, AI/ML &amp; developer tools</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Amazon Athena</td><td>Query S3 with SQL; serverless.</td></tr>
+            <tr><td>AWS Glue</td><td>Serverless data integration and ETL.</td></tr>
+            <tr><td>Amazon EMR</td><td>Managed big-data frameworks such as Spark/Hadoop.</td></tr>
+            <tr><td>Amazon Kinesis</td><td>Real-time streaming data.</td></tr>
+            <tr><td>Amazon QuickSight</td><td>Business intelligence dashboards.</td></tr>
+            <tr><td>Amazon SageMaker</td><td>Build, train and deploy machine learning models.</td></tr>
+            <tr><td>Amazon Rekognition</td><td>Image and video analysis.</td></tr>
+            <tr><td>Amazon Comprehend</td><td>Natural language processing.</td></tr>
+            <tr><td>Amazon Polly</td><td>Text to speech.</td></tr>
+            <tr><td>Amazon Transcribe</td><td>Speech to text.</td></tr>
+            <tr><td>AWS CodeCommit / CodeBuild / CodeDeploy / CodePipeline</td><td>Source, build, deploy and orchestrate CI/CD.</td></tr>
+            <tr><td>AWS Cloud9</td><td>Browser-based IDE.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Migration &amp; transfer</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Service / strategy</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>AWS Migration Hub</td><td>Track migrations in one dashboard.</td></tr>
+            <tr><td>AWS Application Migration Service</td><td>Lift-and-shift servers to EC2.</td></tr>
+            <tr><td>AWS DMS</td><td>Migrate databases; Schema Conversion Tool for engines.</td></tr>
+            <tr><td>AWS DataSync</td><td>Move files over the network with scheduling.</td></tr>
+            <tr><td>AWS Transfer Family</td><td>Managed SFTP/FTPS/FTP into S3 or EFS.</td></tr>
+            <tr><td>Rehost / Replatform / Refactor / Retire</td><td>Lift-and-shift / optimise / cloud-native redesign / decommission.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Pricing, cost &amp; support</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Remember</th></tr></thead>
+          <tbody>
+            <tr><td>Pay-as-you-go</td><td>No upfront commitment; pay for what you use.</td></tr>
+            <tr><td>AWS Pricing Calculator</td><td>Estimate cost <em>before</em> you build.</td></tr>
+            <tr><td>AWS Cost Explorer</td><td>Visualise and analyse past/current spend.</td></tr>
+            <tr><td>AWS Budgets</td><td>Set alerts and budget limits.</td></tr>
+            <tr><td>Cost and Usage Report</td><td>Most detailed billing dataset; S3 delivery.</td></tr>
+            <tr><td>Consolidated billing</td><td>One bill across Organizations; volume discounts.</td></tr>
+            <tr><td>Basic support</td><td>Free; customer service, docs, forums, health dashboard.</td></tr>
+            <tr><td>Developer support</td><td>Business hours email; one primary contact.</td></tr>
+            <tr><td>Business support</td><td>24/7 phone/chat/email; production-down urgency.</td></tr>
+            <tr><td>Enterprise On-Ramp</td><td>30-min response for business-critical; TAM pool.</td></tr>
+            <tr><td>Enterprise support</td><td>15-min business-critical; dedicated TAM; Concierge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Exam traps</h2>
+      <div class="callout warn">
+        <div class="callout-title">Watch for these</div>
+        <ul class="mb-0">
+          <li><strong>Security group</strong> = stateful, instance level, allow only. <strong>NACL</strong> = stateless, subnet level, allow and deny.</li>
+          <li><strong>CloudTrail</strong> records API calls; <strong>CloudWatch</strong> monitors metrics/logs; <strong>Config</strong> tracks configuration compliance.</li>
+          <li><strong>Cost Explorer</strong> looks at spend; <strong>Pricing Calculator</strong> estimates future cost.</li>
+          <li><strong>RDS</strong> is relational; <strong>DynamoDB</strong> is NoSQL; <strong>Redshift</strong> is a warehouse.</li>
+          <li><strong>S3</strong> is object storage; <strong>EBS</strong> is block storage tied to one AZ; <strong>EFS</strong> is shared file storage.</li>
+          <li><strong>Spot</strong> is cheapest but interruptible; <strong>Dedicated Hosts</strong> are for licensing/compliance.</li>
+          <li>High availability is about surviving failure; scalability is about handling growth; elasticity is automatic scaling.</li>
+          <li>If the question says "least operational overhead", prefer managed or serverless services.</li>
+        </ul>
+      </div>
+
+      <div class="btn-row" style="margin-top:24px">
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print this sheet</button>
+        <a class="btn btn-ghost" href="mock-exam.html">Take the mock exam</a>
+        <a class="btn btn-ghost" href="index.html">Back to dashboard</a>
+      </div>
+
+      <p class="footer-note">Cheat sheet · CLF-C02 · Keep this for the final 24 hours before the exam.</p>
+
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

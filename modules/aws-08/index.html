@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-08 · Cloud Technology & Services</title>
+  <meta name="description" content="CLF-C02: serverless, containers, networking, CDN, messaging, management, AI/ML and analytics.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-08" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-08 · Domains 1 + 3 · Service breadth</div>
+        <h1>Cloud Technology & Services</h1>
+        <p class="lead">This module covers the wide service catalogue: serverless and containers, DNS and CDN, management tools, AI/ML and analytics. The exam expects you to recognise the service by its job, not to configure it deeply.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domains 1 + 3</span>
+          <span class="badge">Reading: ~35 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#compute-serverless">Compute and serverless</a></li>
+          <li><a href="#networking-cdn">Networking and CDN</a></li>
+          <li><a href="#management-monitoring">Management and monitoring</a></li>
+          <li><a href="#ai-ml-analytics">AI/ML and analytics</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="compute-serverless">
+        <h2>1. Compute and serverless</h2>
+
+        <p><a class="term" href="../../glossary.html#serverless" data-def="A model where you run code or services without managing servers; AWS handles capacity.">Serverless</a> means you do not provision or manage servers. AWS runs the capacity, and you pay for what you use.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>What it does</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#lambda" data-def="AWS Lambda: run code as functions without provisioning servers.">AWS Lambda</a></strong></td><td>Runs functions in response to events</td><td>Serverless; pay per request and duration; maximum timeout 15 minutes.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#ecs" data-def="Amazon Elastic Container Service: a managed container orchestration service.">Amazon ECS</a></strong></td><td>Runs Docker containers</td><td>AWS-native container orchestration; can use EC2 or Fargate.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#eks" data-def="Amazon Elastic Kubernetes Service: a managed Kubernetes service.">Amazon EKS</a></strong></td><td>Runs Kubernetes</td><td>Managed Kubernetes; good when you need the Kubernetes ecosystem.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#fargate" data-def="AWS Fargate: serverless compute for containers without managing servers.">AWS Fargate</a></strong></td><td>Serverless containers</td><td>No EC2 instances to manage; works with ECS and EKS.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#ecr" data-def="Amazon Elastic Container Registry: a managed Docker image registry.">Amazon ECR</a></strong></td><td>Container image registry</td><td>Stores and scans container images.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#elastic-beanstalk" data-def="AWS Elastic Beanstalk: a platform that deploys and manages web applications.">AWS Elastic Beanstalk</a></strong></td><td>PaaS for web apps</td><td>Upload code; Beanstalk handles capacity, load balancing and health.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#api-gateway" data-def="Amazon API Gateway: creates, publishes and secures APIs.">Amazon API Gateway</a></strong></td><td>Managed API front door</td><td>REST, HTTP and WebSocket APIs; often used with Lambda.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#step-functions" data-def="AWS Step Functions: coordinates multi-step workflows as state machines.">AWS Step Functions</a></strong></td><td>Workflow orchestration</td><td>Coordinates Lambda and other services in a visual state machine.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Messaging and events</h3>
+        <ul>
+          <li><strong><a class="term" href="../../glossary.html#sqs" data-def="Amazon Simple Queue Service: a managed message queue for decoupling components.">Amazon SQS</a></strong>: a queue. One consumer processes each message. Good for decoupling and buffering.</li>
+          <li><strong><a class="term" href="../../glossary.html#sns" data-def="Amazon Simple Notification Service: a pub/sub messaging service.">Amazon SNS</a></strong>: publish/subscribe. One message can fan out to many subscribers.</li>
+          <li><strong><a class="term" href="../../glossary.html#eventbridge" data-def="Amazon EventBridge: a serverless event bus for routing events between services.">Amazon EventBridge</a></strong>: an event bus that routes events from AWS services, SaaS apps and your own apps.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Lambda</strong> is for short, event-driven functions. It is not for long-running servers or 24/7 workloads.</li>
+            <li><strong>Fargate</strong> is serverless compute for containers; it is not a container registry.</li>
+            <li><strong>ECR</strong> stores images; <strong>ECS/EKS</strong> run them.</li>
+            <li><strong>SQS</strong> is a queue (one consumer per message); <strong>SNS</strong> is pub/sub (many subscribers).</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#lambda">Lambda</a>
+          <a class="chip" href="../../glossary.html#fargate">Fargate</a>
+          <a class="chip" href="../../glossary.html#ecs">ECS</a>
+          <a class="chip" href="../../glossary.html#sqs">SQS</a>
+          <a class="chip" href="../../glossary.html#sns">SNS</a>
+          <a class="chip" href="../../glossary.html#api-gateway">API Gateway</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="networking-cdn">
+        <h2>2. Networking and CDN</h2>
+
+        <p><a class="term" href="../../glossary.html#route-53" data-def="Amazon Route 53: a scalable DNS web service and domain registrar.">Amazon Route 53</a> is a managed DNS service. It translates domain names into IP addresses and supports routing policies such as simple, weighted, latency, failover, geolocation and multivalue.</p>
+
+        <p><a class="term" href="../../glossary.html#cloudfront" data-def="Amazon CloudFront: a content delivery network that caches content at edge locations.">Amazon CloudFront</a> is a content delivery network (CDN). It caches content at <a class="term" href="../../glossary.html#edge-location" data-def="A site close to users where CloudFront caches content to reduce latency.">edge locations</a> around the world, which reduces latency and offloads the origin.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Route 53</strong></td><td>DNS and traffic routing</td><td>Domain names, health checks, failover, latency routing.</td></tr>
+              <tr><td><strong>CloudFront</strong></td><td>CDN and edge caching</td><td>Static assets, video, global web acceleration.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#global-accelerator" data-def="AWS Global Accelerator: routes traffic over the AWS global network for performance and availability.">AWS Global Accelerator</a></strong></td><td>Global traffic acceleration</td><td>Static anycast IPs and fast failover for TCP/UDP apps.</td></tr>
+              <tr><td><strong>API Gateway</strong></td><td>API management</td><td>REST/HTTP/WebSocket APIs, throttling and auth.</td></tr>
+              <tr><td><strong>Elastic Load Balancing</strong></td><td>Traffic distribution</td><td>ALB, NLB and GWLB for application traffic.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">CloudFront vs Global Accelerator</div>
+          <p>CloudFront caches content close to users (HTTP/HTTPS). Global Accelerator optimises the network path using AWS's global network and static anycast IPs (TCP/UDP). Caching is the key difference.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Route 53</strong> is DNS; it does not cache web content.</li>
+            <li><strong>CloudFront</strong> caches content at edge locations; it is not a DNS service.</li>
+            <li><strong>Global Accelerator</strong> does not cache content; it improves network routing.</li>
+            <li>Use CloudFront with an S3 origin for a global static website.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="management-monitoring">
+        <h2>3. Management and monitoring</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CloudWatch</strong></td><td>Metrics, logs and alarms</td><td>Performance monitoring and operational visibility.</td></tr>
+              <tr><td><strong>CloudTrail</strong></td><td>API audit</td><td>Who did what, when and from where.</td></tr>
+              <tr><td><strong>AWS Config</strong></td><td>Configuration compliance</td><td>Tracks resource changes and evaluates rules.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#systems-manager" data-def="AWS Systems Manager: manages servers and applications at scale.">AWS Systems Manager</a></strong></td><td>Operations at scale</td><td>Run Command, Patch Manager, Session Manager, Parameter Store.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cloudformation" data-def="AWS CloudFormation: infrastructure as code using templates.">AWS CloudFormation</a></strong></td><td>Infrastructure as code</td><td>JSON/YAML templates create and update resources repeatably.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#x-ray" data-def="AWS X-Ray: traces requests through distributed applications.">AWS X-Ray</a></strong></td><td>Distributed tracing</td><td>Find bottlenecks across microservices.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#health-dashboard" data-def="AWS Health Dashboard: shows AWS service health and events affecting your account.">AWS Health Dashboard</a></strong></td><td>Service health</td><td>Shows AWS events and planned changes that affect you.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#control-tower" data-def="AWS Control Tower: sets up and governs a secure multi-account AWS environment.">AWS Control Tower</a></strong></td><td>Multi-account governance</td><td>Landing zone, guardrails and account provisioning.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Infrastructure as code</strong> means defining infrastructure in files so it can be versioned, reviewed and recreated. CloudFormation is the native AWS tool. The AWS CDK lets you define infrastructure in programming languages and synthesises CloudFormation. AWS SAM is for serverless applications.</p>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>CloudWatch</strong> monitors performance; <strong>CloudTrail</strong> audits API calls.</li>
+            <li><strong>CloudFormation</strong> is infrastructure as code; it is not a monitoring service.</li>
+            <li><strong>Systems Manager Session Manager</strong> gives shell access without opening SSH ports.</li>
+            <li><strong>AWS Health</strong> is about AWS service events; <strong>Trusted Advisor</strong> gives recommendations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="ai-ml-analytics">
+        <h2>4. AI/ML and analytics</h2>
+
+        <h3>AI and machine learning</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#sagemaker" data-def="Amazon SageMaker: build, train and deploy machine learning models.">Amazon SageMaker</a></strong></td><td>Build, train and deploy ML models</td><td>Custom machine learning end to end.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#bedrock" data-def="Amazon Bedrock: access foundation models for generative AI through an API.">Amazon Bedrock</a></strong></td><td>Foundation models / generative AI</td><td>Build generative AI apps with managed foundation models.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#rekognition" data-def="Amazon Rekognition: image and video analysis.">Amazon Rekognition</a></strong></td><td>Image and video analysis</td><td>Object detection, faces, content moderation.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#polly" data-def="Amazon Polly: converts text into lifelike speech.">Amazon Polly</a></strong></td><td>Text to speech</td><td>Voice prompts and accessibility.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#transcribe" data-def="Amazon Transcribe: converts speech to text.">Amazon Transcribe</a></strong></td><td>Speech to text</td><td>Transcription and subtitles.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#comprehend" data-def="Amazon Comprehend: natural language processing for text.">Amazon Comprehend</a></strong></td><td>Natural language processing</td><td>Sentiment, entities and key phrases.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#lex" data-def="Amazon Lex: builds conversational chatbots with voice and text.">Amazon Lex</a></strong></td><td>Chatbots</td><td>Conversational interfaces.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Analytics and data</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#athena" data-def="Amazon Athena: run SQL queries directly on data in Amazon S3.">Amazon Athena</a></strong></td><td>SQL on S3</td><td>Ad-hoc queries without loading a database.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#glue" data-def="AWS Glue: a serverless data integration and ETL service.">AWS Glue</a></strong></td><td>ETL and data catalog</td><td>Prepare and catalog data for analytics.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#emr" data-def="Amazon EMR: managed big data processing with Hadoop and Spark.">Amazon EMR</a></strong></td><td>Big data processing</td><td>Spark, Hadoop and large-scale batch jobs.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#kinesis" data-def="Amazon Kinesis: real-time streaming data ingestion and processing.">Amazon Kinesis</a></strong></td><td>Real-time streaming</td><td>Clickstreams, logs, IoT events.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#quicksight" data-def="Amazon QuickSight: a business intelligence dashboard and visualization service.">Amazon QuickSight</a></strong></td><td>Business intelligence</td><td>Dashboards and visualisations.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#lake-formation" data-def="AWS Lake Formation: builds and secures data lakes on Amazon S3.">AWS Lake Formation</a></strong></td><td>Data lake governance</td><td>Central permissions and catalog for a data lake.</td></tr>
+              <tr><td><strong>Amazon Redshift</strong></td><td>Data warehouse</td><td>OLAP analytics over structured data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Visual: serverless and analytics flow</h3>
+        <svg viewBox="0 0 760 280" role="img" aria-label="Serverless application flow and analytics pipeline" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <defs>
+            <marker id="arrow8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+          <text x="24" y="30" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">Serverless app</text>
+          <rect x="24" y="46" width="120" height="52" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="84" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--text)">API Gateway</text>
+          <text x="84" y="84" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">HTTPS API</text>
+          <line x1="146" y1="72" x2="186" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="190" y="46" width="110" height="52" rx="8" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="245" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--amber)">Lambda</text>
+          <text x="245" y="84" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">function</text>
+          <line x1="302" y1="72" x2="342" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="346" y="46" width="120" height="52" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="406" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--green)">DynamoDB</text>
+          <text x="406" y="84" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">data store</text>
+
+          <line x1="510" y1="72" x2="560" y2="72" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="564" y="46" width="160" height="52" rx="8" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="644" y="68" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--blue)">SQS / SNS</text>
+          <text x="644" y="84" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">decouple and fan out</text>
+
+          <text x="24" y="150" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">Analytics pipeline</text>
+          <rect x="24" y="166" width="120" height="52" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="84" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--text)">S3 data lake</text>
+          <text x="84" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">raw data</text>
+          <line x1="146" y1="192" x2="186" y2="192" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="190" y="166" width="110" height="52" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="245" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--text)">Glue</text>
+          <text x="245" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">ETL + catalog</text>
+          <line x1="302" y1="192" x2="342" y2="192" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="346" y="166" width="120" height="52" rx="8" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="406" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--text)">Athena</text>
+          <text x="406" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">SQL on S3</text>
+          <line x1="468" y1="192" x2="508" y2="192" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow8)"/>
+          <rect x="512" y="166" width="212" height="52" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="618" y="188" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--green)">QuickSight</text>
+          <text x="618" y="204" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9" fill="var(--muted)">dashboards and insights</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>Athena</strong> queries S3 directly; it is not a data warehouse you load data into.</li>
+            <li><strong>Glue</strong> is ETL and catalog; <strong>EMR</strong> is big data processing with Spark/Hadoop.</li>
+            <li><strong>Kinesis</strong> is real-time streaming; <strong>QuickSight</strong> is dashboards.</li>
+            <li><strong>SageMaker</strong> is for custom ML; <strong>Bedrock</strong> is for managed foundation models.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-08</h3>
+        <ul>
+          <li><strong>Lambda</strong> = serverless functions; 15-minute maximum timeout.</li>
+          <li><strong>Fargate</strong> = serverless containers; <strong>ECR</strong> = image registry.</li>
+          <li><strong>SQS</strong> = queue; <strong>SNS</strong> = pub/sub; <strong>EventBridge</strong> = event bus.</li>
+          <li><strong>Route 53</strong> = DNS; <strong>CloudFront</strong> = CDN; <strong>Global Accelerator</strong> = network path acceleration.</li>
+          <li><strong>CloudFormation</strong> = infrastructure as code.</li>
+          <li><strong>SageMaker</strong> = ML platform; <strong>Bedrock</strong> = foundation models.</li>
+          <li><strong>Athena</strong> = SQL on S3; <strong>Glue</strong> = ETL; <strong>Kinesis</strong> = streaming; <strong>QuickSight</strong> = BI.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not choose Lambda for a long-running process that exceeds 15 minutes.</li>
+            <li>Do not choose CloudFront when you need DNS; use Route 53.</li>
+            <li>Do not choose Global Accelerator for caching; use CloudFront.</li>
+            <li>Do not choose EMR for simple SQL on S3; use Athena.</li>
+            <li>Do not confuse SageMaker (custom ML) with Bedrock (managed foundation models).</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can choose Lambda, ECS, EKS or Fargate for a compute scenario.</span></li>
+          <li><span class="box">✓</span><span>I can explain SQS vs SNS vs EventBridge.</span></li>
+          <li><span class="box">✓</span><span>I can explain Route 53, CloudFront and Global Accelerator.</span></li>
+          <li><span class="box">✓</span><span>I know what CloudFormation and Systems Manager do.</span></li>
+          <li><span class="box">✓</span><span>I can match AI services such as Rekognition, Polly, Transcribe and Comprehend.</span></li>
+          <li><span class="box">✓</span><span>I can match Athena, Glue, EMR, Kinesis and QuickSight to analytics jobs.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: serverless API</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 30 minutes · clean up to avoid charges</div>
+          <ol class="mb-0">
+            <li>Create a Lambda function that returns a short JSON message.</li>
+            <li>Create an HTTP API in API Gateway and connect it to the Lambda function.</li>
+            <li>Call the API URL in a browser and confirm the JSON response.</li>
+            <li>Create a DynamoDB table and give the Lambda function permission to write to it.</li>
+            <li>Add a CloudWatch log group and check the function logs.</li>
+            <li>Delete the API, Lambda function, DynamoDB table and log group.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>Group services by job: run code, move messages, route traffic, manage infrastructure, analyse data. The exam rarely asks for deep configuration; it asks which service fits the job.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-08 · Cloud Technology & Services · Domains 1 + 3. Next: AWS-09 Billing, Pricing & Support.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

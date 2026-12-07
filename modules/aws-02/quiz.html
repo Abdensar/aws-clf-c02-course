@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-02 Quiz · Amazon EC2</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-02-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-02 · Quiz · Domain 3</div>
+        <h1>Amazon EC2 quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-02 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-02-quiz",
+      title: "AWS-02 Quiz · Amazon EC2",
+      pass: 70,
+      questions: [
+        {
+          q: "What is Amazon EC2?",
+          options: [
+            "A managed relational database service",
+            "A service that provides resizable virtual servers in the cloud",
+            "An object storage service for files and backups",
+            "A content delivery network for caching web pages"
+          ],
+          answer: [1],
+          explain: "Amazon Elastic Compute Cloud (EC2) provides resizable virtual servers, called instances, in the AWS cloud."
+        },
+        {
+          q: "Which cloud service model does Amazon EC2 represent?",
+          options: ["SaaS", "PaaS", "IaaS", "FaaS"],
+          answer: [2],
+          explain: "EC2 is Infrastructure as a Service. AWS manages the physical hardware, and you manage the operating system, runtime, applications and data."
+        },
+        {
+          q: "What is an Amazon Machine Image (AMI)?",
+          options: [
+            "A backup of an EBS volume",
+            "A template that contains the operating system and software used to launch an instance",
+            "A virtual firewall that controls traffic",
+            "A static public IP address"
+          ],
+          answer: [1],
+          explain: "An AMI is a template used to launch instances. It contains the operating system and optional software."
+        },
+        {
+          q: "A developer stops an EC2 instance instead of terminating it. What is the main benefit?",
+          options: [
+            "The instance and its EBS volumes are kept and can be started again",
+            "The instance store data is permanently deleted",
+            "The public IP address never changes",
+            "The instance no longer incurs any storage charges"
+          ],
+          answer: [0],
+          explain: "Stopping keeps the instance and its EBS volumes so you can start it again later. You stop paying for compute, but you still pay for EBS storage."
+        },
+        {
+          q: "Which storage loses its data when an EC2 instance is stopped or terminated?",
+          options: [
+            "Amazon EBS volume",
+            "Amazon EFS file system",
+            "Instance store volume",
+            "Amazon S3 bucket"
+          ],
+          answer: [2],
+          explain: "Instance store is ephemeral block storage attached to the host. Its data survives a reboot but is lost on stop, hibernate or terminate."
+        },
+        {
+          q: "Several Linux instances across multiple Availability Zones need to share the same file system. Which service fits best?",
+          options: ["Amazon EBS", "Instance store", "Amazon EFS", "Amazon S3 Glacier"],
+          answer: [2],
+          explain: "Amazon EFS is a managed, elastic NFS file system that many Linux instances can mount at the same time, including across AZs."
+        },
+        {
+          q: "Which port does SSH use by default to connect to a Linux EC2 instance?",
+          options: ["21", "22", "80", "3389"],
+          answer: [1],
+          explain: "SSH uses TCP port 22. RDP uses port 3389 for Windows instances."
+        },
+        {
+          q: "In the instance type m5.2xlarge, what does the letter m represent?",
+          options: [
+            "Memory optimized",
+            "Compute optimized",
+            "General purpose",
+            "Storage optimized"
+          ],
+          answer: [2],
+          explain: "The first letter is the family. M is general purpose, C is compute optimized, R and X are memory optimized, and I, D and H are storage optimized."
+        },
+        {
+          q: "A workload runs an in-memory database that needs a very large amount of RAM. Which instance family is the best fit?",
+          options: [
+            "Compute optimized (C)",
+            "Memory optimized (R or X)",
+            "Storage optimized (I or D)",
+            "Accelerated computing (P or G)"
+          ],
+          answer: [1],
+          explain: "Memory optimized instances are designed for large in-memory databases, caching and real-time analytics."
+        },
+        {
+          q: "A team needs GPUs for machine learning training. Which instance family should they choose?",
+          options: [
+            "General purpose (T or M)",
+            "Compute optimized (C)",
+            "Accelerated computing (P or G)",
+            "Storage optimized (H)"
+          ],
+          answer: [2],
+          explain: "Accelerated computing instances include GPUs or other accelerators for machine learning, graphics and video workloads."
+        },
+        {
+          q: "A company will run a predictable production workload continuously for three years and wants the largest discount with a commitment. Which option fits best?",
+          options: [
+            "On-Demand Instances",
+            "Spot Instances",
+            "Reserved Instances or a Savings Plan",
+            "Dedicated Instances"
+          ],
+          answer: [2],
+          explain: "Reserved Instances and Savings Plans offer large discounts for a one- or three-year commitment to steady-state usage."
+        },
+        {
+          q: "A fault-tolerant batch job can be interrupted and restarted. The team wants the lowest possible compute cost. Which purchasing option should they use?",
+          options: [
+            "On-Demand Instances",
+            "Spot Instances",
+            "Reserved Instances",
+            "Dedicated Hosts"
+          ],
+          answer: [1],
+          explain: "Spot Instances use spare capacity at a large discount, but they can be interrupted with a two-minute notice. They suit fault-tolerant, flexible workloads."
+        },
+        {
+          q: "A company must run software on a physical server that is fully dedicated to it for licensing and compliance reasons. Which option fits best?",
+          options: [
+            "Spot Instances",
+            "Dedicated Hosts",
+            "Savings Plans",
+            "Capacity Reservations"
+          ],
+          answer: [1],
+          explain: "Dedicated Hosts give you a physical server dedicated to your use, which supports Bring Your Own License (BYOL) and compliance requirements."
+        },
+        {
+          q: "Which statements about Amazon EBS and EBS snapshots are correct? (Select all that apply.)",
+          options: [
+            "EBS volumes are tied to a single Availability Zone.",
+            "EBS snapshots are incremental after the first snapshot.",
+            "One EBS volume can be mounted by many instances in different Regions at the same time.",
+            "EBS snapshots can be copied to another Region.",
+            "EBS provides persistent block storage.",
+            "Instance store data is preserved when an instance is stopped."
+          ],
+          answer: [0, 1, 3, 4],
+          explain: "EBS is persistent block storage tied to one AZ, and snapshots are incremental and can be copied across Regions. A normal EBS volume is not shared across Regions, and instance store data is lost on stop."
+        },
+        {
+          q: "Which of the following are EC2 purchasing options? (Select all that apply.)",
+          options: [
+            "On-Demand Instances",
+            "Spot Instances",
+            "Reserved Instances",
+            "Savings Plans",
+            "Dedicated Hosts",
+            "S3 Intelligent-Tiering"
+          ],
+          answer: [0, 1, 2, 3, 4],
+          explain: "On-Demand, Spot, Reserved Instances, Savings Plans and Dedicated Hosts are EC2 purchasing options. S3 Intelligent-Tiering is an Amazon S3 storage class."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

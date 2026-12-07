@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-05 Quiz · Amazon S3 & Storage</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-05-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-05 · Quiz · Domain 3</div>
+        <h1>Amazon S3 & Storage quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-05 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-05-quiz",
+      title: "AWS-05 Quiz · Amazon S3 & Storage",
+      pass: 70,
+      questions: [
+        {
+          q: "What type of storage does Amazon S3 provide?",
+          options: ["Block storage", "File storage", "Object storage", "Tape storage"],
+          answer: [2],
+          explain: "Amazon S3 is object storage. Objects are stored in buckets and identified by keys."
+        },
+        {
+          q: "Which statement about S3 bucket names is correct?",
+          options: [
+            "Bucket names must be unique within one AWS account only.",
+            "Bucket names must be globally unique across all AWS accounts.",
+            "Bucket names can be reused in different Regions.",
+            "Bucket names must contain uppercase letters."
+          ],
+          answer: [1],
+          explain: "S3 bucket names are globally unique across all AWS accounts and Regions."
+        },
+        {
+          q: "Amazon S3 is designed for how much durability?",
+          options: ["99.9%", "99.99%", "99.999999999% (11 nines)", "100%"],
+          answer: [2],
+          explain: "S3 Standard is designed for 99.999999999% durability, often called 11 nines."
+        },
+        {
+          q: "Which S3 storage class is the lowest-cost option for long-term archives that are rarely accessed?",
+          options: ["S3 Standard", "S3 Standard-IA", "S3 Glacier Flexible Retrieval", "S3 Glacier Deep Archive"],
+          answer: [3],
+          explain: "S3 Glacier Deep Archive has the lowest storage cost, but retrieval can take hours."
+        },
+        {
+          q: "Which S3 storage class is best when access patterns are unknown or change over time?",
+          options: ["S3 Standard", "S3 Intelligent-Tiering", "S3 One Zone-IA", "S3 Glacier Deep Archive"],
+          answer: [1],
+          explain: "S3 Intelligent-Tiering automatically moves objects between access tiers based on usage, which suits unknown or changing patterns."
+        },
+        {
+          q: "What does an S3 lifecycle policy do?",
+          options: [
+            "It automatically transitions or expires objects after set time periods.",
+            "It encrypts every object with a customer-provided key.",
+            "It makes every object public after 30 days.",
+            "It converts objects into EBS volumes."
+          ],
+          answer: [0],
+          explain: "Lifecycle policies can move objects to cheaper storage classes and delete them after a set time."
+        },
+        {
+          q: "What does S3 versioning protect against?",
+          options: [
+            "Accidental overwrites and deletions",
+            "Network latency between Regions",
+            "Unauthorized API calls only",
+            "The need for encryption"
+          ],
+          answer: [0],
+          explain: "Versioning keeps multiple versions of an object, so you can recover from accidental overwrites or deletions."
+        },
+        {
+          q: "Which S3 feature blocks public access to buckets and objects?",
+          options: ["Bucket versioning", "S3 Block Public Access", "S3 Transfer Acceleration", "S3 Object Lock"],
+          answer: [1],
+          explain: "S3 Block Public Access blocks public access at the account or bucket level."
+        },
+        {
+          q: "What is the main difference between an IAM policy and an S3 bucket policy?",
+          options: [
+            "IAM policies are resource-based; bucket policies are identity-based.",
+            "IAM policies attach to identities; bucket policies attach to the bucket.",
+            "Bucket policies only work for EC2 instances.",
+            "There is no difference."
+          ],
+          answer: [1],
+          explain: "IAM policies are identity-based and attach to users, groups or roles. Bucket policies are resource-based and attach to the bucket."
+        },
+        {
+          q: "Which encryption option uses AWS KMS keys and provides key usage auditing through CloudTrail?",
+          options: ["SSE-S3", "SSE-KMS", "SSE-C", "Client-side encryption"],
+          answer: [1],
+          explain: "SSE-KMS uses AWS KMS keys and records key usage in CloudTrail, which helps with compliance and auditing."
+        },
+        {
+          q: "What is an S3 presigned URL used for?",
+          options: [
+            "To make a bucket public permanently",
+            "To grant temporary access to a private object",
+            "To replicate objects to another Region",
+            "To convert an object into an archive"
+          ],
+          answer: [1],
+          explain: "A presigned URL grants time-limited access to a private S3 object without changing the bucket's public access settings."
+        },
+        {
+          q: "Which service provides shared file storage for Linux workloads across multiple EC2 instances?",
+          options: ["Amazon EBS", "Amazon EFS", "Amazon S3", "Instance store"],
+          answer: [1],
+          explain: "Amazon EFS is a scalable shared file system for Linux workloads. EBS is block storage for one instance."
+        },
+        {
+          q: "A company needs to move 80 TB of data to AWS and its internet link would take months. Which service is designed for this?",
+          options: ["AWS DataSync", "AWS Snowball", "Amazon EFS", "AWS Backup"],
+          answer: [1],
+          explain: "AWS Snowball is a physical device for large offline data transfers when the network is too slow or expensive."
+        },
+        {
+          q: "Which statements about AWS storage are correct? (Select all that apply.)",
+          options: [
+            "Amazon EBS provides block storage for EC2 instances.",
+            "Amazon EFS provides shared file storage for Linux.",
+            "Amazon S3 provides object storage.",
+            "Instance store data survives an instance stop.",
+            "Amazon S3 is a shared file system that EC2 instances mount as a disk.",
+            "Amazon EBS volumes can be attached to instances in any Region."
+          ],
+          answer: [0, 1, 2],
+          explain: "EBS is block storage, EFS is shared Linux file storage, and S3 is object storage. Instance store is temporary, S3 is not a mounted file system, and EBS volumes are tied to one Availability Zone."
+        },
+        {
+          q: "Which statements about S3 security are correct? (Select all that apply.)",
+          options: [
+            "SSE-S3 uses encryption keys managed by AWS.",
+            "SSE-KMS lets you control KMS key permissions and audit key use.",
+            "SSE-C uses a key provided by the customer.",
+            "Block Public Access helps prevent accidental public exposure.",
+            "Presigned URLs make an object public forever.",
+            "S3 Object Lock can enforce WORM retention."
+          ],
+          answer: [0, 1, 2, 3, 5],
+          explain: "SSE-S3 uses AWS-managed keys, SSE-KMS uses KMS keys with audit control, SSE-C uses customer-provided keys, Block Public Access prevents public exposure, and Object Lock supports WORM retention. Presigned URLs are temporary, not permanent public access."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

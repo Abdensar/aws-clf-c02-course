@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-06 Quiz · Database Fundamentals</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-06-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-06 · Quiz · Domain 3</div>
+        <h1>Database Fundamentals quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-06 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-06-quiz",
+      title: "AWS-06 Quiz · Database Fundamentals",
+      pass: 70,
+      questions: [
+        {
+          q: "Which AWS service is a managed relational database?",
+          options: ["Amazon DynamoDB", "Amazon RDS", "Amazon Redshift", "Amazon ElastiCache"],
+          answer: [1],
+          explain: "Amazon RDS is a managed relational database service for engines such as MySQL, PostgreSQL, MariaDB, Oracle and SQL Server."
+        },
+        {
+          q: "What is the main purpose of an RDS Multi-AZ deployment?",
+          options: ["To scale read traffic", "To provide high availability and automatic failover", "To store large analytics datasets", "To cache query results"],
+          answer: [1],
+          explain: "Multi-AZ keeps a synchronous standby in another Availability Zone for high availability and automatic failover."
+        },
+        {
+          q: "What is the main purpose of an RDS read replica?",
+          options: ["To provide automatic failover only", "To serve read traffic and reduce load on the primary", "To replace automated backups", "To encrypt the database"],
+          answer: [1],
+          explain: "Read replicas are asynchronous copies that serve read-only queries and reduce read load on the primary database."
+        },
+        {
+          q: "How does Amazon Aurora store data across Availability Zones?",
+          options: ["One copy in one AZ", "Two copies in two AZs", "Six copies across three AZs", "Twelve copies across six Regions"],
+          answer: [2],
+          explain: "Aurora keeps six copies of data across three Availability Zones and scales storage automatically."
+        },
+        {
+          q: "Which statement about RDS Multi-AZ and read replicas is correct?",
+          options: [
+            "Multi-AZ replication is asynchronous; read replicas are synchronous.",
+            "Multi-AZ replication is synchronous; read replicas are asynchronous.",
+            "Both use synchronous replication.",
+            "Both are only for analytics."
+          ],
+          answer: [1],
+          explain: "Multi-AZ uses synchronous replication for failover. Read replicas use asynchronous replication for read scaling."
+        },
+        {
+          q: "Which database is a fully managed, serverless NoSQL key-value and document store?",
+          options: ["Amazon RDS", "Amazon Aurora", "Amazon DynamoDB", "Amazon Redshift"],
+          answer: [2],
+          explain: "Amazon DynamoDB is a fully managed serverless NoSQL database with single-digit millisecond performance."
+        },
+        {
+          q: "What is a DynamoDB partition key used for?",
+          options: [
+            "To encrypt each item",
+            "To determine how items are distributed across partitions",
+            "To define a foreign key relationship",
+            "To schedule backups"
+          ],
+          answer: [1],
+          explain: "The partition key determines how DynamoDB distributes items across partitions. A sort key can be added for a composite key."
+        },
+        {
+          q: "What is DynamoDB Accelerator (DAX)?",
+          options: ["A backup service for DynamoDB", "An in-memory cache for DynamoDB", "A relational engine for DynamoDB", "A data warehouse for DynamoDB"],
+          answer: [1],
+          explain: "DAX is an in-memory cache that reduces DynamoDB read latency to microseconds for cached data."
+        },
+        {
+          q: "Which service is a managed data warehouse designed for analytics?",
+          options: ["Amazon RDS", "Amazon DynamoDB", "Amazon Redshift", "Amazon ElastiCache"],
+          answer: [2],
+          explain: "Amazon Redshift is a managed data warehouse for OLAP analytics on large datasets."
+        },
+        {
+          q: "Which service provides an in-memory cache using Redis or Memcached?",
+          options: ["Amazon ElastiCache", "Amazon Neptune", "Amazon DocumentDB", "Amazon Timestream"],
+          answer: [0],
+          explain: "Amazon ElastiCache is a managed in-memory cache with Redis or Memcached engines."
+        },
+        {
+          q: "Which database is designed for highly connected data such as social networks and fraud graphs?",
+          options: ["Amazon Neptune", "Amazon RDS", "Amazon Redshift", "Amazon Keyspaces"],
+          answer: [0],
+          explain: "Amazon Neptune is a graph database for highly connected data and relationship queries."
+        },
+        {
+          q: "A team needs a MongoDB-compatible managed document database. Which service fits?",
+          options: ["Amazon DocumentDB", "Amazon DynamoDB", "Amazon Aurora", "Amazon QLDB"],
+          answer: [0],
+          explain: "Amazon DocumentDB is a managed document database compatible with MongoDB."
+        },
+        {
+          q: "A company must migrate an on-premises Oracle database to Amazon Aurora and convert the schema. Which tools should it use?",
+          options: [
+            "AWS DMS and the Schema Conversion Tool",
+            "Amazon CloudFront and Route 53",
+            "AWS Backup and Storage Gateway",
+            "Amazon Inspector and GuardDuty"
+          ],
+          answer: [0],
+          explain: "AWS DMS migrates the data, and the Schema Conversion Tool converts the schema when the source and target engines differ."
+        },
+        {
+          q: "Which statements about Amazon RDS and Aurora are correct? (Select all that apply.)",
+          options: [
+            "RDS is a managed relational database service.",
+            "Aurora is compatible with MySQL and PostgreSQL.",
+            "Aurora storage is replicated across three Availability Zones.",
+            "Read replicas are used mainly for automatic failover.",
+            "Multi-AZ is used mainly to scale read traffic.",
+            "RDS requires you to patch the underlying operating system yourself."
+          ],
+          answer: [0, 1, 2],
+          explain: "RDS is managed relational, Aurora is MySQL/PostgreSQL compatible, and Aurora replicates storage across three AZs. Read replicas scale reads, Multi-AZ is for failover, and RDS handles much of the patching."
+        },
+        {
+          q: "Which statements about AWS database services are correct? (Select all that apply.)",
+          options: [
+            "DynamoDB is a NoSQL database.",
+            "Redshift is optimized for analytics and data warehousing.",
+            "ElastiCache is an in-memory cache, not a primary durable database.",
+            "Neptune is a graph database.",
+            "DynamoDB supports complex multi-table SQL joins.",
+            "DocumentDB is a relational database for Windows workloads."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "DynamoDB is NoSQL, Redshift is for analytics, ElastiCache is a cache, and Neptune is a graph database. DynamoDB does not support SQL joins, and DocumentDB is a document database."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

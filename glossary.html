@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossary · AWS CLF-C02 Course</title>
+  <meta name="description" content="Searchable glossary of AWS Cloud Practitioner terms with plain-English definitions and exam notes.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="glossary" data-type="page">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">Study tool · always growing</div>
+        <h1>AWS glossary</h1>
+        <p class="lead">Every key term in plain English, with a short exam note. New terms are added as each module is built. Use the search box or jump by letter.</p>
+        <div class="meta-row">
+          <span class="badge brand" id="glossaryCount">299 terms</span>
+          <span class="badge">Search + A–Z</span>
+          <span class="badge blue">Exam notes</span>
+        </div>
+      </header>
+
+      <div class="glossary-tools">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="glossarySearch" placeholder="Search a term or definition…" aria-label="Search glossary">
+        </div>
+        <div class="letter-nav" aria-label="Jump to letter">
+          <button type="button" data-letter="all" class="active">All</button>
+          <button type="button" data-letter="A">A</button>
+          <button type="button" data-letter="B">B</button>
+          <button type="button" data-letter="C">C</button>
+          <button type="button" data-letter="D">D</button>
+          <button type="button" data-letter="E">E</button>
+          <button type="button" data-letter="F">F</button>
+          <button type="button" data-letter="G">G</button>
+          <button type="button" data-letter="H">H</button>
+          <button type="button" data-letter="I">I</button>
+          <button type="button" data-letter="K">K</button>
+          <button type="button" data-letter="L">L</button>
+          <button type="button" data-letter="M">M</button>
+          <button type="button" data-letter="N">N</button>
+          <button type="button" data-letter="O">O</button>
+          <button type="button" data-letter="P">P</button>
+          <button type="button" data-letter="R">R</button>
+          <button type="button" data-letter="S">S</button>
+          <button type="button" data-letter="T">T</button>
+          <button type="button" data-letter="U">U</button>
+          <button type="button" data-letter="V">V</button>
+          <button type="button" data-letter="W">W</button>
+        </div>
+      </div>
+
+      <div class="glossary-grid" id="glossaryGrid">
+
+        <article class="glossary-item" id="ec2">
+          <h3>Amazon EC2 (Elastic Compute Cloud)</h3>
+          <p>Resizable virtual servers, called instances, that you rent in the AWS cloud. You choose the operating system, size, storage and network.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> EC2 is IaaS. AWS manages the hardware; you manage the operating system, applications and data.</p>
+        </article>
+
+        <article class="glossary-item" id="ami">
+          <h3>Amazon Machine Image (AMI)</h3>
+          <p>A template that contains the operating system and optional software used to launch an EC2 instance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> an AMI is a template, not a backup. An EBS snapshot is a backup.</p>
+        </article>
+
+        <article class="glossary-item" id="availability-zone">
+          <h3>Availability Zone (AZ)</h3>
+          <p>One or more isolated data centers inside a Region, with redundant power, networking and connectivity.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> an AZ is not exactly one data center. A Region has at least two AZs.</p>
+        </article>
+
+        <article class="glossary-item" id="caf">
+          <h3>AWS Cloud Adoption Framework (CAF)</h3>
+          <p>Guidance that helps an organization plan and manage its move to the cloud, across business, people, governance, platform, security and operations.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> CAF is about organizational adoption. The Well-Architected Framework is about designing workloads.</p>
+        </article>
+
+        <article class="glossary-item" id="outposts">
+          <h3>AWS Outposts</h3>
+          <p>AWS hardware installed in your own data center so you can run AWS services on-premises.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a hybrid cloud option. It is not an AWS Region.</p>
+        </article>
+
+        <article class="glossary-item" id="wavelength">
+          <h3>AWS Wavelength</h3>
+          <p>AWS infrastructure placed at the edge of 5G networks to deliver ultra-low-latency applications.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> aimed at mobile and edge workloads, not general-purpose Regions.</p>
+        </article>
+
+        <article class="glossary-item" id="bastion-host">
+          <h3>Bastion host</h3>
+          <p>A public subnet instance used as a secure jump point to reach instances in private subnets.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> you must patch and secure it. Session Manager is the modern alternative with no inbound ports.</p>
+        </article>
+
+        <article class="glossary-item" id="block-storage">
+          <h3>Block storage</h3>
+          <p>Storage presented as fixed-size blocks, like a virtual hard disk. The operating system formats it with a file system.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> block = disk (EBS, instance store); file = shared folders (EFS, FSx); object = files in buckets (S3).</p>
+        </article>
+
+        <article class="glossary-item" id="byol">
+          <h3>Bring Your Own License (BYOL)</h3>
+          <p>Using software licenses you already own on AWS infrastructure instead of buying new licenses from AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> licensing and compliance scenarios often point to Dedicated Hosts.</p>
+        </article>
+
+        <article class="glossary-item" id="capex">
+          <h3>CapEx (capital expenditure)</h3>
+          <p>Money spent upfront on physical assets such as servers, network equipment and buildings.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> cloud computing shifts spending from CapEx to OpEx.</p>
+        </article>
+
+        <article class="glossary-item" id="capacity-reservation">
+          <h3>Capacity Reservation</h3>
+          <p>A reservation of EC2 capacity in a specific Availability Zone for a period of time. You pay for the capacity whether or not you use it.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> it guarantees capacity. A Reserved Instance is a billing discount, not a capacity guarantee.</p>
+        </article>
+
+        <article class="glossary-item" id="cidr-block">
+          <h3>CIDR block</h3>
+          <p>A compact way to write an IP address range, such as 10.0.0.0/16. The number after the slash is the prefix length.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> VPC CIDR blocks range from /16 to /28. A smaller prefix number means a larger network.</p>
+        </article>
+
+        <article class="glossary-item" id="client-vpn">
+          <h3>Client VPN</h3>
+          <p>A managed VPN service that lets remote users connect securely to a VPC from their devices.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for remote employees. Site-to-Site VPN connects networks, not individual users.</p>
+        </article>
+
+        <article class="glossary-item" id="cloud-computing">
+          <h3>Cloud computing</h3>
+          <p>On-demand delivery of IT resources over the internet with pay-as-you-go pricing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> key phrases are on-demand, over the internet, pay-as-you-go, and no upfront hardware purchase.</p>
+        </article>
+
+        <article class="glossary-item" id="community-cloud">
+          <h3>Community cloud</h3>
+          <p>Cloud infrastructure shared by several organizations that have common requirements, such as compliance or security needs.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> appears less often than public, private and hybrid cloud.</p>
+        </article>
+
+        <article class="glossary-item" id="cost-optimization">
+          <h3>Cost optimization</h3>
+          <p>Well-Architected pillar focused on avoiding unnecessary cost and choosing the right resources and pricing models.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one of the six pillars. Do not confuse it with billing support plans.</p>
+        </article>
+
+        <article class="glossary-item" id="customer-gateway">
+          <h3>Customer gateway</h3>
+          <p>The on-premises side of a Site-to-Site VPN connection. It represents the customer network device.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> customer gateway = on-premises; virtual private gateway = AWS side.</p>
+        </article>
+
+        <article class="glossary-item" id="data-center">
+          <h3>Data center</h3>
+          <p>A physical building that contains servers, storage, networking equipment, power and cooling.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> an Availability Zone contains one or more data centers.</p>
+        </article>
+
+        <article class="glossary-item" id="dedicated-host">
+          <h3>Dedicated Host</h3>
+          <p>A physical server fully dedicated to your use. You have visibility and control at the host level.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for Bring Your Own License (BYOL) and compliance. A Dedicated Instance uses dedicated hardware but does not give full host control.</p>
+        </article>
+
+        <article class="glossary-item" id="default-vpc">
+          <h3>Default VPC</h3>
+          <p>A VPC that AWS creates automatically in each Region, with public subnets, an internet gateway and ready-to-use routes.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> usually uses 172.31.0.0/16. Good for quick starts; custom VPCs give full control.</p>
+        </article>
+
+        <article class="glossary-item" id="direct-connect">
+          <h3>Direct Connect</h3>
+          <p>A dedicated private network connection from an on-premises data center to AWS, not over the public internet.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> consistent latency and bandwidth, but not encrypted by default. Use a VPN if encryption is required.</p>
+        </article>
+
+        <article class="glossary-item" id="edge-location">
+          <h3>Edge location</h3>
+          <p>A point of presence close to users that caches content for services such as Amazon CloudFront and Route 53.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> edge locations are for content delivery and DNS, not for running EC2 instances.</p>
+        </article>
+
+        <article class="glossary-item" id="egress-only-internet-gateway">
+          <h3>Egress-only internet gateway</h3>
+          <p>A VPC gateway that allows outbound IPv6 traffic but blocks inbound IPv6 connections.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the IPv6 equivalent of NAT for outbound-only access.</p>
+        </article>
+
+        <article class="glossary-item" id="ebs">
+          <h3>Elastic Block Store (EBS)</h3>
+          <p>Network-attached block storage volumes for EC2 instances. EBS data persists independently of the instance lifecycle.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> EBS is tied to one Availability Zone and normally attaches to one instance at a time.</p>
+        </article>
+
+        <article class="glossary-item" id="efs">
+          <h3>Elastic File System (EFS)</h3>
+          <p>A managed, elastic NFS file system for Linux. Many instances can mount the same file system, including across Availability Zones.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> "shared file system for multiple Linux instances" points to EFS.</p>
+        </article>
+
+        <article class="glossary-item" id="elastic-ip">
+          <h3>Elastic IP</h3>
+          <p>A static public IPv4 address that you can associate with an instance and move to another instance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use it when clients need a fixed public address. Idle public IPv4 addresses can incur charges.</p>
+        </article>
+
+        <article class="glossary-item" id="elastic-network-interface">
+          <h3>Elastic network interface (ENI)</h3>
+          <p>A virtual network card in a VPC with a private IP address, MAC address and security groups.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> security groups attach to instances and ENIs. You can move an ENI between instances in the same AZ.</p>
+        </article>
+
+        <article class="glossary-item" id="elasticity">
+          <h3>Elasticity</h3>
+          <p>The ability to automatically add resources when demand rises and remove them when demand falls.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> elasticity is automatic. Scalability is the ability to grow; it does not have to be automatic.</p>
+        </article>
+
+        <article class="glossary-item" id="ephemeral-ports">
+          <h3>Ephemeral ports</h3>
+          <p>Temporary high-numbered source ports used by clients for outbound connections, typically 1024–65535.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> NACLs are stateless, so they need rules that allow return traffic to ephemeral ports.</p>
+        </article>
+
+        <article class="glossary-item" id="faas">
+          <h3>FaaS (Function as a Service)</h3>
+          <p>A serverless model where you run code on demand and the provider manages servers, scaling and availability.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS Lambda is the standard FaaS example.</p>
+        </article>
+
+        <article class="glossary-item" id="fault-tolerance">
+          <h3>Fault tolerance</h3>
+          <p>The ability of a system to keep working, possibly with reduced capacity, when a component fails.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> related to reliability and multi-AZ designs.</p>
+        </article>
+
+        <article class="glossary-item" id="file-storage">
+          <h3>File storage</h3>
+          <p>Data organized as files and folders and shared over a network. Amazon EFS and Amazon FSx provide file storage.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> shared file storage for many instances points to EFS or FSx, not EBS.</p>
+        </article>
+
+        <article class="glossary-item" id="free-tier">
+          <h3>Free Tier</h3>
+          <p>A limited amount of AWS usage available at no charge to eligible accounts, such as a small EC2 instance for a limited period.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> free-tier rules change. Check the current AWS Free Tier page before launching resources.</p>
+        </article>
+
+        <article class="glossary-item" id="fsx">
+          <h3>FSx</h3>
+          <p>A family of managed file systems: FSx for Windows File Server, FSx for Lustre, FSx for NetApp ONTAP and FSx for OpenZFS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> "Windows file share" points to FSx for Windows File Server. Lustre is for high-performance computing.</p>
+        </article>
+
+        <article class="glossary-item" id="gateway-endpoint">
+          <h3>Gateway endpoint</h3>
+          <p>A VPC endpoint type used for Amazon S3 and DynamoDB. It adds a route to the service and does not use an ENI.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> gateway endpoint = S3 and DynamoDB. Interface endpoint = most other services.</p>
+        </article>
+
+        <article class="glossary-item" id="hibernate">
+          <h3>Hibernation</h3>
+          <p>Pausing an EC2 instance by saving its memory contents to EBS. The instance resumes faster than a normal start.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> hibernation preserves memory; a normal stop does not. Not every instance or volume supports it.</p>
+        </article>
+
+        <article class="glossary-item" id="high-availability">
+          <h3>High availability</h3>
+          <p>Design that keeps a system available and reachable despite failures, often by using multiple Availability Zones.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> "multi-AZ" is the usual answer for high availability.</p>
+        </article>
+
+        <article class="glossary-item" id="horizontal-scaling">
+          <h3>Horizontal scaling</h3>
+          <p>Adding more instances or servers to share the load.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> also called scaling out. Vertical scaling means making one instance bigger.</p>
+        </article>
+
+        <article class="glossary-item" id="hybrid-cloud">
+          <h3>Hybrid cloud</h3>
+          <p>A mix of on-premises or private cloud infrastructure and public cloud services such as AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> hybrid means on-premises plus cloud. Multi-cloud means two or more public cloud providers.</p>
+        </article>
+
+        <article class="glossary-item" id="iaas">
+          <h3>IaaS (Infrastructure as a Service)</h3>
+          <p>A service model where you rent virtual infrastructure and manage the operating system, runtime, applications and data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> gives the most control. Amazon EC2 is the classic example.</p>
+        </article>
+
+        <article class="glossary-item" id="instance">
+          <h3>Instance</h3>
+          <p>A single virtual server running in the cloud. An EC2 instance has its own operating system, CPU, memory and network.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> an instance runs inside one Availability Zone.</p>
+        </article>
+
+        <article class="glossary-item" id="instance-metadata">
+          <h3>Instance metadata</h3>
+          <p>Information about a running EC2 instance, available from inside the instance at 169.254.169.254.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> metadata describes the instance. User data is a startup script. Use IMDSv2 for better security.</p>
+        </article>
+
+        <article class="glossary-item" id="instance-store">
+          <h3>Instance store</h3>
+          <p>Temporary block storage physically attached to the host running an instance. It can be very fast.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> data survives a reboot but is lost on stop, hibernate or terminate. Use it for caches and scratch data.</p>
+        </article>
+
+        <article class="glossary-item" id="instance-type">
+          <h3>Instance type</h3>
+          <p>The hardware profile of an EC2 instance: CPU, memory, storage and network capacity.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the family letter shows the purpose: M general, C compute, R/X memory, I/D/H storage, P/G accelerated.</p>
+        </article>
+
+        <article class="glossary-item" id="interface-endpoint">
+          <h3>Interface endpoint</h3>
+          <p>A VPC endpoint type that creates an elastic network interface in your subnet and is powered by AWS PrivateLink.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for most AWS services and private services. Billed differently from gateway endpoints.</p>
+        </article>
+
+        <article class="glossary-item" id="internet-gateway">
+          <h3>Internet gateway (IGW)</h3>
+          <p>A highly available, redundant VPC component that connects a VPC to the internet. One per VPC.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a public subnet needs a route to the IGW. The instance also needs a public IP or Elastic IP.</p>
+        </article>
+
+        <article class="glossary-item" id="key-pair">
+          <h3>Key pair</h3>
+          <p>A public key and private key used to connect securely to an EC2 instance. AWS keeps the public key and you keep the private key.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the private key is used for SSH on Linux and to decrypt the Windows administrator password.</p>
+        </article>
+
+        <article class="glossary-item" id="latency">
+          <h3>Latency</h3>
+          <p>The delay before data starts to move across a network. Lower latency means a faster response.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> choose Regions and edge locations close to users to reduce latency.</p>
+        </article>
+
+        <article class="glossary-item" id="local-zone">
+          <h3>Local Zone</h3>
+          <p>An extension of an AWS Region placed close to a large population or industry center.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for very low-latency workloads near a city.</p>
+        </article>
+
+        <article class="glossary-item" id="multi-cloud">
+          <h3>Multi-cloud</h3>
+          <p>Using two or more public cloud providers at the same time.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> not the same as hybrid. Hybrid is on-premises plus cloud.</p>
+        </article>
+
+        <article class="glossary-item" id="nat-gateway">
+          <h3>NAT gateway</h3>
+          <p>A managed service in a public subnet that lets private subnet instances reach the internet outbound. It uses an Elastic IP.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> outbound only, AZ-scoped, and billed hourly plus per GB. Create one per AZ for high availability.</p>
+        </article>
+
+        <article class="glossary-item" id="nat-instance">
+          <h3>NAT instance</h3>
+          <p>An EC2 instance configured to provide NAT for a private subnet. It is self-managed.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the older alternative to NAT gateway. You must disable source/destination checks and manage patching and scaling.</p>
+        </article>
+
+        <article class="glossary-item" id="network-acl">
+          <h3>Network ACL (NACL)</h3>
+          <p>A stateless firewall at the subnet level with numbered allow and deny rules for inbound and outbound traffic.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the default NACL allows all traffic; a new custom NACL denies all until rules are added. Return traffic needs explicit rules.</p>
+        </article>
+
+        <article class="glossary-item" id="object-storage">
+          <h3>Object storage</h3>
+          <p>Storage that keeps data as objects, each with data, metadata and a unique key, inside buckets. Amazon S3 is object storage.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> object storage is not a disk. Use S3 for backups, media and static websites.</p>
+        </article>
+
+        <article class="glossary-item" id="on-demand">
+          <h3>On-Demand Instance</h3>
+          <p>EC2 capacity paid by the second or hour with no long-term commitment.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best for short-term, unpredictable or spiky workloads. The most flexible but not the cheapest for steady use.</p>
+        </article>
+
+        <article class="glossary-item" id="opex">
+          <h3>OpEx (operational expenditure)</h3>
+          <p>Ongoing spending to run a business, such as a monthly AWS bill or subscriptions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> cloud computing is mostly OpEx because you pay for what you use.</p>
+        </article>
+
+        <article class="glossary-item" id="operational-excellence">
+          <h3>Operational excellence</h3>
+          <p>Well-Architected pillar focused on running, monitoring and continuously improving systems and processes.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one of the six pillars. Think automation, monitoring and improvement.</p>
+        </article>
+
+        <article class="glossary-item" id="paas">
+          <h3>PaaS (Platform as a Service)</h3>
+          <p>A service model where AWS manages the infrastructure, operating system and runtime, and you deploy your application and data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> examples are AWS Elastic Beanstalk and Amazon RDS.</p>
+        </article>
+
+        <article class="glossary-item" id="performance-efficiency">
+          <h3>Performance efficiency</h3>
+          <p>Well-Architected pillar focused on using computing resources efficiently and selecting the right resource types and sizes.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one of the six pillars. Think right-sizing and serverless.</p>
+        </article>
+
+        <article class="glossary-item" id="placement-group">
+          <h3>Placement group</h3>
+          <p>A setting that controls how EC2 instances are placed on underlying hardware: cluster, spread or partition.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> cluster = low latency in one AZ; spread = separate hardware; partition = separate racks for large distributed workloads.</p>
+        </article>
+
+        <article class="glossary-item" id="private-cloud">
+          <h3>Private cloud</h3>
+          <p>Cloud infrastructure dedicated to a single organization, either on-premises or hosted by a provider.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> more control, but also more cost and management than public cloud.</p>
+        </article>
+
+        <article class="glossary-item" id="private-subnet">
+          <h3>Private subnet</h3>
+          <p>A subnet with no direct route to an internet gateway. It can still reach the internet outbound through a NAT gateway.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for databases and internal servers. "Private" is defined by routing, not by name.</p>
+        </article>
+
+        <article class="glossary-item" id="privatelink">
+          <h3>PrivateLink</h3>
+          <p>AWS PrivateLink provides private connectivity to services through interface VPC endpoints.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> keeps traffic inside the AWS network instead of using the public internet.</p>
+        </article>
+
+        <article class="glossary-item" id="public-cloud">
+          <h3>Public cloud</h3>
+          <p>Cloud resources owned and operated by a provider and shared securely by many customers over the internet.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS itself is a public cloud.</p>
+        </article>
+
+        <article class="glossary-item" id="public-subnet">
+          <h3>Public subnet</h3>
+          <p>A subnet whose route table sends internet-bound traffic to an internet gateway.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> public/private is about routes, not names. Instances still need a public IP or Elastic IP for direct internet access.</p>
+        </article>
+
+        <article class="glossary-item" id="region">
+          <h3>Region</h3>
+          <p>A separate geographic area that contains multiple Availability Zones.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> choose a Region for compliance, latency, service availability and price. Minimum two AZs.</p>
+        </article>
+
+        <article class="glossary-item" id="reliability">
+          <h3>Reliability</h3>
+          <p>Well-Architected pillar focused on recovering from failures, meeting demand and planning for disaster recovery.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one of the six pillars. Think backups, multi-AZ and recovery.</p>
+        </article>
+
+        <article class="glossary-item" id="reserved-instances">
+          <h3>Reserved Instance</h3>
+          <p>A one- or three-year commitment to an EC2 configuration in exchange for a large discount. Standard and Convertible types are available.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best for steady-state workloads. It is a billing discount, not a guarantee of capacity.</p>
+        </article>
+
+        <article class="glossary-item" id="right-sizing">
+          <h3>Right-sizing</h3>
+          <p>Choosing the instance type and size that match the workload, without over-provisioning or under-provisioning.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use CloudWatch metrics to check whether an instance is too big or too small.</p>
+        </article>
+
+        <article class="glossary-item" id="route-table">
+          <h3>Route table</h3>
+          <p>A set of rules that decide where network traffic from a subnet or gateway is sent.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS uses the most specific matching route. The VPC always has a local route for its own CIDR.</p>
+        </article>
+
+        <article class="glossary-item" id="saas">
+          <h3>SaaS (Software as a Service)</h3>
+          <p>A service model where the provider manages everything and you simply use the finished application.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> requires the least management. Examples include Amazon WorkMail and Amazon Chime.</p>
+        </article>
+
+        <article class="glossary-item" id="savings-plans">
+          <h3>Savings Plans</h3>
+          <p>A one- or three-year commitment to a consistent amount of usage, measured in dollars per hour, in exchange for a lower price.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Compute Savings Plans apply across EC2, Fargate and Lambda. EC2 Instance Savings Plans are tied to a family and Region.</p>
+        </article>
+
+        <article class="glossary-item" id="scalability">
+          <h3>Scalability</h3>
+          <p>The ability of a system to handle growth by adding resources.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> vertical scaling means a bigger instance; horizontal scaling means more instances.</p>
+        </article>
+
+        <article class="glossary-item" id="security-group">
+          <h3>Security group</h3>
+          <p>A stateful virtual firewall that controls inbound and outbound traffic for an instance or network interface.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> security groups have allow rules only. They are stateful; network ACLs are stateless (AWS-03).</p>
+        </article>
+
+        <article class="glossary-item" id="security-pillar">
+          <h3>Security pillar</h3>
+          <p>Well-Architected pillar focused on protecting data, systems and assets with identity, encryption and least privilege.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one of the six pillars. It is not the same as the AWS shared responsibility model.</p>
+        </article>
+
+        <article class="glossary-item" id="serverless">
+          <h3>Serverless</h3>
+          <p>A way to run code and services without provisioning or managing servers. The provider scales automatically.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS Lambda is the main example. API Gateway, DynamoDB and S3 are also serverless.</p>
+        </article>
+
+        <article class="glossary-item" id="session-manager">
+          <h3>Session Manager</h3>
+          <p>An AWS Systems Manager capability that lets you open a shell on an instance without inbound ports or a bastion host.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a secure alternative to opening SSH or RDP to the internet.</p>
+        </article>
+
+        <article class="glossary-item" id="site-to-site-vpn">
+          <h3>Site-to-Site VPN</h3>
+          <p>An encrypted IPsec VPN connection between an on-premises network and AWS over the internet.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> uses a customer gateway on-premises and a virtual private gateway or Transit Gateway on AWS. Faster to set up than Direct Connect.</p>
+        </article>
+
+        <article class="glossary-item" id="sla">
+          <h3>SLA (Service Level Agreement)</h3>
+          <p>A provider's formal commitment about service availability or performance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS support plans affect response times and support channels, not the SLA itself.</p>
+        </article>
+
+        <article class="glossary-item" id="snapshot">
+          <h3>Snapshot</h3>
+          <p>A point-in-time backup of an EBS volume. Snapshots are incremental after the first one and can be copied to other Regions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a snapshot is a backup; an AMI is a launch template. You can create an AMI from a snapshot.</p>
+        </article>
+
+        <article class="glossary-item" id="spot-instances">
+          <h3>Spot Instance</h3>
+          <p>Spare EC2 capacity offered at a large discount, up to about 90%, but it can be interrupted with a two-minute notice.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use it for fault-tolerant, flexible workloads. Never for workloads that cannot be interrupted.</p>
+        </article>
+
+        <article class="glossary-item" id="stateful">
+          <h3>Stateful</h3>
+          <p>A firewall behavior where return traffic for an allowed connection is automatically allowed.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> security groups are stateful. Network ACLs are stateless and need separate return rules.</p>
+        </article>
+
+        <article class="glossary-item" id="stateless">
+          <h3>Stateless</h3>
+          <p>A firewall behavior where each direction of traffic is evaluated separately, with no memory of the connection.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> network ACLs are stateless. You must allow return traffic, often on ephemeral ports.</p>
+        </article>
+
+        <article class="glossary-item" id="subnet">
+          <h3>Subnet</h3>
+          <p>A range of IP addresses inside a VPC that belongs to exactly one Availability Zone.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a subnet cannot span AZs. AWS reserves five IP addresses in every subnet.</p>
+        </article>
+
+        <article class="glossary-item" id="sustainability">
+          <h3>Sustainability</h3>
+          <p>Well-Architected pillar focused on reducing the environmental impact of workloads.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the sixth pillar, added in 2021. A common trap is to list only five pillars.</p>
+        </article>
+
+        <article class="glossary-item" id="tco">
+          <h3>TCO (total cost of ownership)</h3>
+          <p>The full cost of owning and running IT, including hardware, software, power, cooling, real estate, staff and maintenance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS pricing tools such as the AWS Pricing Calculator help compare on-premises TCO with cloud cost.</p>
+        </article>
+
+        <article class="glossary-item" id="tenancy">
+          <h3>Tenancy</h3>
+          <p>How EC2 instances share the underlying physical hardware: shared tenancy, dedicated instances or dedicated hosts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> shared is the default and cheapest. Dedicated Host gives full host control for BYOL and compliance.</p>
+        </article>
+
+        <article class="glossary-item" id="transit-gateway">
+          <h3>Transit Gateway</h3>
+          <p>A regional hub that connects many VPCs, VPNs and Direct Connect connections with transitive routing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use it instead of a mesh of VPC peerings. It scales to many networks.</p>
+        </article>
+
+        <article class="glossary-item" id="user-data">
+          <h3>User data</h3>
+          <p>A script or configuration that runs when an EC2 instance first boots, often used to install software or configure the server.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> user data is a startup script. Instance metadata is information about the instance.</p>
+        </article>
+
+        <article class="glossary-item" id="vertical-scaling">
+          <h3>Vertical scaling</h3>
+          <p>Making one instance bigger by adding more CPU, memory or other resources.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> also called scaling up. Horizontal scaling adds more instances instead.</p>
+        </article>
+
+        <article class="glossary-item" id="virtual-private-gateway">
+          <h3>Virtual private gateway</h3>
+          <p>The AWS side of a Site-to-Site VPN connection, attached to a VPC.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> virtual private gateway = AWS side; customer gateway = on-premises side.</p>
+        </article>
+
+        <article class="glossary-item" id="vpc">
+          <h3>Virtual Private Cloud (VPC)</h3>
+          <p>A logically isolated virtual network in AWS where you define the IP range, subnets, routes and gateways.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a VPC is regional; subnets are zonal. The default VPC is created automatically in each Region.</p>
+        </article>
+
+        <article class="glossary-item" id="vpc-endpoint">
+          <h3>VPC endpoint</h3>
+          <p>A private connection from a VPC to a supported AWS service without using the internet, NAT or an internet gateway.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> gateway endpoints for S3 and DynamoDB; interface endpoints (PrivateLink) for most other services.</p>
+        </article>
+
+        <article class="glossary-item" id="vpc-flow-logs">
+          <h3>VPC flow logs</h3>
+          <p>Records of IP traffic metadata going to and from network interfaces in a VPC.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> flow logs capture metadata, not packet contents. Useful for troubleshooting and security analysis.</p>
+        </article>
+
+        <article class="glossary-item" id="vpc-peering">
+          <h3>VPC peering</h3>
+          <p>A private one-to-one connection between two VPCs, across accounts or Regions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> not transitive, and the CIDR blocks must not overlap.</p>
+        </article>
+
+        <article class="glossary-item" id="vpc-sharing">
+          <h3>VPC sharing</h3>
+          <p>Sharing VPC subnets with other AWS accounts through AWS Resource Access Manager (RAM).</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the VPC owner manages the network; participants launch resources in the shared subnets.</p>
+        </article>
+
+        <article class="glossary-item" id="well-architected-framework">
+          <h3>Well-Architected Framework</h3>
+          <p>A set of best practices and design principles for building secure, reliable, efficient and cost-effective workloads on AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> six pillars — operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.</p>
+        </article>
+
+        <article class="glossary-item" id="active-active">
+          <h3>Active-active</h3>
+          <p>A design where two or more environments serve production traffic at the same time, often in different Regions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> lowest RTO and RPO, but the highest cost and complexity.</p>
+        </article>
+
+        <article class="glossary-item" id="application-load-balancer">
+          <h3>Application Load Balancer</h3>
+          <p>A Layer 7 load balancer for HTTP and HTTPS traffic with path, host and header-based routing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best for web apps, microservices and containers; supports WebSocket and redirects.</p>
+        </article>
+
+        <article class="glossary-item" id="auto-scaling-group">
+          <h3>Auto Scaling group</h3>
+          <p>A group of EC2 instances managed automatically to keep a desired count and scale with demand.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> uses a launch template, minimum/desired/maximum capacity, health checks and scaling policies.</p>
+        </article>
+
+        <article class="glossary-item" id="blue-green-deployment">
+          <h3>Blue/green deployment</h3>
+          <p>A release method with two identical environments: blue runs the current version and green runs the new version.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> traffic is switched after testing, which reduces release risk and enables quick rollback.</p>
+        </article>
+
+        <article class="glossary-item" id="cooldown">
+          <h3>Cooldown</h3>
+          <p>A waiting period after a scaling activity before another scaling action can start.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> prevents rapid, repeated scaling while the application stabilizes.</p>
+        </article>
+
+        <article class="glossary-item" id="cross-zone-load-balancing">
+          <h3>Cross-zone load balancing</h3>
+          <p>Distributing traffic evenly across targets in all enabled Availability Zones.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> on by default for ALB; off by default for NLB but can be enabled.</p>
+        </article>
+
+        <article class="glossary-item" id="decoupling">
+          <h3>Decoupling</h3>
+          <p>Separating application components with queues or topics so a failure in one part does not spread.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Amazon SQS, Amazon SNS and load balancers are common decoupling tools.</p>
+        </article>
+
+        <article class="glossary-item" id="disaster-recovery">
+          <h3>Disaster recovery</h3>
+          <p>The plan and systems used to restore applications and data after a major failure.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> strategies are backup and restore, pilot light, warm standby and active-active.</p>
+        </article>
+
+        <article class="glossary-item" id="elastic-load-balancing">
+          <h3>Elastic Load Balancing</h3>
+          <p>A managed AWS service that distributes incoming traffic across multiple targets.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> improves availability and scalability; the load balancer capacity is managed by AWS.</p>
+        </article>
+
+        <article class="glossary-item" id="gateway-load-balancer">
+          <h3>Gateway Load Balancer</h3>
+          <p>A Layer 3 gateway load balancer for third-party virtual appliances such as firewalls.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for security inspection, not for normal path-based web routing.</p>
+        </article>
+
+        <article class="glossary-item" id="health-check">
+          <h3>Health check</h3>
+          <p>A periodic test that checks whether a target is healthy and able to receive traffic.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> unhealthy targets are removed from the load balancer; an ASG can replace them.</p>
+        </article>
+
+        <article class="glossary-item" id="launch-template">
+          <h3>Launch template</h3>
+          <p>A reusable definition of how to launch EC2 instances, including the AMI, instance type, security groups and user data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> replaces the older launch configuration and is required for many ASG features.</p>
+        </article>
+
+        <article class="glossary-item" id="lifecycle-hook">
+          <h3>Lifecycle hook</h3>
+          <p>A hook that pauses an instance launch or termination so you can run custom actions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> useful for installing software before an instance enters service or copying logs before termination.</p>
+        </article>
+
+        <article class="glossary-item" id="listener">
+          <h3>Listener</h3>
+          <p>A load balancer process that checks for connection requests on a port and protocol.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> listener rules route requests to target groups based on conditions such as path or host.</p>
+        </article>
+
+        <article class="glossary-item" id="multi-az">
+          <h3>Multi-AZ</h3>
+          <p>A design that spreads resources across multiple Availability Zones in one Region.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> protects against an AZ failure; it is the standard high-availability pattern.</p>
+        </article>
+
+        <article class="glossary-item" id="network-load-balancer">
+          <h3>Network Load Balancer</h3>
+          <p>A Layer 4 load balancer for TCP, UDP and TLS traffic with very high performance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports static IP addresses, preserves source IP and handles millions of requests per second.</p>
+        </article>
+
+        <article class="glossary-item" id="pilot-light">
+          <h3>Pilot light</h3>
+          <p>A disaster recovery strategy with a minimal core environment running in the recovery Region.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> cheaper than warm standby; you scale up the full environment during failover.</p>
+        </article>
+
+        <article class="glossary-item" id="rpo">
+          <h3>RPO</h3>
+          <p>Recovery Point Objective: the maximum acceptable amount of data loss measured in time.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a lower RPO usually requires more frequent replication or backups.</p>
+        </article>
+
+        <article class="glossary-item" id="rto">
+          <h3>RTO</h3>
+          <p>Recovery Time Objective: the maximum acceptable time to restore a service after a disaster.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a lower RTO usually costs more because standby capacity must be ready.</p>
+        </article>
+
+        <article class="glossary-item" id="scaling-policy">
+          <h3>Scaling policy</h3>
+          <p>A rule that tells an Auto Scaling group when and how to add or remove capacity.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> common types are target tracking, step, simple, scheduled and predictive scaling.</p>
+        </article>
+
+        <article class="glossary-item" id="ssl-offloading">
+          <h3>SSL offloading</h3>
+          <p>Ending TLS at the load balancer so backend servers handle plain HTTP.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> reduces CPU work on backend instances and centralizes certificate management.</p>
+        </article>
+
+        <article class="glossary-item" id="sticky-session">
+          <h3>Sticky session</h3>
+          <p>A feature that sends a user's requests to the same target for a period of time.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> also called session affinity; useful when session state is stored locally on an instance.</p>
+        </article>
+
+        <article class="glossary-item" id="target-group">
+          <h3>Target group</h3>
+          <p>A group of targets, such as EC2 instances, that receive traffic from a load balancer.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> health checks are configured on the target group; listener rules forward to it.</p>
+        </article>
+
+        <article class="glossary-item" id="target-tracking">
+          <h3>Target tracking</h3>
+          <p>A scaling policy that adjusts capacity to keep a chosen metric at a target value.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for example, keep average CPU utilization at 50%; usually the simplest ASG policy.</p>
+        </article>
+
+        <article class="glossary-item" id="warm-pool">
+          <h3>Warm pool</h3>
+          <p>A pool of pre-initialized instances kept ready to speed up scale-out.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> reduces the time new capacity takes to become useful during a traffic spike.</p>
+        </article>
+
+        <article class="glossary-item" id="warm-standby">
+          <h3>Warm standby</h3>
+          <p>A disaster recovery strategy with a scaled-down but fully functional copy of production running.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> faster than pilot light, but more expensive because the full stack is running.</p>
+        </article>
+
+        <article class="glossary-item" id="s3">
+          <h3>Amazon S3</h3>
+          <p>Amazon Simple Storage Service: highly durable object storage organized in buckets.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> object storage, globally unique bucket names, designed for 11 nines of durability.</p>
+        </article>
+
+        <article class="glossary-item" id="bucket">
+          <h3>Bucket</h3>
+          <p>A container for objects in Amazon S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> bucket names are globally unique and a bucket is created in one Region.</p>
+        </article>
+
+        <article class="glossary-item" id="object">
+          <h3>Object</h3>
+          <p>A file plus its metadata stored in an S3 bucket.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> an object is identified by its key and can be up to 5 TB.</p>
+        </article>
+
+        <article class="glossary-item" id="object-key">
+          <h3>Object key</h3>
+          <p>The unique name that identifies an object inside an S3 bucket.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> the key plus the bucket name forms the object's address.</p>
+        </article>
+
+        <article class="glossary-item" id="multipart-upload">
+          <h3>Multipart upload</h3>
+          <p>Uploading a large object in parts to improve speed and reliability.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> recommended for large files; failed parts can be retried without restarting the whole upload.</p>
+        </article>
+
+        <article class="glossary-item" id="durability">
+          <h3>Durability</h3>
+          <p>The probability that stored data will not be lost over time.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> S3 Standard is designed for 99.999999999% durability; this is not the same as availability.</p>
+        </article>
+
+        <article class="glossary-item" id="versioning">
+          <h3>Versioning</h3>
+          <p>Keeping multiple versions of an object in an S3 bucket.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> protects against accidental overwrite and deletion; required for S3 replication.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-standard">
+          <h3>S3 Standard</h3>
+          <p>The default S3 storage class for frequently accessed data across multiple Availability Zones.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> no retrieval fee, highest storage cost among the common classes.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-intelligent-tiering">
+          <h3>S3 Intelligent-Tiering</h3>
+          <p>An S3 storage class that automatically moves objects between access tiers based on usage.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best for unknown or changing access patterns; small monitoring fee.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-standard-ia">
+          <h3>S3 Standard-IA</h3>
+          <p>S3 Standard-Infrequent Access: lower storage cost for data accessed less often.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> rapid retrieval, retrieval fee, 30-day minimum storage duration.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-one-zone-ia">
+          <h3>S3 One Zone-IA</h3>
+          <p>S3 One Zone-Infrequent Access: lower-cost infrequent access stored in a single Availability Zone.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use only for re-creatable data; an AZ failure can lose the data.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-glacier-instant-retrieval">
+          <h3>S3 Glacier Instant Retrieval</h3>
+          <p>An S3 archive class with millisecond retrieval for archived data accessed about once a quarter.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> 90-day minimum; good when archive data occasionally needs immediate access.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-glacier-flexible-retrieval">
+          <h3>S3 Glacier Flexible Retrieval</h3>
+          <p>An S3 archive class with retrieval times from minutes to hours.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> 90-day minimum; cheaper than Instant Retrieval but slower.</p>
+        </article>
+
+        <article class="glossary-item" id="s3-glacier-deep-archive">
+          <h3>S3 Glacier Deep Archive</h3>
+          <p>The lowest-cost S3 archive class for long-term data that is rarely accessed.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> retrieval takes hours; 180-day minimum storage duration.</p>
+        </article>
+
+        <article class="glossary-item" id="lifecycle-policy">
+          <h3>Lifecycle policy</h3>
+          <p>Rules that automatically transition or expire S3 objects after a set time.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for example, move to Standard-IA after 30 days and delete after 365 days.</p>
+        </article>
+
+        <article class="glossary-item" id="replication">
+          <h3>Replication</h3>
+          <p>Automatic copying of S3 objects to another bucket, possibly in another Region.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> SRR stays in one Region; CRR copies to another Region. Versioning must be enabled.</p>
+        </article>
+
+        <article class="glossary-item" id="bucket-policy">
+          <h3>Bucket policy</h3>
+          <p>A resource-based policy attached to an S3 bucket that controls access to the bucket and its objects.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> can grant cross-account access; IAM policies are identity-based instead.</p>
+        </article>
+
+        <article class="glossary-item" id="block-public-access">
+          <h3>Block Public Access</h3>
+          <p>An S3 setting that blocks public access to buckets and objects.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> leave it on unless you intentionally host public content.</p>
+        </article>
+
+        <article class="glossary-item" id="presigned-url">
+          <h3>Presigned URL</h3>
+          <p>A time-limited URL that grants temporary access to a private S3 object.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> avoids making the bucket public; access expires after a set time.</p>
+        </article>
+
+        <article class="glossary-item" id="sse-s3">
+          <h3>SSE-S3</h3>
+          <p>S3-managed server-side encryption using AES-256 keys managed by AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> simplest option; AWS manages the keys and rotation.</p>
+        </article>
+
+        <article class="glossary-item" id="sse-kms">
+          <h3>SSE-KMS</h3>
+          <p>Server-side encryption in S3 using AWS KMS customer managed or AWS managed keys.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> key use is audited in CloudTrail; useful for compliance and separation of duties.</p>
+        </article>
+
+        <article class="glossary-item" id="sse-c">
+          <h3>SSE-C</h3>
+          <p>Server-side encryption where the customer provides and manages the encryption keys.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> you send the key with each request; AWS does not store it.</p>
+        </article>
+
+        <article class="glossary-item" id="client-side-encryption">
+          <h3>Client-side encryption</h3>
+          <p>Encrypting data before sending it to S3, so AWS never sees plaintext.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> you manage the encryption process and keys.</p>
+        </article>
+
+        <article class="glossary-item" id="object-lock">
+          <h3>Object Lock</h3>
+          <p>An S3 feature that prevents objects from being deleted or overwritten for a fixed time or indefinitely.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports WORM retention for compliance; requires versioning.</p>
+        </article>
+
+        <article class="glossary-item" id="mfa-delete">
+          <h3>MFA Delete</h3>
+          <p>An S3 setting that requires multi-factor authentication to delete object versions or change versioning.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> adds protection against accidental or malicious deletion in versioned buckets.</p>
+        </article>
+
+        <article class="glossary-item" id="snowball">
+          <h3>AWS Snowball</h3>
+          <p>A physical AWS device used to move large amounts of data into or out of AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best when the network is too slow or expensive for a large offline transfer.</p>
+        </article>
+
+        <article class="glossary-item" id="storage-gateway">
+          <h3>AWS Storage Gateway</h3>
+          <p>A hybrid storage service that connects on-premises applications to AWS storage.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> useful for backups, file shares and volume access from on-premises systems.</p>
+        </article>
+
+        <article class="glossary-item" id="datasync">
+          <h3>AWS DataSync</h3>
+          <p>A service that moves data between on-premises storage and AWS storage over the network.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> online transfer; use Snowball for large offline transfers.</p>
+        </article>
+
+        <article class="glossary-item" id="aws-backup">
+          <h3>AWS Backup</h3>
+          <p>A managed backup service that centralizes and automates backups across AWS services.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use backup policies to define frequency, retention and vault lock.</p>
+        </article>
+
+        <article class="glossary-item" id="relational-database">
+          <h3>Relational database</h3>
+          <p>A database that stores data in tables with rows, columns and relationships, accessed with SQL.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS examples are Amazon RDS and Amazon Aurora.</p>
+        </article>
+
+        <article class="glossary-item" id="nosql">
+          <h3>NoSQL</h3>
+          <p>A database designed for flexible schemas and horizontal scaling, often key-value or document based.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Amazon DynamoDB is the main AWS NoSQL example; it does not use SQL joins.</p>
+        </article>
+
+        <article class="glossary-item" id="oltp">
+          <h3>OLTP</h3>
+          <p>Online Transaction Processing: many small, fast read and write transactions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> online shops and business apps; RDS and Aurora are common choices.</p>
+        </article>
+
+        <article class="glossary-item" id="olap">
+          <h3>OLAP</h3>
+          <p>Online Analytical Processing: complex queries over large amounts of historical data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> data warehouses and reporting; Amazon Redshift is the main AWS example.</p>
+        </article>
+
+        <article class="glossary-item" id="rds">
+          <h3>Amazon RDS</h3>
+          <p>Amazon Relational Database Service: a managed service for relational database engines.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports MySQL, PostgreSQL, MariaDB, Oracle and SQL Server; handles backups and patching.</p>
+        </article>
+
+        <article class="glossary-item" id="aurora">
+          <h3>Amazon Aurora</h3>
+          <p>Amazon Aurora: a MySQL- and PostgreSQL-compatible relational database built for the cloud.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> keeps six copies of data across three Availability Zones and scales storage automatically.</p>
+        </article>
+
+        <article class="glossary-item" id="rds-multi-az">
+          <h3>RDS Multi-AZ</h3>
+          <p>An RDS deployment with a synchronous standby in another Availability Zone for failover.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> used for high availability, not read scaling; failover is automatic.</p>
+        </article>
+
+        <article class="glossary-item" id="read-replica">
+          <h3>Read replica</h3>
+          <p>A read-only copy of a database that serves read traffic and reduces load on the primary.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> asynchronous replication; can be promoted, but it is not the same as Multi-AZ.</p>
+        </article>
+
+        <article class="glossary-item" id="automated-backup">
+          <h3>Automated backup</h3>
+          <p>Automatic daily backups and transaction logs that allow point-in-time recovery.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> configured with a retention period; manual snapshots are separate.</p>
+        </article>
+
+        <article class="glossary-item" id="db-snapshot">
+          <h3>DB snapshot</h3>
+          <p>A manual backup of a database instance or cluster stored in Amazon S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> snapshots can be copied to other Regions and restored to new instances.</p>
+        </article>
+
+        <article class="glossary-item" id="aurora-serverless">
+          <h3>Aurora Serverless</h3>
+          <p>An Aurora mode that automatically scales database capacity up and down based on demand.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> good for variable or intermittent workloads; you do not manage database instances.</p>
+        </article>
+
+        <article class="glossary-item" id="dynamodb">
+          <h3>Amazon DynamoDB</h3>
+          <p>Amazon DynamoDB: a fully managed serverless NoSQL key-value and document database.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> single-digit millisecond performance at scale; supports on-demand and provisioned capacity.</p>
+        </article>
+
+        <article class="glossary-item" id="partition-key">
+          <h3>Partition key</h3>
+          <p>The primary key attribute that determines how DynamoDB distributes items across partitions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a composite key adds a sort key; choose a key with high cardinality and even access.</p>
+        </article>
+
+        <article class="glossary-item" id="dynamodb-accelerator">
+          <h3>DynamoDB Accelerator (DAX)</h3>
+          <p>An in-memory cache for DynamoDB that reduces read latency.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> provides microsecond reads for cached data; it is not a separate database.</p>
+        </article>
+
+        <article class="glossary-item" id="global-tables">
+          <h3>DynamoDB global tables</h3>
+          <p>A DynamoDB feature that replicates a table across multiple Regions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> multi-Region, multi-active replication for low-latency global access.</p>
+        </article>
+
+        <article class="glossary-item" id="dynamodb-streams">
+          <h3>DynamoDB Streams</h3>
+          <p>A time-ordered log of item changes in a DynamoDB table.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> commonly used with AWS Lambda for event-driven processing.</p>
+        </article>
+
+        <article class="glossary-item" id="redshift">
+          <h3>Amazon Redshift</h3>
+          <p>Amazon Redshift: a managed data warehouse for large-scale analytics.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> columnar storage and OLAP queries; not a replacement for an OLTP app database.</p>
+        </article>
+
+        <article class="glossary-item" id="elasticache">
+          <h3>Amazon ElastiCache</h3>
+          <p>Amazon ElastiCache: managed in-memory caching with Redis or Memcached.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> reduces database load and speeds up reads; it is a cache, not a durable system of record.</p>
+        </article>
+
+        <article class="glossary-item" id="documentdb">
+          <h3>Amazon DocumentDB</h3>
+          <p>Amazon DocumentDB: a managed document database compatible with MongoDB.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use for MongoDB-compatible document workloads, not for relational SQL apps.</p>
+        </article>
+
+        <article class="glossary-item" id="neptune">
+          <h3>Amazon Neptune</h3>
+          <p>Amazon Neptune: a managed graph database for highly connected data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> social networks, recommendation engines and fraud detection.</p>
+        </article>
+
+        <article class="glossary-item" id="keyspaces">
+          <h3>Amazon Keyspaces</h3>
+          <p>Amazon Keyspaces: a managed Apache Cassandra-compatible database.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use when you need Cassandra compatibility without managing Cassandra clusters.</p>
+        </article>
+
+        <article class="glossary-item" id="qldb">
+          <h3>Amazon QLDB</h3>
+          <p>Amazon QLDB: a managed ledger database with an immutable, verifiable history.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use for audit trails and records that need cryptographic verification.</p>
+        </article>
+
+        <article class="glossary-item" id="timestream">
+          <h3>Amazon Timestream</h3>
+          <p>Amazon Timestream: a managed time-series database for metrics and events.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> IoT telemetry, application metrics and event data over time.</p>
+        </article>
+
+        <article class="glossary-item" id="opensearch">
+          <h3>Amazon OpenSearch Service</h3>
+          <p>Amazon OpenSearch Service: managed search and analytics engine.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> full-text search, log analytics and dashboards.</p>
+        </article>
+
+        <article class="glossary-item" id="dms">
+          <h3>AWS DMS</h3>
+          <p>AWS Database Migration Service: migrates databases to AWS with minimal downtime.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> moves data; use the Schema Conversion Tool when engines differ.</p>
+        </article>
+
+        <article class="glossary-item" id="schema-conversion-tool">
+          <h3>Schema Conversion Tool</h3>
+          <p>A tool that converts database schemas from one engine to another.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> often paired with AWS DMS for heterogeneous migrations.</p>
+        </article>
+
+        <article class="glossary-item" id="data-warehouse">
+          <h3>Data warehouse</h3>
+          <p>A database optimized for analytics and reporting over large historical datasets.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> OLAP workloads; Amazon Redshift is the AWS data warehouse service.</p>
+        </article>
+
+        <article class="glossary-item" id="in-memory-cache">
+          <h3>In-memory cache</h3>
+          <p>A fast data store that keeps frequently used data in memory to reduce latency.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Amazon ElastiCache and DynamoDB Accelerator are AWS examples.</p>
+        </article>
+
+        <article class="glossary-item" id="shared-responsibility-model">
+          <h3>Shared responsibility model</h3>
+          <p>The division of security duties between AWS and the customer.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS secures the cloud; the customer secures what runs in the cloud.</p>
+        </article>
+
+        <article class="glossary-item" id="iam">
+          <h3>AWS IAM</h3>
+          <p>AWS Identity and Access Management: controls who can access which AWS resources and actions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> global and free; use users, groups, roles and policies.</p>
+        </article>
+
+        <article class="glossary-item" id="iam-user">
+          <h3>IAM user</h3>
+          <p>An identity for a person or application with long-term credentials.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> prefer roles and temporary credentials over long-term access keys.</p>
+        </article>
+
+        <article class="glossary-item" id="iam-group">
+          <h3>IAM group</h3>
+          <p>A collection of IAM users that share permissions.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> groups cannot be nested and are not identities that can be assumed.</p>
+        </article>
+
+        <article class="glossary-item" id="iam-role">
+          <h3>IAM role</h3>
+          <p>An identity that can be assumed temporarily by users, applications or AWS services.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> best for EC2, Lambda and cross-account access; no long-term keys.</p>
+        </article>
+
+        <article class="glossary-item" id="iam-policy">
+          <h3>IAM policy</h3>
+          <p>A JSON document that defines allowed or denied actions on resources.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> identity-based or resource-based; an explicit Deny overrides an Allow.</p>
+        </article>
+
+        <article class="glossary-item" id="least-privilege">
+          <h3>Least privilege</h3>
+          <p>Granting only the permissions needed to perform a task.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a core IAM best practice; avoid wildcard administrator permissions.</p>
+        </article>
+
+        <article class="glossary-item" id="root-user">
+          <h3>Root user</h3>
+          <p>The account owner identity with full access to all AWS services and billing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> enable MFA and do not use it for daily work.</p>
+        </article>
+
+        <article class="glossary-item" id="mfa">
+          <h3>MFA</h3>
+          <p>Multi-factor authentication: a second proof of identity beyond a password.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> enable it on the root user and privileged IAM identities.</p>
+        </article>
+
+        <article class="glossary-item" id="sts">
+          <h3>AWS STS</h3>
+          <p>AWS Security Token Service: issues temporary credentials for IAM roles and federation.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> temporary credentials are safer than long-term access keys.</p>
+        </article>
+
+        <article class="glossary-item" id="iam-identity-center">
+          <h3>IAM Identity Center</h3>
+          <p>A service for centralized workforce single sign-on and access to AWS accounts and applications.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use for human users across multiple accounts; formerly AWS SSO.</p>
+        </article>
+
+        <article class="glossary-item" id="permission-boundary">
+          <h3>Permission boundary</h3>
+          <p>A maximum permission limit for an IAM identity.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> limits permissions but does not grant them; useful for delegated administration.</p>
+        </article>
+
+        <article class="glossary-item" id="cloudtrail">
+          <h3>AWS CloudTrail</h3>
+          <p>A service that records AWS API calls and account activity for auditing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> answers "who did what and when"; not a performance monitoring service.</p>
+        </article>
+
+        <article class="glossary-item" id="cloudwatch">
+          <h3>Amazon CloudWatch</h3>
+          <p>A monitoring service for metrics, logs, alarms and dashboards.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> monitors performance and triggers alarms; CloudTrail audits API calls.</p>
+        </article>
+
+        <article class="glossary-item" id="guardduty">
+          <h3>Amazon GuardDuty</h3>
+          <p>A threat detection service that finds malicious or unusual activity.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> detects threats such as compromised credentials and crypto mining; it does not patch resources.</p>
+        </article>
+
+        <article class="glossary-item" id="inspector">
+          <h3>Amazon Inspector</h3>
+          <p>A vulnerability management service that scans workloads for software vulnerabilities.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> finds CVEs and network exposure on EC2 and containers; not a web firewall.</p>
+        </article>
+
+        <article class="glossary-item" id="macie">
+          <h3>Amazon Macie</h3>
+          <p>A service that discovers and protects sensitive data in Amazon S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> finds personal data, credit card numbers and other sensitive content in buckets.</p>
+        </article>
+
+        <article class="glossary-item" id="security-hub">
+          <h3>AWS Security Hub</h3>
+          <p>A service that aggregates and prioritizes security findings across AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one dashboard for findings from GuardDuty, Inspector, Macie and other tools.</p>
+        </article>
+
+        <article class="glossary-item" id="shield">
+          <h3>AWS Shield</h3>
+          <p>A managed DDoS protection service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Shield Standard is automatic; Shield Advanced adds enhanced protection and response support.</p>
+        </article>
+
+        <article class="glossary-item" id="waf">
+          <h3>AWS WAF</h3>
+          <p>AWS WAF: a web application firewall that filters HTTP and HTTPS requests.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> blocks SQL injection, bad bots and requests based on custom rules.</p>
+        </article>
+
+        <article class="glossary-item" id="kms">
+          <h3>AWS KMS</h3>
+          <p>AWS Key Management Service: creates and manages encryption keys.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> controls key permissions and rotation; not the same as Secrets Manager.</p>
+        </article>
+
+        <article class="glossary-item" id="secrets-manager">
+          <h3>AWS Secrets Manager</h3>
+          <p>A service that stores and rotates secrets such as database passwords.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> stores secrets and can rotate them automatically; KMS manages encryption keys.</p>
+        </article>
+
+        <article class="glossary-item" id="acm">
+          <h3>AWS Certificate Manager</h3>
+          <p>AWS Certificate Manager: provisions and manages TLS certificates.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> free public certificates for ALB, CloudFront and API Gateway; handles renewal.</p>
+        </article>
+
+        <article class="glossary-item" id="cognito">
+          <h3>Amazon Cognito</h3>
+          <p>A service for customer identity sign-up, sign-in and access control.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for application users, not workforce SSO; IAM Identity Center is for employees.</p>
+        </article>
+
+        <article class="glossary-item" id="artifact">
+          <h3>AWS Artifact</h3>
+          <p>AWS Artifact: a portal for AWS compliance reports and agreements.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> download SOC, ISO and PCI DSS reports; it does not make your workload compliant.</p>
+        </article>
+
+        <article class="glossary-item" id="config">
+          <h3>AWS Config</h3>
+          <p>AWS Config: tracks resource configuration and evaluates compliance rules.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> answers "is this resource configured correctly?"; not a threat detection service.</p>
+        </article>
+
+        <article class="glossary-item" id="trusted-advisor">
+          <h3>AWS Trusted Advisor</h3>
+          <p>A service that gives recommendations for cost, performance, security, fault tolerance and service limits.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> more checks are available on higher support plans.</p>
+        </article>
+
+        <article class="glossary-item" id="access-analyzer">
+          <h3>IAM Access Analyzer</h3>
+          <p>A service that finds resources shared with external entities.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> helps identify unintended public or cross-account access.</p>
+        </article>
+
+        <article class="glossary-item" id="organizations">
+          <h3>AWS Organizations</h3>
+          <p>A service for centrally managing multiple AWS accounts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> consolidated billing and service control policies are key features.</p>
+        </article>
+
+        <article class="glossary-item" id="scp">
+          <h3>Service control policy (SCP)</h3>
+          <p>A policy in AWS Organizations that sets the maximum permissions for member accounts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> SCPs limit permissions; they do not grant them.</p>
+        </article>
+
+        <article class="glossary-item" id="compliance">
+          <h3>Compliance</h3>
+          <p>Meeting laws, regulations, standards and internal policies for data and systems.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS provides reports, but the customer must configure and document its own workload.</p>
+        </article>
+
+        <article class="glossary-item" id="ddos">
+          <h3>DDoS</h3>
+          <p>Distributed Denial of Service: many sources flood a system to make it unavailable.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS Shield provides managed DDoS protection.</p>
+        </article>
+
+        <article class="glossary-item" id="vulnerability">
+          <h3>Vulnerability</h3>
+          <p>A weakness in software or configuration that could be exploited.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Amazon Inspector scans for vulnerabilities; GuardDuty detects active threats.</p>
+        </article>
+
+        <article class="glossary-item" id="lambda">
+          <h3>AWS Lambda</h3>
+          <p>AWS Lambda: run code as functions without provisioning servers.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> event-driven and serverless; maximum timeout is 15 minutes.</p>
+        </article>
+
+        <article class="glossary-item" id="ecs">
+          <h3>Amazon ECS</h3>
+          <p>Amazon Elastic Container Service: a managed container orchestration service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS-native orchestration; can run on EC2 or Fargate.</p>
+        </article>
+
+        <article class="glossary-item" id="eks">
+          <h3>Amazon EKS</h3>
+          <p>Amazon Elastic Kubernetes Service: a managed Kubernetes service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use when you need the Kubernetes ecosystem; AWS manages the control plane.</p>
+        </article>
+
+        <article class="glossary-item" id="fargate">
+          <h3>AWS Fargate</h3>
+          <p>AWS Fargate: serverless compute for containers without managing servers.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> works with ECS and EKS; you do not manage EC2 instances.</p>
+        </article>
+
+        <article class="glossary-item" id="ecr">
+          <h3>Amazon ECR</h3>
+          <p>Amazon Elastic Container Registry: a managed Docker image registry.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> stores and scans container images; it does not run containers.</p>
+        </article>
+
+        <article class="glossary-item" id="elastic-beanstalk">
+          <h3>AWS Elastic Beanstalk</h3>
+          <p>AWS Elastic Beanstalk: a platform that deploys and manages web applications.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> upload code and Beanstalk handles capacity, load balancing and health.</p>
+        </article>
+
+        <article class="glossary-item" id="api-gateway">
+          <h3>Amazon API Gateway</h3>
+          <p>Amazon API Gateway: creates, publishes and secures APIs.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports REST, HTTP and WebSocket APIs; commonly integrated with Lambda.</p>
+        </article>
+
+        <article class="glossary-item" id="step-functions">
+          <h3>AWS Step Functions</h3>
+          <p>AWS Step Functions: coordinates multi-step workflows as state machines.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> orchestrates Lambda and other services with retries and branching.</p>
+        </article>
+
+        <article class="glossary-item" id="eventbridge">
+          <h3>Amazon EventBridge</h3>
+          <p>Amazon EventBridge: a serverless event bus for routing events between services.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> connects AWS services, SaaS apps and custom applications.</p>
+        </article>
+
+        <article class="glossary-item" id="sqs">
+          <h3>Amazon SQS</h3>
+          <p>Amazon Simple Queue Service: a managed message queue for decoupling components.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one consumer typically processes each message; good for buffering and decoupling.</p>
+        </article>
+
+        <article class="glossary-item" id="sns">
+          <h3>Amazon SNS</h3>
+          <p>Amazon Simple Notification Service: a pub/sub messaging service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one message can fan out to many subscribers; compare with SQS queues.</p>
+        </article>
+
+        <article class="glossary-item" id="route-53">
+          <h3>Amazon Route 53</h3>
+          <p>Amazon Route 53: a scalable DNS web service and domain registrar.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports routing policies such as weighted, latency, failover and geolocation.</p>
+        </article>
+
+        <article class="glossary-item" id="cloudfront">
+          <h3>Amazon CloudFront</h3>
+          <p>Amazon CloudFront: a content delivery network that caches content at edge locations.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> reduces latency and offloads the origin; it is not a DNS service.</p>
+        </article>
+
+        <article class="glossary-item" id="global-accelerator">
+          <h3>AWS Global Accelerator</h3>
+          <p>AWS Global Accelerator: routes traffic over the AWS global network for performance and availability.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> static anycast IPs and fast failover for TCP/UDP; it does not cache content.</p>
+        </article>
+
+        <article class="glossary-item" id="systems-manager">
+          <h3>AWS Systems Manager</h3>
+          <p>AWS Systems Manager: manages servers and applications at scale.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Run Command, Patch Manager, Session Manager and Parameter Store.</p>
+        </article>
+
+        <article class="glossary-item" id="cloudformation">
+          <h3>AWS CloudFormation</h3>
+          <p>AWS CloudFormation: infrastructure as code using templates.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> JSON or YAML templates create and update resources repeatably.</p>
+        </article>
+
+        <article class="glossary-item" id="x-ray">
+          <h3>AWS X-Ray</h3>
+          <p>AWS X-Ray: traces requests through distributed applications.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> helps find bottlenecks across microservices and Lambda functions.</p>
+        </article>
+
+        <article class="glossary-item" id="health-dashboard">
+          <h3>AWS Health Dashboard</h3>
+          <p>AWS Health Dashboard: shows AWS service health and events affecting your account.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> service health and planned changes; not the same as Trusted Advisor recommendations.</p>
+        </article>
+
+        <article class="glossary-item" id="control-tower">
+          <h3>AWS Control Tower</h3>
+          <p>AWS Control Tower: sets up and governs a secure multi-account AWS environment.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> uses a landing zone, guardrails and automated account provisioning.</p>
+        </article>
+
+        <article class="glossary-item" id="sagemaker">
+          <h3>Amazon SageMaker</h3>
+          <p>Amazon SageMaker: build, train and deploy machine learning models.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> end-to-end custom ML; Bedrock is for managed foundation models.</p>
+        </article>
+
+        <article class="glossary-item" id="bedrock">
+          <h3>Amazon Bedrock</h3>
+          <p>Amazon Bedrock: access foundation models for generative AI through an API.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> managed foundation models for generative AI apps; not a custom ML training platform.</p>
+        </article>
+
+        <article class="glossary-item" id="rekognition">
+          <h3>Amazon Rekognition</h3>
+          <p>Amazon Rekognition: image and video analysis.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> object detection, faces and content moderation.</p>
+        </article>
+
+        <article class="glossary-item" id="polly">
+          <h3>Amazon Polly</h3>
+          <p>Amazon Polly: converts text into lifelike speech.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> text-to-speech for voice prompts and accessibility.</p>
+        </article>
+
+        <article class="glossary-item" id="transcribe">
+          <h3>Amazon Transcribe</h3>
+          <p>Amazon Transcribe: converts speech to text.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> transcription, subtitles and call analytics.</p>
+        </article>
+
+        <article class="glossary-item" id="comprehend">
+          <h3>Amazon Comprehend</h3>
+          <p>Amazon Comprehend: natural language processing for text.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> sentiment, entities, key phrases and language detection.</p>
+        </article>
+
+        <article class="glossary-item" id="lex">
+          <h3>Amazon Lex</h3>
+          <p>Amazon Lex: builds conversational chatbots with voice and text.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> conversational interfaces; it is not a general-purpose LLM platform.</p>
+        </article>
+
+        <article class="glossary-item" id="athena">
+          <h3>Amazon Athena</h3>
+          <p>Amazon Athena: run SQL queries directly on data in Amazon S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> serverless ad-hoc queries; no database to load or manage.</p>
+        </article>
+
+        <article class="glossary-item" id="glue">
+          <h3>AWS Glue</h3>
+          <p>AWS Glue: a serverless data integration and ETL service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> prepares and catalogs data for analytics; not a query engine like Athena.</p>
+        </article>
+
+        <article class="glossary-item" id="emr">
+          <h3>Amazon EMR</h3>
+          <p>Amazon EMR: managed big data processing with Hadoop and Spark.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> large-scale batch and Spark jobs; not a DNS service.</p>
+        </article>
+
+        <article class="glossary-item" id="kinesis">
+          <h3>Amazon Kinesis</h3>
+          <p>Amazon Kinesis: real-time streaming data ingestion and processing.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> clickstreams, logs and IoT events in real time.</p>
+        </article>
+
+        <article class="glossary-item" id="quicksight">
+          <h3>Amazon QuickSight</h3>
+          <p>Amazon QuickSight: a business intelligence dashboard and visualization service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> dashboards and visual insights; not a data warehouse.</p>
+        </article>
+
+        <article class="glossary-item" id="lake-formation">
+          <h3>AWS Lake Formation</h3>
+          <p>AWS Lake Formation: builds and secures data lakes on Amazon S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> central permissions and catalog for a data lake; not a CDN.</p>
+        </article>
+
+        <article class="glossary-item" id="data-lake">
+          <h3>Data lake</h3>
+          <p>A centralized repository that stores raw and processed data at any scale.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Amazon S3 is commonly the storage layer; Lake Formation adds governance.</p>
+        </article>
+
+        <article class="glossary-item" id="etl">
+          <h3>ETL</h3>
+          <p>Extract, Transform, Load: moving and preparing data for analytics.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> AWS Glue is the main serverless ETL service.</p>
+        </article>
+
+        <article class="glossary-item" id="pay-as-you-go">
+          <h3>Pay-as-you-go</h3>
+          <p>A pricing model where you pay only for the resources you use, with no long-term contract.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> On-Demand usage is the clearest example; commitments can lower the rate.</p>
+        </article>
+
+        <article class="glossary-item" id="cost-explorer">
+          <h3>AWS Cost Explorer</h3>
+          <p>AWS Cost Explorer: visualizes past cost and usage and forecasts future spend.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> also provides Savings Plans and Reserved Instance recommendations.</p>
+        </article>
+
+        <article class="glossary-item" id="aws-budgets">
+          <h3>AWS Budgets</h3>
+          <p>AWS Budgets: sets cost, usage or reservation budgets and sends alerts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> alerts when actual or forecast spend exceeds a threshold; it does not delete resources by default.</p>
+        </article>
+
+        <article class="glossary-item" id="cost-and-usage-report">
+          <h3>Cost and Usage Report</h3>
+          <p>AWS Cost and Usage Report: the most detailed billing data, delivered to S3.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> most granular report; use it for deep analysis, not a quick dashboard.</p>
+        </article>
+
+        <article class="glossary-item" id="cost-allocation-tags">
+          <h3>Cost allocation tags</h3>
+          <p>Tags used to assign AWS costs to teams, projects or environments.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> activate them in the Billing console before they appear in cost reports.</p>
+        </article>
+
+        <article class="glossary-item" id="pricing-calculator">
+          <h3>AWS Pricing Calculator</h3>
+          <p>AWS Pricing Calculator: estimates the cost of an AWS architecture before you build it.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> use for planned architecture estimates; Cost Explorer shows actual spend.</p>
+        </article>
+
+        <article class="glossary-item" id="compute-optimizer">
+          <h3>AWS Compute Optimizer</h3>
+          <p>AWS Compute Optimizer: recommends right-sized compute resources.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> analyzes utilization and recommends instance types to reduce cost or improve performance.</p>
+        </article>
+
+        <article class="glossary-item" id="cost-anomaly-detection">
+          <h3>Cost Anomaly Detection</h3>
+          <p>A feature that detects unusual cost increases and alerts you.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> uses machine learning to find unexpected spend.</p>
+        </article>
+
+        <article class="glossary-item" id="organizational-unit">
+          <h3>Organizational unit (OU)</h3>
+          <p>A group of accounts in AWS Organizations used to apply policies.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> attach SCPs to OUs to set maximum permissions for groups of accounts.</p>
+        </article>
+
+        <article class="glossary-item" id="consolidated-billing">
+          <h3>Consolidated billing</h3>
+          <p>One bill for multiple AWS accounts, with combined usage for volume discounts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a key AWS Organizations feature; there is no extra charge for it.</p>
+        </article>
+
+        <article class="glossary-item" id="management-account">
+          <h3>Management account</h3>
+          <p>The AWS Organizations account that manages the organization and pays the consolidated bill.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> also called the payer account; it can apply SCPs to member accounts.</p>
+        </article>
+
+        <article class="glossary-item" id="member-account">
+          <h3>Member account</h3>
+          <p>An AWS account that belongs to an organization and is managed by the management account.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> member accounts still own their resources; SCPs limit their maximum permissions.</p>
+        </article>
+
+        <article class="glossary-item" id="support-plan">
+          <h3>AWS Support plan</h3>
+          <p>A subscription that defines the support channels, response times and features available.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> Basic, Developer, Business, Enterprise On-Ramp and Enterprise.</p>
+        </article>
+
+        <article class="glossary-item" id="basic-support">
+          <h3>Basic support</h3>
+          <p>The free AWS support plan with account and billing support, documentation and core checks.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> no technical support; core Trusted Advisor checks only.</p>
+        </article>
+
+        <article class="glossary-item" id="developer-support">
+          <h3>Developer support</h3>
+          <p>A support plan with business-hours email access to technical support.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for development and testing; not 24/7 phone support.</p>
+        </article>
+
+        <article class="glossary-item" id="business-support">
+          <h3>Business support</h3>
+          <p>A support plan with 24/7 phone, chat and email access to technical support.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> first plan with 24/7 technical support; includes full Trusted Advisor checks.</p>
+        </article>
+
+        <article class="glossary-item" id="enterprise-on-ramp">
+          <h3>Enterprise On-Ramp support</h3>
+          <p>A support plan between Business and Enterprise with faster response and a pooled Technical Account Manager.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> pooled TAM, not a designated TAM.</p>
+        </article>
+
+        <article class="glossary-item" id="enterprise-support">
+          <h3>Enterprise support</h3>
+          <p>The highest AWS support plan with the fastest response, a designated TAM and proactive guidance.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> includes Support Concierge and operations reviews.</p>
+        </article>
+
+        <article class="glossary-item" id="technical-account-manager">
+          <h3>Technical Account Manager (TAM)</h3>
+          <p>A named AWS advisor who provides proactive guidance and advocacy for Enterprise customers.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> designated on Enterprise; pooled on Enterprise On-Ramp.</p>
+        </article>
+
+        <article class="glossary-item" id="support-concierge">
+          <h3>Support Concierge</h3>
+          <p>A billing and account support team available on Enterprise support.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> helps with billing and account questions, not technical troubleshooting.</p>
+        </article>
+
+        <article class="glossary-item" id="service-quotas">
+          <h3>Service quota</h3>
+          <p>A limit on the amount of a resource or service you can use in an AWS account.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> some quotas can be increased by request; Trusted Advisor checks service limits.</p>
+        </article>
+
+        <article class="glossary-item" id="volume-discounts">
+          <h3>Volume discounts</h3>
+          <p>Lower per-unit prices as usage increases, or when usage is combined across accounts.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> consolidated billing combines usage across accounts for discounts.</p>
+        </article>
+
+        <article class="glossary-item" id="data-transfer">
+          <h3>Data transfer</h3>
+          <p>Moving data between AWS, the internet or Regions, which can incur charges.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> inbound is usually free; outbound to the internet and some cross-AZ traffic are charged.</p>
+        </article>
+
+        <article class="glossary-item" id="migration-hub">
+          <h3>AWS Migration Hub</h3>
+          <p>AWS Migration Hub: a central place to track application migrations across tools.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> one dashboard for migration progress; it does not move data itself.</p>
+        </article>
+
+        <article class="glossary-item" id="application-migration-service">
+          <h3>AWS Application Migration Service</h3>
+          <p>AWS Application Migration Service: lift-and-shift server migration to AWS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> rehosts physical, virtual or cloud servers to EC2 with minimal changes.</p>
+        </article>
+
+        <article class="glossary-item" id="transfer-family">
+          <h3>AWS Transfer Family</h3>
+          <p>AWS Transfer Family: managed SFTP, FTPS and FTP access to S3 or EFS.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> keeps existing file-transfer workflows while storing data in AWS.</p>
+        </article>
+
+        <article class="glossary-item" id="rehost">
+          <h3>Rehost</h3>
+          <p>Rehost: lift-and-shift a workload to AWS with minimal changes.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> often uses AWS Application Migration Service; fast but may not optimise cost.</p>
+        </article>
+
+        <article class="glossary-item" id="replatform">
+          <h3>Replatform</h3>
+          <p>Replatform: move to AWS with some optimisation, such as a managed database.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a middle path between rehost and refactor.</p>
+        </article>
+
+        <article class="glossary-item" id="refactor">
+          <h3>Refactor</h3>
+          <p>Refactor: redesign an application to use cloud-native services.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> highest effort and benefit; often uses serverless or containers.</p>
+        </article>
+
+        <article class="glossary-item" id="retire">
+          <h3>Retire</h3>
+          <p>Retire: decommission applications that are no longer needed.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> often the cheapest migration action because you stop paying for unused systems.</p>
+        </article>
+
+        <article class="glossary-item" id="codecommit">
+          <h3>AWS CodeCommit</h3>
+          <p>AWS CodeCommit: a managed Git repository service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> private source control; compare with GitHub.</p>
+        </article>
+
+        <article class="glossary-item" id="codebuild">
+          <h3>AWS CodeBuild</h3>
+          <p>AWS CodeBuild: a managed build and test service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> compiles code and runs tests; it does not deploy applications.</p>
+        </article>
+
+        <article class="glossary-item" id="codedeploy">
+          <h3>AWS CodeDeploy</h3>
+          <p>AWS CodeDeploy: automates application deployments to EC2, Lambda or on-premises.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> supports rolling and blue/green deployments.</p>
+        </article>
+
+        <article class="glossary-item" id="codepipeline">
+          <h3>AWS CodePipeline</h3>
+          <p>AWS CodePipeline: orchestrates continuous integration and continuous delivery workflows.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> connects source, build, test and deploy stages; it does not compile code itself.</p>
+        </article>
+
+        <article class="glossary-item" id="codeartifact">
+          <h3>AWS CodeArtifact</h3>
+          <p>AWS CodeArtifact: a managed package repository for software dependencies.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> stores and shares npm, Maven, PyPI and other packages.</p>
+        </article>
+
+        <article class="glossary-item" id="cloud9">
+          <h3>AWS Cloud9</h3>
+          <p>AWS Cloud9: a cloud-based integrated development environment.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> write and debug code in a browser-based IDE.</p>
+        </article>
+
+        <article class="glossary-item" id="amplify">
+          <h3>AWS Amplify</h3>
+          <p>AWS Amplify: tools for building and hosting full-stack web and mobile apps.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> focuses on front-end and mobile app development and hosting.</p>
+        </article>
+
+        <article class="glossary-item" id="appsync">
+          <h3>AWS AppSync</h3>
+          <p>AWS AppSync: a managed GraphQL API service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> managed GraphQL with real-time data; API Gateway is for REST/HTTP/WebSocket APIs.</p>
+        </article>
+
+        <article class="glossary-item" id="workspaces">
+          <h3>Amazon WorkSpaces</h3>
+          <p>Amazon WorkSpaces: managed virtual desktop infrastructure in the cloud.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> a full desktop for remote workers; AppStream 2.0 streams a single app.</p>
+        </article>
+
+        <article class="glossary-item" id="appstream">
+          <h3>Amazon AppStream 2.0</h3>
+          <p>Amazon AppStream 2.0: stream desktop applications to users in a browser.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> application streaming, not a full virtual desktop.</p>
+        </article>
+
+        <article class="glossary-item" id="connect">
+          <h3>Amazon Connect</h3>
+          <p>Amazon Connect: a cloud contact center service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> customer calls, routing and agent experience.</p>
+        </article>
+
+        <article class="glossary-item" id="pinpoint">
+          <h3>Amazon Pinpoint</h3>
+          <p>Amazon Pinpoint: customer engagement and targeted messaging.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> email, SMS, push and campaigns; SES is for email sending.</p>
+        </article>
+
+        <article class="glossary-item" id="ses">
+          <h3>Amazon SES</h3>
+          <p>Amazon SES: a managed email sending and receiving service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> transactional and marketing email at scale.</p>
+        </article>
+
+        <article class="glossary-item" id="iot-core">
+          <h3>AWS IoT Core</h3>
+          <p>AWS IoT Core: connects and manages IoT devices and messages.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> secure device connectivity and message routing; Greengrass runs edge compute.</p>
+        </article>
+
+        <article class="glossary-item" id="iot-greengrass">
+          <h3>AWS IoT Greengrass</h3>
+          <p>AWS IoT Greengrass: runs IoT software and ML at the edge.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> useful when devices have limited connectivity or need local processing.</p>
+        </article>
+
+        <article class="glossary-item" id="iot-analytics">
+          <h3>AWS IoT Analytics</h3>
+          <p>AWS IoT Analytics: analytics for IoT device data.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> processes and analyses device telemetry.</p>
+        </article>
+
+        <article class="glossary-item" id="iot-device-defender">
+          <h3>AWS IoT Device Defender</h3>
+          <p>AWS IoT Device Defender: audits and monitors IoT device security.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> detects abnormal device behavior and security issues.</p>
+        </article>
+
+        <article class="glossary-item" id="managed-blockchain">
+          <h3>Amazon Managed Blockchain</h3>
+          <p>Amazon Managed Blockchain: a managed blockchain network service.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> not the same as QLDB, which is a ledger database.</p>
+        </article>
+
+        <article class="glossary-item" id="gamelift">
+          <h3>Amazon GameLift</h3>
+          <p>Amazon GameLift: managed game server hosting and matchmaking.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> for multiplayer game sessions and dedicated servers.</p>
+        </article>
+
+        <article class="glossary-item" id="customer-carbon-footprint-tool">
+          <h3>Customer Carbon Footprint Tool</h3>
+          <p>A free AWS tool that estimates the carbon emissions associated with your AWS usage.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> reports emissions; it does not automatically reduce them.</p>
+        </article>
+
+        <article class="glossary-item" id="sustainability-pillar">
+          <h3>Sustainability pillar</h3>
+          <p>The sixth pillar of the AWS Well-Architected Framework, focused on reducing environmental impact.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> right-sizing, managed services and efficient processors reduce energy use.</p>
+        </article>
+
+        <article class="glossary-item" id="graviton">
+          <h3>AWS Graviton</h3>
+          <p>AWS Graviton: Arm-based processors designed for better price-performance and energy efficiency.</p>
+          <p class="gloss-meta"><strong>Exam note:</strong> can lower cost and energy use for supported workloads.</p>
+        </article>
+
+      </div>
+
+      <div class="empty-note" id="glossaryEmpty">No term matches your search. Try a shorter word.</div>
+
+      <p class="footer-note">Glossary grows with each module. Current coverage: all 10 modules, from cloud fundamentals to migration, developer tools, end-user computing, IoT and sustainability.</p>
+
+    </div>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

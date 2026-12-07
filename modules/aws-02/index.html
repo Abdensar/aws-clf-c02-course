@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-02 · Amazon EC2</title>
+  <meta name="description" content="CLF-C02: Amazon EC2 basics, instance types, purchasing options, EBS storage and exam tips.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-02" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-02 · Domain 3 · Core compute service</div>
+        <h1>Amazon EC2</h1>
+        <p class="lead">Amazon Elastic Compute Cloud (EC2) gives you virtual servers in the cloud. You choose the operating system, the size, the disk and the network, and AWS keeps the hardware running. EC2 is the classic example of Infrastructure as a Service.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 3</span>
+          <span class="badge">Reading: ~35 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#ec2-basics">EC2 basics and lifecycle</a></li>
+          <li><a href="#instance-types">Instance types and families</a></li>
+          <li><a href="#purchasing">Purchasing options</a></li>
+          <li><a href="#ebs">EBS and other storage</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="ec2-basics">
+        <h2>1. EC2 basics and lifecycle</h2>
+
+        <div class="callout note">
+          <div class="callout-title">Definition to remember</div>
+          <p><a class="term" href="../../glossary.html#ec2" data-def="Amazon Elastic Compute Cloud: resizable virtual servers in the AWS cloud.">Amazon EC2</a> is a web service that provides resizable compute capacity in the cloud. Each virtual server is called an <a class="term" href="../../glossary.html#instance" data-def="A single virtual server running in the cloud.">instance</a>. You pay for the capacity you use, and you can launch or remove instances in minutes.</p>
+        </div>
+
+        <p>Think of EC2 as renting a computer in an AWS data center. You pick the operating system, the CPU and memory size, the disk, and the network. AWS owns the physical hardware and the building. You own the operating system, your applications and your data. This is why EC2 is an <strong>IaaS</strong> service: you get the infrastructure, and you manage everything above it.</p>
+
+        <h3>What you choose when you launch an instance</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Choice</th><th>What it means</th><th>Why it matters</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#ami" data-def="Amazon Machine Image: a template with the operating system and software used to launch an instance.">AMI</a></strong></td><td>A template that contains the operating system and optional software.</td><td>It decides what the instance starts with. You can use AWS, marketplace or custom AMIs.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#instance-type" data-def="The hardware profile of an instance: CPU, memory, storage and network capacity.">Instance type</a></strong></td><td>The hardware profile: CPU, memory, network and storage performance.</td><td>It decides how powerful the server is and how much it costs.</td></tr>
+              <tr><td><strong>Network</strong></td><td>The VPC, subnet and public IP settings.</td><td>It decides where the instance lives and whether it can reach the internet.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#security-group" data-def="A stateful virtual firewall that controls inbound and outbound traffic for an instance.">Security group</a></strong></td><td>A virtual firewall for the instance.</td><td>It controls which ports and sources can connect.</td></tr>
+              <tr><td><strong>Storage</strong></td><td>EBS volumes or instance store disks.</td><td>It decides whether data survives a stop or termination.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#key-pair" data-def="A public and private key pair used to connect securely to an instance.">Key pair</a></strong></td><td>A public key stored by AWS and a private key you keep.</td><td>It lets you log in securely to Linux instances and decrypt the Windows admin password.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#user-data" data-def="A script or configuration that runs when an instance first boots.">User data</a></strong></td><td>A startup script that runs at first boot.</td><td>It can install software or configure the server automatically.</td></tr>
+              <tr><td><strong>Tags</strong></td><td>Key-value labels such as <code>Name=web-1</code>.</td><td>They help you organize, search and bill resources.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Instance lifecycle</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>State</th><th>What happens</th><th>What you pay for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Pending</strong></td><td>AWS is preparing the instance.</td><td>Usually nothing yet.</td></tr>
+              <tr><td><strong>Running</strong></td><td>The instance is up and you can connect to it.</td><td>Compute capacity and attached storage.</td></tr>
+              <tr><td><strong>Stopping / stopped</strong></td><td>The instance shuts down. EBS volumes stay attached.</td><td>EBS storage, but not compute. A stopped instance can be started again.</td></tr>
+              <tr><td><strong>Rebooting</strong></td><td>The instance restarts. It keeps its public IP and EBS data.</td><td>Compute capacity while it runs.</td></tr>
+              <tr><td><strong>Hibernating</strong></td><td>The instance saves memory to EBS and pauses. It resumes faster.</td><td>EBS storage; no compute while hibernated.</td></tr>
+              <tr><td><strong>Terminating / terminated</strong></td><td>The instance is destroyed. By default, its root EBS volume is deleted.</td><td>Nothing for the instance after termination.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Stop vs terminate</div>
+          <p><strong>Stop</strong> keeps the instance and its EBS volumes, so you can start it again. <strong>Terminate</strong> destroys the instance and, by default, deletes the root EBS volume. The instance cannot be recovered after termination.</p>
+        </div>
+
+        <h3>How you connect</h3>
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0">Linux instances</h4>
+            <p class="mb-0 small">Use <strong>SSH on port 22</strong> with your private key. You can also use EC2 Instance Connect or AWS Systems Manager Session Manager.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">Windows instances</h4>
+            <p class="mb-0 small">Use <strong>RDP on port 3389</strong>. AWS decrypts the administrator password with your private key.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">Session Manager</h4>
+            <p class="mb-0 small">A feature of AWS Systems Manager. It lets you open a shell without opening inbound ports or running a bastion host.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0">Elastic IP</h4>
+            <p class="mb-0 small">A static public IPv4 address you can move between instances. Use it when clients need a fixed address.</p>
+          </div>
+        </div>
+
+        <h3>Visual: what makes up an EC2 instance</h3>
+        <svg viewBox="0 0 760 330" role="img" aria-label="Diagram of an EC2 instance inside an Availability Zone with AMI, instance type, key pair, security group, EBS volume and Elastic IP" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <defs>
+            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+          <rect x="14" y="14" width="732" height="302" rx="16" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 6"/>
+          <text x="34" y="42" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="var(--accent)">Availability Zone</text>
+
+          <g font-family="Segoe UI, sans-serif">
+            <rect x="34" y="62" width="172" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="50" y="82" font-size="11.5" font-weight="700" fill="var(--text)">AMI</text>
+            <text x="50" y="98" font-size="10" fill="var(--muted)">OS + software template</text>
+
+            <rect x="34" y="120" width="172" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="50" y="140" font-size="11.5" font-weight="700" fill="var(--text)">Instance type</text>
+            <text x="50" y="156" font-size="10" fill="var(--muted)">CPU, memory, network</text>
+
+            <rect x="34" y="178" width="172" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="50" y="198" font-size="11.5" font-weight="700" fill="var(--text)">Key pair</text>
+            <text x="50" y="214" font-size="10" fill="var(--muted)">secure login</text>
+
+            <rect x="34" y="236" width="172" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="50" y="256" font-size="11.5" font-weight="700" fill="var(--text)">Security group</text>
+            <text x="50" y="272" font-size="10" fill="var(--muted)">virtual firewall</text>
+          </g>
+
+          <line x1="210" y1="163" x2="248" y2="163" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="258" y="66" width="244" height="132" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="278" y="94" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="var(--accent)">EC2 instance</text>
+          <text x="278" y="116" font-family="Segoe UI, sans-serif" font-size="10.5" fill="var(--text-soft)">vCPU · memory · network</text>
+          <text x="278" y="134" font-family="Segoe UI, sans-serif" font-size="10.5" fill="var(--text-soft)">operating system</text>
+          <text x="278" y="152" font-family="Segoe UI, sans-serif" font-size="10.5" fill="var(--text-soft)">your application and data</text>
+          <text x="278" y="176" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">runs inside one AZ</text>
+
+          <rect x="258" y="220" width="244" height="64" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="278" y="244" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">EBS volume</text>
+          <text x="278" y="262" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">network block storage</text>
+          <text x="278" y="276" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">persists independently</text>
+
+          <line x1="502" y1="132" x2="540" y2="132" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <g font-family="Segoe UI, sans-serif">
+            <rect x="544" y="66" width="178" height="46" rx="8" fill="var(--amber-soft)" stroke="var(--brand)"/>
+            <text x="560" y="86" font-size="11.5" font-weight="700" fill="var(--amber)">Elastic IP</text>
+            <text x="560" y="102" font-size="10" fill="var(--muted)">static public address</text>
+
+            <rect x="544" y="122" width="178" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="560" y="142" font-size="11.5" font-weight="700" fill="var(--text)">SSH 22 / RDP 3389</text>
+            <text x="560" y="158" font-size="10" fill="var(--muted)">remote access</text>
+
+            <rect x="544" y="178" width="178" height="46" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+            <text x="560" y="198" font-size="11.5" font-weight="700" fill="var(--text)">User data</text>
+            <text x="560" y="214" font-size="10" fill="var(--muted)">runs at first boot</text>
+          </g>
+        </svg>
+
+        <div class="callout note">
+          <div class="callout-title">User data and instance metadata</div>
+          <p><strong>User data</strong> is a script that runs when the instance first boots. <strong>Instance metadata</strong> is information about the instance, available from inside it at <code>169.254.169.254</code>. Use IMDSv2 (session-token based) for better security.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>EC2 is <strong>IaaS</strong>: you manage the operating system and above.</li>
+            <li><strong>Stop</strong> keeps EBS data; <strong>terminate</strong> destroys the instance and usually the root volume.</li>
+            <li><strong>Instance store</strong> data is lost when the instance is stopped or terminated (but survives a reboot).</li>
+            <li><strong>EBS</strong> is tied to one Availability Zone. Snapshots are regional and can be copied.</li>
+            <li>A <strong>security group</strong> is stateful and only has allow rules. Network ACLs are stateless and have allow and deny rules (AWS-03).</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#ec2">EC2</a>
+          <a class="chip" href="../../glossary.html#instance">Instance</a>
+          <a class="chip" href="../../glossary.html#ami">AMI</a>
+          <a class="chip" href="../../glossary.html#key-pair">Key pair</a>
+          <a class="chip" href="../../glossary.html#security-group">Security group</a>
+          <a class="chip" href="../../glossary.html#user-data">User data</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="instance-types">
+        <h2>2. Instance types and families</h2>
+
+        <p>An instance type is the hardware profile of your server. It defines the number of virtual CPUs, the amount of memory, the network bandwidth and the storage performance. AWS groups instance types into <strong>families</strong> so you can match the hardware to the workload.</p>
+
+        <h3>How to read an instance type name</h3>
+        <div class="callout note">
+          <div class="callout-title">Example: <code>m5.2xlarge</code></div>
+          <ul class="mb-0">
+            <li><strong>m</strong> = the family (general purpose).</li>
+            <li><strong>5</strong> = the generation. Higher is newer.</li>
+            <li><strong>2xlarge</strong> = the size. Larger sizes have more CPU, memory and network.</li>
+          </ul>
+        </div>
+
+        <h3>The five main families</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Family</th><th>Best for</th><th>Examples</th><th>Memory hook</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>General purpose</strong></td>
+                <td>Balanced CPU, memory and network. Web servers, small databases, development environments.</td>
+                <td>T, M, A</td>
+                <td>Balanced all-rounder.</td>
+              </tr>
+              <tr>
+                <td><strong>Compute optimized</strong></td>
+                <td>High CPU per core. Batch processing, gaming servers, high-performance computing, media encoding.</td>
+                <td>C</td>
+                <td>More CPU.</td>
+              </tr>
+              <tr>
+                <td><strong>Memory optimized</strong></td>
+                <td>Large memory. In-memory databases, caching, real-time analytics, big data processing.</td>
+                <td>R, X, z</td>
+                <td>More RAM.</td>
+              </tr>
+              <tr>
+                <td><strong>Storage optimized</strong></td>
+                <td>High disk throughput or IOPS. Data warehousing, distributed file systems, log processing.</td>
+                <td>I, D, H</td>
+                <td>More disk speed.</td>
+              </tr>
+              <tr>
+                <td><strong>Accelerated computing</strong></td>
+                <td>GPUs and hardware accelerators. Machine learning, graphics rendering, video processing.</td>
+                <td>P, G, Inf, Trn</td>
+                <td>More GPU power.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Burstable performance: the T family</div>
+          <p>T instances have a baseline CPU level and can <strong>burst</strong> above it using CPU credits. They are a good, low-cost choice for workloads that are usually idle but sometimes spike, such as small websites and test servers.</p>
+        </div>
+
+        <h3>Right-sizing</h3>
+        <p><a class="term" href="../../glossary.html#right-sizing" data-def="Choosing the instance type and size that match the workload without over-provisioning.">Right-sizing</a> means choosing the smallest instance that meets your performance needs. Over-sized instances waste money; under-sized instances hurt performance. Use Amazon CloudWatch metrics (CPU, memory, network) to see whether an instance is too big or too small.</p>
+
+        <h3>Workload to family (exam mapping)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>If the question says…</th><th>Choose…</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>"Memory-intensive in-memory database"</td><td>Memory optimized (R, X)</td></tr>
+              <tr><td>"High CPU batch processing"</td><td>Compute optimized (C)</td></tr>
+              <tr><td>"Machine learning or graphics"</td><td>Accelerated computing (P, G)</td></tr>
+              <tr><td>"High disk throughput for a data warehouse"</td><td>Storage optimized (I, D, H)</td></tr>
+              <tr><td>"Low-cost web server with variable traffic"</td><td>General purpose, often T</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam trap</div>
+          <p>Do not memorize every instance name. Learn the <strong>family letters and their purpose</strong>. The exam usually describes the workload and asks which family fits.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="purchasing">
+        <h2>3. Purchasing options</h2>
+
+        <p>EC2 gives you several ways to pay. The right choice depends on how long you need the instance and whether it can be interrupted. This is one of the most commonly tested EC2 topics.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Option</th><th>Commitment</th><th>Discount</th><th>Best for</th><th>Can be interrupted?</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#on-demand" data-def="Pay for compute capacity by the second or hour with no long-term commitment.">On-Demand</a></strong></td>
+                <td>None</td>
+                <td>No discount</td>
+                <td>Short-term, unpredictable or spiky workloads</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#reserved-instances" data-def="A one- or three-year commitment to an instance configuration in exchange for a large discount.">Reserved Instances</a></strong></td>
+                <td>1 or 3 years</td>
+                <td>Up to about 72%</td>
+                <td>Steady-state, predictable workloads</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#savings-plans" data-def="A one- or three-year commitment to a consistent amount of usage in dollars per hour.">Savings Plans</a></strong></td>
+                <td>1 or 3 years</td>
+                <td>Up to about 72%</td>
+                <td>Predictable spend with flexible instance choices</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#spot-instances" data-def="Spare EC2 capacity offered at a large discount that can be interrupted with a short notice.">Spot Instances</a></strong></td>
+                <td>None</td>
+                <td>Up to about 90%</td>
+                <td>Fault-tolerant, flexible batch or CI workloads</td>
+                <td>Yes, with a 2-minute notice</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#dedicated-host" data-def="A physical server fully dedicated to your use, often for licensing or compliance.">Dedicated Hosts</a></strong></td>
+                <td>On-Demand or reservation</td>
+                <td>No standard discount</td>
+                <td>Bring Your Own License (BYOL), compliance, host-level control</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Dedicated Instances</strong></td>
+                <td>On-Demand</td>
+                <td>No standard discount</td>
+                <td>Hardware dedicated to a single customer, without full host control</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#capacity-reservation" data-def="A reservation of EC2 capacity in a specific Availability Zone for a period of time.">Capacity Reservations</a></strong></td>
+                <td>None or a fixed term</td>
+                <td>No discount by itself</td>
+                <td>Guarantee capacity in a specific AZ for an event or migration</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How to choose (simple decision guide)</h3>
+        <ol>
+          <li>Is the workload <strong>short-term or unpredictable</strong>? Use <strong>On-Demand</strong>.</li>
+          <li>Will it run <strong>steadily for 1–3 years</strong>? Use <strong>Reserved Instances</strong> or a <strong>Savings Plan</strong>.</li>
+          <li>Can it <strong>tolerate interruption</strong>? Use <strong>Spot Instances</strong> for the biggest saving.</li>
+          <li>Do you need a <strong>physical server for licensing or compliance</strong>? Use <strong>Dedicated Hosts</strong>.</li>
+          <li>Do you need <strong>guaranteed capacity in one AZ</strong>? Use a <strong>Capacity Reservation</strong>.</li>
+        </ol>
+
+        <div class="callout note">
+          <div class="callout-title">Savings Plans vs Reserved Instances</div>
+          <p>Both offer large discounts for a 1- or 3-year commitment. <strong>Savings Plans</strong> are more flexible: a Compute Savings Plan applies across EC2, Fargate and Lambda. <strong>Reserved Instances</strong> are tied to a specific instance family and Region (or a specific AZ for zonal RIs).</p>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Free Tier reminder</div>
+          <p>AWS accounts often include a limited free tier for an eligible instance type (commonly <strong>t2.micro</strong> or <strong>t3.micro</strong>) for a limited period. Free-tier rules change, so check the current AWS Free Tier page before you launch anything.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>"Steady, predictable, 3 years" → <strong>Reserved Instance or Savings Plan</strong>, not On-Demand.</li>
+            <li>"Can be interrupted, fault-tolerant batch job" → <strong>Spot</strong>.</li>
+            <li>"Bring your own license or dedicated physical server" → <strong>Dedicated Host</strong>.</li>
+            <li>"Guarantee capacity in a specific AZ" → <strong>Capacity Reservation</strong>. A Reserved Instance is a billing discount, not a guarantee of capacity.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="ebs">
+        <h2>4. EBS and other storage</h2>
+
+        <h3>Amazon EBS</h3>
+        <p><a class="term" href="../../glossary.html#ebs" data-def="Elastic Block Store: network-attached block storage volumes for EC2 instances.">Amazon EBS</a> provides network-attached <a class="term" href="../../glossary.html#block-storage" data-def="Storage presented as fixed-size blocks, like a virtual hard disk.">block storage</a> volumes for EC2. An EBS volume behaves like a virtual hard disk. It is tied to one Availability Zone and persists independently of the instance lifecycle.</p>
+
+        <ul>
+          <li>EBS volumes are <strong>replicated within their Availability Zone</strong> for durability.</li>
+          <li>A volume can normally be attached to <strong>one instance at a time</strong> (Multi-Attach is a special case for some io1/io2 volumes).</li>
+          <li>You can detach a volume from one instance and attach it to another instance in the <strong>same AZ</strong>.</li>
+          <li>EBS supports <strong>encryption at rest</strong> using AWS KMS.</li>
+        </ul>
+
+        <h3>EBS volume types</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>Technology</th><th>Best for</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>gp3 / gp2</strong></td><td>SSD, general purpose</td><td>Boot volumes, web servers, development, most workloads</td><td>Good balance of price and performance. gp3 lets you provision IOPS and throughput separately.</td></tr>
+              <tr><td><strong>io2 / io1</strong></td><td>SSD, provisioned IOPS</td><td>High-performance databases, latency-sensitive workloads</td><td>You pay for the IOPS you provision. io2 Block Express is the highest performance.</td></tr>
+              <tr><td><strong>st1</strong></td><td>HDD, throughput optimized</td><td>Big data, log processing, sequential reads and writes</td><td>Lower cost per GB than SSD, but not for small random I/O.</td></tr>
+              <tr><td><strong>sc1</strong></td><td>HDD, cold</td><td>Infrequently accessed data, archive-style workloads</td><td>Lowest cost EBS option, but slow.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Snapshots</h3>
+        <p>An EBS <a class="term" href="../../glossary.html#snapshot" data-def="A point-in-time backup of an EBS volume, stored incrementally.">snapshot</a> is a point-in-time backup of a volume. Snapshots are stored by AWS (backed by Amazon S3), are incremental after the first snapshot, and can be copied to other Regions. You can create an AMI from a snapshot and use it to launch new instances.</p>
+
+        <h3>Instance store</h3>
+        <p><a class="term" href="../../glossary.html#instance-store" data-def="Temporary block storage physically attached to the host; data is lost when the instance is stopped or terminated.">Instance store</a> provides temporary block storage that is physically attached to the host. It can be very fast, but the data is <strong>ephemeral</strong>: it survives a reboot but is lost if the instance is stopped, hibernated or terminated. Use it for caches, buffers and temporary scratch data.</p>
+
+        <h3>Shared file storage: EFS and FSx</h3>
+        <div class="grid grid-2">
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#efs" data-def="Elastic File System: a managed, elastic NFS file system for Linux that can be shared by many instances.">Amazon EFS</a></h4>
+            <p class="mb-0 small">A managed, elastic NFS <a class="term" href="../../glossary.html#file-storage" data-def="Storage organized as files and folders, shared over a network.">file system</a> for Linux. Many instances across multiple AZs can mount the same file system at the same time. Good for shared content, home directories and lift-and-shift Linux applications.</p>
+          </div>
+          <div class="card">
+            <h4 class="mt-0"><a class="term" href="../../glossary.html#fsx" data-def="A family of managed file systems for Windows, Lustre, NetApp ONTAP and OpenZFS.">Amazon FSx</a></h4>
+            <p class="mb-0 small">Managed file systems for specific needs: <strong>FSx for Windows File Server</strong> (SMB), <strong>FSx for Lustre</strong> (high-performance computing), <strong>FSx for NetApp ONTAP</strong> and <strong>FSx for OpenZFS</strong>.</p>
+          </div>
+        </div>
+
+        <h3>Storage comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Storage</th><th>Type</th><th>Shared?</th><th>Persistent?</th><th>Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>EBS</strong></td><td>Block</td><td>One instance (normally)</td><td>Yes</td><td>Boot disk, database disk</td></tr>
+              <tr><td><strong>Instance store</strong></td><td>Block</td><td>One instance</td><td>No (ephemeral)</td><td>Cache, scratch, temporary data</td></tr>
+              <tr><td><strong>EFS</strong></td><td>File (NFS)</td><td>Many instances</td><td>Yes</td><td>Shared Linux file system</td></tr>
+              <tr><td><strong>FSx</strong></td><td>File</td><td>Many instances</td><td>Yes</td><td>Windows, HPC, NetApp, OpenZFS</td></tr>
+              <tr><td><strong>S3</strong></td><td><a class="term" href="../../glossary.html#object-storage" data-def="Storage for objects (files plus metadata) in buckets, accessed over HTTP APIs.">Object</a></td><td>Many clients</td><td>Yes</td><td>Backups, media, static websites (AWS-05)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>"Shared file system for multiple Linux instances" → <strong>EFS</strong>, not EBS.</li>
+            <li>"Temporary high-speed storage, data can be lost" → <strong>instance store</strong>.</li>
+            <li>"Backup an EBS volume" → <strong>snapshot</strong>. Snapshots are incremental and can be copied across Regions.</li>
+            <li>EBS is <strong>AZ-scoped</strong>; to move a volume to another AZ, take a snapshot and restore it there.</li>
+            <li>"Windows file share" → <strong>FSx for Windows File Server</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#ebs">EBS</a>
+          <a class="chip" href="../../glossary.html#instance-store">Instance store</a>
+          <a class="chip" href="../../glossary.html#snapshot">Snapshot</a>
+          <a class="chip" href="../../glossary.html#efs">EFS</a>
+          <a class="chip" href="../../glossary.html#fsx">FSx</a>
+          <a class="chip" href="../../glossary.html#block-storage">Block storage</a>
+          <a class="chip" href="../../glossary.html#object-storage">Object storage</a>
+          <a class="chip" href="../../glossary.html#file-storage">File storage</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-02</h3>
+        <ul>
+          <li>EC2 is <strong>IaaS</strong>: virtual servers with full OS control.</li>
+          <li><strong>AMI</strong> = template; <strong>instance type</strong> = hardware profile; <strong>key pair</strong> = secure login.</li>
+          <li><strong>Stop</strong> keeps EBS data; <strong>terminate</strong> destroys the instance and usually the root volume.</li>
+          <li>Families: <strong>T/M</strong> general, <strong>C</strong> compute, <strong>R/X</strong> memory, <strong>I/D/H</strong> storage, <strong>P/G</strong> accelerated.</li>
+          <li><strong>On-Demand</strong> = flexible; <strong>Reserved/Savings Plan</strong> = steady 1–3 years; <strong>Spot</strong> = cheapest but interruptible; <strong>Dedicated Host</strong> = physical server/BYOL.</li>
+          <li><strong>EBS</strong> = persistent network block storage, AZ-scoped.</li>
+          <li><strong>Instance store</strong> = ephemeral, very fast, lost on stop/terminate.</li>
+          <li><strong>EFS</strong> = shared Linux file system; <strong>FSx</strong> = managed file systems for Windows, Lustre and more.</li>
+          <li><strong>Snapshots</strong> = incremental backups, can be copied across Regions.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not choose Spot for a workload that cannot be interrupted.</li>
+            <li>Do not confuse a <strong>Reserved Instance</strong> (billing discount) with a <strong>Capacity Reservation</strong> (guaranteed capacity).</li>
+            <li>Do not use EBS as a shared file system for many instances; use EFS.</li>
+            <li>Do not expect instance store data to survive a stop.</li>
+            <li>Do not forget that EBS volumes are tied to one AZ.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can explain what EC2 is and why it is IaaS.</span></li>
+          <li><span class="box">✓</span><span>I can list what I choose when launching an instance.</span></li>
+          <li><span class="box">✓</span><span>I can explain stop vs terminate vs reboot vs hibernate.</span></li>
+          <li><span class="box">✓</span><span>I can name the five instance families and match a workload to each.</span></li>
+          <li><span class="box">✓</span><span>I can choose On-Demand, Reserved, Savings Plan, Spot or Dedicated Host for a scenario.</span></li>
+          <li><span class="box">✓</span><span>I can explain EBS vs instance store vs EFS vs S3.</span></li>
+          <li><span class="box">✓</span><span>I know what an EBS snapshot is and that it is incremental.</span></li>
+          <li><span class="box">✓</span><span>I know that EBS is AZ-scoped and instance store is ephemeral.</span></li>
+          <li><span class="box">✓</span><span>I know the default ports for SSH (22) and RDP (3389).</span></li>
+          <li><span class="box">✓</span><span>I can explain what user data and instance metadata are.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: launch, stop and terminate an instance</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 20 minutes · use only free-tier eligible resources</div>
+          <ol class="mb-0">
+            <li>Open the EC2 console and choose a Region close to you.</li>
+            <li>Launch an instance using an <strong>eligible free-tier instance type</strong> (often t2.micro or t3.micro) and the default Amazon Linux AMI.</li>
+            <li>Create or select a key pair. Download the private key and keep it safe.</li>
+            <li>Allow SSH (port 22) from <strong>your own IP only</strong>, not from anywhere.</li>
+            <li>Connect with SSH or EC2 Instance Connect. Run <code>hostname</code> and <code>whoami</code>.</li>
+            <li>Stop the instance, then start it again. Notice the public IP may change.</li>
+            <li>Create an EBS snapshot of the root volume, then <strong>terminate the instance</strong> and delete the snapshot and any unused volumes.</li>
+            <li>Check the Billing dashboard and confirm you have no unexpected charges.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>For every scenario question, ask two things: <strong>Can it be interrupted?</strong> and <strong>How long will it run?</strong> Those two answers usually point to the correct purchasing option.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-02 · Amazon EC2 · Domain 3. Next: AWS-03 Virtual Private Cloud (VPC).</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

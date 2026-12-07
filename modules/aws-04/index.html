@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-04 · Elastic Load Balancing & Auto Scaling</title>
+  <meta name="description" content="CLF-C02: Elastic Load Balancing types, Auto Scaling groups, high availability and disaster recovery.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-04" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-04 · Domain 3 · Availability and scale</div>
+        <h1>Elastic Load Balancing & Auto Scaling</h1>
+        <p class="lead">Load balancers spread traffic across healthy targets. Auto Scaling adds or removes servers to match demand. Together they are the standard pattern for a resilient, scalable AWS application.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 3</span>
+          <span class="badge">Reading: ~30 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#elastic-load-balancing">Elastic Load Balancing</a></li>
+          <li><a href="#auto-scaling-groups">Auto Scaling groups</a></li>
+          <li><a href="#high-availability">High availability and DR</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="elastic-load-balancing">
+        <h2>1. Elastic Load Balancing</h2>
+
+        <div class="callout note">
+          <div class="callout-title">Definition to remember</div>
+          <p><a class="term" href="../../glossary.html#elastic-load-balancing" data-def="A managed AWS service that distributes incoming traffic across multiple targets.">Elastic Load Balancing</a> is a managed service that distributes incoming traffic across multiple targets, such as EC2 instances, containers or IP addresses, in one or more Availability Zones.</p>
+        </div>
+
+        <p>A load balancer gives clients one endpoint and hides the individual servers behind it. It checks target health, sends traffic only to healthy targets, and scales its own capacity automatically. You do not manage load balancer servers.</p>
+
+        <h3>Load balancer types</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Type</th><th>OSI layer</th><th>Best for</th><th>Key facts</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#application-load-balancer" data-def="A Layer 7 load balancer for HTTP and HTTPS traffic with path and host routing.">Application Load Balancer (ALB)</a></strong></td>
+                <td>Layer 7</td>
+                <td>Web apps, microservices, containers</td>
+                <td>HTTP/HTTPS, path and host-based routing, WebSocket, redirects, native IPv6.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#network-load-balancer" data-def="A Layer 4 load balancer for TCP, UDP and TLS traffic with very high performance.">Network Load Balancer (NLB)</a></strong></td>
+                <td>Layer 4</td>
+                <td>TCP/UDP, extreme performance, static IPs</td>
+                <td>Millions of requests per second, low latency, preserves source IP, supports Elastic IPs.</td>
+              </tr>
+              <tr>
+                <td><strong><a class="term" href="../../glossary.html#gateway-load-balancer" data-def="A Layer 3 gateway load balancer for third-party virtual appliances such as firewalls.">Gateway Load Balancer (GWLB)</a></strong></td>
+                <td>Layer 3</td>
+                <td>Firewalls, intrusion detection, deep packet inspection</td>
+                <td>Routes traffic through virtual appliances using GENEVE.</td>
+              </tr>
+              <tr>
+                <td><strong>Classic Load Balancer (CLB)</strong></td>
+                <td>Layer 4/7</td>
+                <td>Legacy workloads</td>
+                <td>Older generation. Prefer ALB or NLB for new designs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Core parts</h3>
+        <ul>
+          <li>A <a class="term" href="../../glossary.html#listener" data-def="A load balancer process that checks for connection requests on a port and protocol.">listener</a> checks for connection requests on a port and protocol, such as HTTPS 443.</li>
+          <li>Listener rules send traffic to a <a class="term" href="../../glossary.html#target-group" data-def="A group of targets, such as EC2 instances, that receive traffic from a load balancer.">target group</a> based on conditions such as path or host.</li>
+          <li>A <a class="term" href="../../glossary.html#health-check" data-def="A periodic test that checks whether a target is healthy and able to receive traffic.">health check</a> tests each target. Unhealthy targets are removed from rotation.</li>
+          <li>The load balancer can terminate TLS, which is called <a class="term" href="../../glossary.html#ssl-offloading" data-def="Ending TLS at the load balancer so backend servers handle plain HTTP.">SSL offloading</a>.</li>
+          <li><a class="term" href="../../glossary.html#sticky-session" data-def="A feature that sends a user's requests to the same target for a period of time.">Sticky sessions</a> keep a user on the same target by using a cookie.</li>
+        </ul>
+
+        <div class="callout tip">
+          <div class="callout-title">Cross-zone load balancing</div>
+          <p>Cross-zone load balancing distributes traffic evenly across targets in all enabled Availability Zones. ALB has it on by default. NLB has it off by default, but you can enable it.</p>
+        </div>
+
+        <h3>Visual: load balancer + Auto Scaling</h3>
+        <svg viewBox="0 0 760 300" role="img" aria-label="Users send traffic to a load balancer, which distributes it to an Auto Scaling group across two Availability Zones" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <defs>
+            <marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="var(--muted)"/>
+            </marker>
+          </defs>
+          <rect x="20" y="120" width="120" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="80" y="143" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--text)">Users</text>
+          <text x="80" y="159" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">HTTPS</text>
+
+          <line x1="142" y1="146" x2="196" y2="146" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow4)"/>
+
+          <rect x="200" y="112" width="140" height="68" rx="10" fill="var(--amber-soft)" stroke="var(--brand)"/>
+          <text x="270" y="137" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--amber)">Load balancer</text>
+          <text x="270" y="154" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">listener + rules</text>
+          <text x="270" y="168" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">health checks</text>
+
+          <line x1="342" y1="146" x2="396" y2="146" stroke="var(--muted)" stroke-width="2" marker-end="url(#arrow4)"/>
+
+          <rect x="400" y="72" width="330" height="170" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="418" y="94" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="var(--accent)">Auto Scaling group</text>
+
+          <rect x="420" y="110" width="130" height="48" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="485" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--green)">AZ A</text>
+          <text x="485" y="146" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">EC2 instance</text>
+
+          <rect x="580" y="110" width="130" height="48" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="645" y="130" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="var(--green)">AZ B</text>
+          <text x="645" y="146" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">EC2 instance</text>
+
+          <rect x="420" y="178" width="290" height="44" rx="8" fill="var(--surface-2)" stroke="var(--border-strong)"/>
+          <text x="565" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="var(--text)">min 1 · desired 2 · max 4</text>
+          <text x="565" y="212" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" fill="var(--muted)">target tracking: keep CPU at 50%</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>ALB = Layer 7</strong> (HTTP/HTTPS, path/host routing). <strong>NLB = Layer 4</strong> (TCP/UDP, extreme performance).</li>
+            <li><strong>GWLB</strong> is for third-party security appliances, not normal web traffic.</li>
+            <li>The load balancer itself is managed and scales automatically. You do not launch load balancer servers.</li>
+            <li>Health checks remove unhealthy targets; they do not repair them. Auto Scaling can replace them.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#elastic-load-balancing">Elastic Load Balancing</a>
+          <a class="chip" href="../../glossary.html#application-load-balancer">ALB</a>
+          <a class="chip" href="../../glossary.html#network-load-balancer">NLB</a>
+          <a class="chip" href="../../glossary.html#target-group">Target group</a>
+          <a class="chip" href="../../glossary.html#health-check">Health check</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="auto-scaling-groups">
+        <h2>2. Auto Scaling groups</h2>
+
+        <p>An <a class="term" href="../../glossary.html#auto-scaling-group" data-def="A group of EC2 instances managed automatically to keep a desired count and scale with demand.">Auto Scaling group (ASG)</a> keeps a chosen number of EC2 instances running. It can replace unhealthy instances and add or remove instances when demand changes.</p>
+
+        <h3>Core settings</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Setting</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Launch template</strong></td><td>The AMI, instance type, security groups, key pair and user data used to launch instances. Replaces the older launch configuration.</td></tr>
+              <tr><td><strong>Minimum size</strong></td><td>The lowest number of instances the group keeps.</td></tr>
+              <tr><td><strong>Desired capacity</strong></td><td>The number the group tries to maintain now.</td></tr>
+              <tr><td><strong>Maximum size</strong></td><td>The highest number the group can scale to.</td></tr>
+              <tr><td><strong>Subnets</strong></td><td>The AZs where instances can launch. Use multiple AZs for availability.</td></tr>
+              <tr><td><strong>Health check</strong></td><td>EC2 status checks, ELB health checks, or both. Unhealthy instances are replaced.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Scaling policies</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Policy</th><th>How it works</th><th>Best for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#target-tracking" data-def="A scaling policy that adjusts capacity to keep a chosen metric at a target value.">Target tracking</a></strong></td><td>Keeps a metric at a target, such as average CPU at 50%.</td><td>Most workloads; simple and automatic.</td></tr>
+              <tr><td><strong>Step scaling</strong></td><td>Adds or removes capacity in steps based on CloudWatch alarm thresholds.</td><td>Fine control for known traffic patterns.</td></tr>
+              <tr><td><strong>Simple scaling</strong></td><td>One adjustment when an alarm fires, then a cooldown.</td><td>Simple, less precise workloads.</td></tr>
+              <tr><td><strong>Scheduled scaling</strong></td><td>Changes capacity at a date and time.</td><td>Predictable events, such as a nightly batch or a sale.</td></tr>
+              <tr><td><strong>Predictive scaling</strong></td><td>Uses machine learning on past traffic to forecast capacity.</td><td>Recurring patterns with enough history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>A <a class="term" href="../../glossary.html#cooldown" data-def="A waiting period after a scaling activity before another scaling action can start.">cooldown</a> prevents rapid repeated scaling. A <a class="term" href="../../glossary.html#warm-pool" data-def="A pool of pre-initialized instances kept ready to speed up scale-out.">warm pool</a> keeps pre-initialized instances ready to reduce startup time. <a class="term" href="../../glossary.html#lifecycle-hook" data-def="A hook that pauses instance launch or termination so you can run custom actions.">Lifecycle hooks</a> let you run actions before an instance enters service or before it is terminated.</p>
+
+        <div class="callout tip">
+          <div class="callout-title">ELB + ASG pattern</div>
+          <p>The load balancer sends traffic to the group. The ASG registers new instances with the load balancer's target group, uses ELB health checks, and replaces instances that fail. This is the standard highly available web architecture.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>Auto Scaling groups are for <strong>EC2 instances</strong>. They are not the same as Lambda concurrency or container scaling.</li>
+            <li><strong>Desired capacity</strong> is what the group maintains; min and max are the bounds.</li>
+            <li>An ASG can span <strong>multiple AZs</strong> by using multiple subnets.</li>
+            <li>Scaling out adds instances; scaling up makes one instance bigger. ASG does horizontal scaling.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#auto-scaling-group">Auto Scaling group</a>
+          <a class="chip" href="../../glossary.html#launch-template">Launch template</a>
+          <a class="chip" href="../../glossary.html#scaling-policy">Scaling policy</a>
+          <a class="chip" href="../../glossary.html#target-tracking">Target tracking</a>
+          <a class="chip" href="../../glossary.html#cooldown">Cooldown</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="high-availability">
+        <h2>3. High availability and disaster recovery</h2>
+
+        <p><strong>High availability</strong> keeps a system reachable with minimal downtime, often by using multiple Availability Zones. <strong>Fault tolerance</strong> goes further: the system keeps working with no interruption when a component fails, usually at higher cost.</p>
+
+        <h3>Availability scopes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Design</th><th>What it protects against</th><th>Typical cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Single AZ</strong></td><td>Instance failure only</td><td>Lowest</td></tr>
+              <tr><td><strong>Multi-AZ</strong></td><td>Availability Zone failure</td><td>Medium; standard for production</td></tr>
+              <tr><td><strong>Multi-Region</strong></td><td>Region-level disaster</td><td>Highest; complex data replication</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>RTO and RPO</h3>
+        <ul>
+          <li><a class="term" href="../../glossary.html#rto" data-def="Recovery Time Objective: the maximum acceptable time to restore a service after a disaster.">RTO (Recovery Time Objective)</a>: how long the service can be down.</li>
+          <li><a class="term" href="../../glossary.html#rpo" data-def="Recovery Point Objective: the maximum acceptable amount of data loss measured in time.">RPO (Recovery Point Objective)</a>: how much data loss is acceptable.</li>
+        </ul>
+
+        <h3>Disaster recovery strategies</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>What runs in the recovery Region</th><th>RTO / RPO</th><th>Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Backup and restore</strong></td><td>Backups only; rebuild after disaster</td><td>Highest RTO and RPO</td><td>Lowest</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#pilot-light" data-def="A disaster recovery strategy with a minimal core environment running in the recovery Region.">Pilot light</a></strong></td><td>Core services and data replication; scale up on failover</td><td>Lower than backup/restore</td><td>Low</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#warm-standby" data-def="A disaster recovery strategy with a scaled-down but fully functional copy of production running.">Warm standby</a></strong></td><td>A scaled-down full environment</td><td>Lower still</td><td>Medium</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#active-active" data-def="A design where multiple environments serve traffic at the same time.">Multi-site active-active</a></strong></td><td>Full production in multiple Regions, serving traffic</td><td>Lowest RTO and RPO</td><td>Highest</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><a class="term" href="../../glossary.html#decoupling" data-def="Separating application components with queues or topics so failures do not spread.">Decoupling</a> improves availability: put a queue or load balancer between components so one failure does not take down the whole system. Amazon SQS, Amazon SNS and Elastic Load Balancing are common decoupling tools.</p>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>High availability</strong> may allow brief downtime or reduced capacity; <strong>fault tolerance</strong> aims for no interruption.</li>
+            <li><strong>Multi-AZ</strong> protects against an AZ failure; <strong>multi-Region</strong> protects against a Region failure.</li>
+            <li>Lower RTO/RPO usually means higher cost.</li>
+            <li>Backup and restore is cheapest but slowest; active-active is most expensive but fastest.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#high-availability">High availability</a>
+          <a class="chip" href="../../glossary.html#fault-tolerance">Fault tolerance</a>
+          <a class="chip" href="../../glossary.html#multi-az">Multi-AZ</a>
+          <a class="chip" href="../../glossary.html#rto">RTO</a>
+          <a class="chip" href="../../glossary.html#rpo">RPO</a>
+          <a class="chip" href="../../glossary.html#active-active">Active-active</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>4. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-04</h3>
+        <ul>
+          <li><strong>ALB</strong> = Layer 7 HTTP/HTTPS with path and host routing.</li>
+          <li><strong>NLB</strong> = Layer 4 TCP/UDP with very high performance and static IPs.</li>
+          <li><strong>GWLB</strong> = Layer 3 for third-party security appliances.</li>
+          <li>Load balancers use <strong>health checks</strong> and send traffic only to healthy targets.</li>
+          <li><strong>ASG</strong> keeps min/desired/max capacity and can span multiple AZs.</li>
+          <li><strong>Target tracking</strong> is the simplest and most common scaling policy.</li>
+          <li><strong>Multi-AZ</strong> = high availability; <strong>multi-Region</strong> = disaster recovery.</li>
+          <li><strong>RTO</strong> = time to recover; <strong>RPO</strong> = acceptable data loss.</li>
+          <li>DR strategies from cheapest/slowest to most expensive/fastest: backup and restore, pilot light, warm standby, active-active.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not choose NLB for path-based routing; that is ALB.</li>
+            <li>Do not say the ASG scales Lambda; it scales EC2 instances.</li>
+            <li>Do not confuse high availability with fault tolerance.</li>
+            <li>Do not choose multi-Region when the requirement is only AZ resilience.</li>
+            <li>Do not forget that the load balancer needs targets registered in a target group.</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can choose ALB, NLB or GWLB for a scenario.</span></li>
+          <li><span class="box">✓</span><span>I can explain listeners, rules, target groups and health checks.</span></li>
+          <li><span class="box">✓</span><span>I know what an Auto Scaling group does and what min/desired/max mean.</span></li>
+          <li><span class="box">✓</span><span>I can choose a scaling policy for a workload.</span></li>
+          <li><span class="box">✓</span><span>I can explain the ELB + ASG pattern.</span></li>
+          <li><span class="box">✓</span><span>I know the difference between high availability and fault tolerance.</span></li>
+          <li><span class="box">✓</span><span>I can define RTO and RPO.</span></li>
+          <li><span class="box">✓</span><span>I can order the four disaster recovery strategies by cost and speed.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: ALB + Auto Scaling</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 30 minutes · clean up to avoid charges</div>
+          <ol class="mb-0">
+            <li>Create a launch template with a free-tier eligible instance type and a simple web server in user data.</li>
+            <li>Create an Auto Scaling group across two public subnets in two AZs. Set min 1, desired 2, max 4.</li>
+            <li>Create an Application Load Balancer and a target group. Register the ASG with the target group.</li>
+            <li>Add a target-tracking policy that keeps average CPU at about 50%.</li>
+            <li>Open the load balancer DNS name and confirm both instances respond.</li>
+            <li>Stop one instance from the EC2 console and watch the ASG replace it. Check target health.</li>
+            <li>Delete the load balancer, target group, ASG and launch template. Confirm no instances remain.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>When a question mentions "spread traffic", think <strong>load balancer</strong>. When it mentions "match demand" or "replace unhealthy instances", think <strong>Auto Scaling</strong>. When it mentions "AZ failure", think <strong>multi-AZ</strong>.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-04 · Elastic Load Balancing & Auto Scaling · Domain 3. Next: AWS-05 Amazon S3 & Storage.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

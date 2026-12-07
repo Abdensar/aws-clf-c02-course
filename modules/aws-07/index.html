@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-07 · Security & Compliance</title>
+  <meta name="description" content="CLF-C02: shared responsibility model, IAM, encryption, threat detection, compliance and auditing.">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-07" data-type="lesson">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-07 · Domain 2 · Security and compliance</div>
+        <h1>Security & Compliance</h1>
+        <p class="lead">Security is the largest exam domain at 30%. Know who secures what, how IAM grants access, which service detects which threat, and where to find compliance reports.</p>
+        <div class="meta-row">
+          <span class="badge brand">Domain 2</span>
+          <span class="badge">Reading: ~35 min</span>
+          <span class="badge green">15-question quiz</span>
+          <span class="badge blue">Free-tier lab</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="On this page">
+        <h4>On this page</h4>
+        <ol>
+          <li><a href="#shared-responsibility">Shared responsibility</a></li>
+          <li><a href="#iam">IAM</a></li>
+          <li><a href="#security-services">Security services</a></li>
+          <li><a href="#compliance">Compliance and auditing</a></li>
+          <li><a href="#exam-tips">Exam tips, recap and lab</a></li>
+        </ol>
+      </nav>
+
+      <!-- ============================================================ -->
+      <section id="shared-responsibility">
+        <h2>1. Shared responsibility</h2>
+
+        <div class="callout note">
+          <div class="callout-title">Definition to remember</div>
+          <p>The <a class="term" href="../../glossary.html#shared-responsibility-model" data-def="The division of security duties between AWS and the customer.">shared responsibility model</a> divides security duties. AWS is responsible for security <strong>of</strong> the cloud. The customer is responsible for security <strong>in</strong> the cloud.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>AWS responsibility (of the cloud)</th><th>Customer responsibility (in the cloud)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Physical data centers, buildings and access controls</td><td>Data, accounts and identities</td></tr>
+              <tr><td>Hardware, servers, storage and networking</td><td>IAM users, groups, roles and permissions</td></tr>
+              <tr><td>Virtualization and hypervisor</td><td>Guest operating system patching</td></tr>
+              <tr><td>Managed service infrastructure</td><td>Security group, firewall and network configuration</td></tr>
+              <tr><td>Availability of managed services</td><td>Client-side and server-side encryption choices</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>The split changes with the service model. For <strong>IaaS</strong> such as EC2, the customer patches the guest OS and configures everything above the hypervisor. For <strong>PaaS</strong> such as RDS, AWS patches the database engine and the customer manages data and access. For <strong>SaaS</strong>, AWS manages more of the stack, but the customer still controls identities and data.</p>
+
+        <div class="callout tip">
+          <div class="callout-title">Shared controls</div>
+          <p>Some controls apply to both sides: patch management, configuration management and security awareness. AWS patches the infrastructure; the customer patches the guest OS and applications.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>AWS does <strong>not</strong> secure customer data, IAM permissions or guest OS patches.</li>
+            <li>The customer does <strong>not</strong> secure the physical data center or hypervisor.</li>
+            <li>Responsibility changes by service type; managed services shift more to AWS.</li>
+            <li>Compliance of the customer's workload is always a customer responsibility.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="iam">
+        <h2>2. IAM</h2>
+
+        <p><a class="term" href="../../glossary.html#iam" data-def="AWS Identity and Access Management: controls who can access which AWS resources and actions.">AWS Identity and Access Management (IAM)</a> controls who can do what in an AWS account. It is global and free.</p>
+
+        <h3>Core IAM objects</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Object</th><th>What it is</th><th>Exam note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#iam-user" data-def="An identity for a person or application with long-term credentials.">IAM user</a></strong></td><td>A person or application identity</td><td>Has long-term credentials; avoid access keys when possible.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iam-group" data-def="A collection of IAM users that share permissions.">IAM group</a></strong></td><td>A collection of users</td><td>Groups cannot be nested and are not identities you can assume.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iam-role" data-def="An identity that can be assumed temporarily by users, applications or AWS services.">IAM role</a></strong></td><td>Temporary permissions assumed by a trusted entity</td><td>Best for EC2, Lambda and cross-account access; no long-term keys.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#iam-policy" data-def="A JSON document that defines allowed or denied actions on resources.">IAM policy</a></strong></td><td>A JSON permission document</td><td>Identity-based or resource-based; explicit deny wins.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Rules to remember</h3>
+        <ul>
+          <li><a class="term" href="../../glossary.html#least-privilege" data-def="Granting only the permissions needed to perform a task.">Least privilege</a>: grant only the permissions needed, nothing more.</li>
+          <li>Protect the <a class="term" href="../../glossary.html#root-user" data-def="The account owner identity with full access to all AWS services and billing.">root user</a> with <a class="term" href="../../glossary.html#mfa" data-def="Multi-factor authentication: a second proof of identity beyond a password.">MFA</a>. Do not use the root user for daily work.</li>
+          <li>Use <a class="term" href="../../glossary.html#iam-role">IAM roles</a> and temporary credentials from <a class="term" href="../../glossary.html#sts" data-def="AWS Security Token Service: issues temporary credentials for IAM roles and federation.">AWS STS</a> instead of long-term access keys.</li>
+          <li>An explicit <strong>Deny</strong> always overrides an Allow.</li>
+          <li>Use <a class="term" href="../../glossary.html#iam-identity-center" data-def="A service for centralized workforce single sign-on and access to AWS accounts and applications.">IAM Identity Center</a> for workforce single sign-on across accounts.</li>
+          <li>A <a class="term" href="../../glossary.html#permission-boundary" data-def="A maximum permission limit for an IAM identity.">permission boundary</a> sets the maximum permissions an identity can have.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li>IAM is <strong>global</strong>; it is not tied to one Region.</li>
+            <li>Do not put access keys in application code. Use roles.</li>
+            <li>An IAM group is not a principal; you cannot assume a group.</li>
+            <li>Root user access keys should not exist; use roles and federation.</li>
+          </ul>
+        </div>
+
+        <div class="keyterms">
+          <a class="chip" href="../../glossary.html#iam">IAM</a>
+          <a class="chip" href="../../glossary.html#iam-role">IAM role</a>
+          <a class="chip" href="../../glossary.html#least-privilege">Least privilege</a>
+          <a class="chip" href="../../glossary.html#mfa">MFA</a>
+          <a class="chip" href="../../glossary.html#sts">STS</a>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="security-services">
+        <h2>3. Security services</h2>
+
+        <p>Match each service to the threat or job it handles. The exam often gives a scenario and asks for the most specific service.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Job</th><th>Typical scenario</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong><a class="term" href="../../glossary.html#cloudtrail" data-def="A service that records AWS API calls and account activity for auditing.">AWS CloudTrail</a></strong></td><td>API audit log</td><td>Who deleted the bucket? Which API calls were made?</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cloudwatch" data-def="A monitoring service for metrics, logs, alarms and dashboards.">Amazon CloudWatch</a></strong></td><td>Metrics, logs and alarms</td><td>Alert when CPU is high or an error appears in logs.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#guardduty" data-def="A threat detection service that finds malicious or unusual activity.">Amazon GuardDuty</a></strong></td><td>Threat detection</td><td>Unusual API calls, compromised credentials, crypto mining.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#inspector" data-def="A vulnerability management service that scans workloads for software vulnerabilities.">Amazon Inspector</a></strong></td><td>Vulnerability scanning</td><td>Find CVEs and network exposure on EC2 and containers.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#macie" data-def="A service that discovers and protects sensitive data in Amazon S3.">Amazon Macie</a></strong></td><td>Sensitive data discovery in S3</td><td>Find credit card numbers or personal data in buckets.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#security-hub" data-def="A service that aggregates and prioritizes security findings across AWS.">AWS Security Hub</a></strong></td><td>Findings aggregation</td><td>One dashboard for findings from multiple security tools.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#shield" data-def="A managed DDoS protection service.">AWS Shield</a></strong></td><td>DDoS protection</td><td>Protect against volumetric attacks; Shield Advanced adds response support.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#waf" data-def="AWS WAF: a web application firewall that filters HTTP and HTTPS requests.">AWS WAF</a></strong></td><td>Layer 7 web filtering</td><td>Block SQL injection, bad bots or requests from selected countries.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#kms" data-def="AWS Key Management Service: creates and manages encryption keys.">AWS KMS</a></strong></td><td>Encryption key management</td><td>Create and rotate keys; control who can use them.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#secrets-manager" data-def="A service that stores and rotates secrets such as database passwords.">AWS Secrets Manager</a></strong></td><td>Secret storage and rotation</td><td>Store database credentials and rotate them automatically.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#acm" data-def="AWS Certificate Manager: provisions and manages TLS certificates.">AWS Certificate Manager</a></strong></td><td>TLS certificates</td><td>Free public certificates for ALB, CloudFront and API Gateway.</td></tr>
+              <tr><td><strong><a class="term" href="../../glossary.html#cognito" data-def="A service for customer identity sign-up, sign-in and access control.">Amazon Cognito</a></strong></td><td>Customer identity</td><td>Sign-up and sign-in for mobile and web app users.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Quick memory hooks</div>
+          <p><strong>CloudTrail</strong> = who did it. <strong>CloudWatch</strong> = how is it performing. <strong>GuardDuty</strong> = threat. <strong>Inspector</strong> = vulnerability. <strong>Macie</strong> = sensitive data in S3. <strong>Shield</strong> = DDoS. <strong>WAF</strong> = web requests.</p>
+        </div>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>GuardDuty</strong> detects threats; it does not patch or block by itself.</li>
+            <li><strong>Inspector</strong> finds vulnerabilities; it is not a web application firewall.</li>
+            <li><strong>Shield</strong> protects against DDoS; <strong>WAF</strong> filters HTTP requests.</li>
+            <li><strong>KMS</strong> manages keys; <strong>Secrets Manager</strong> stores and rotates secrets.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="compliance">
+        <h2>4. Compliance and auditing</h2>
+
+        <p>AWS provides compliance reports and tools, but the customer must still configure and document its own workload correctly.</p>
+
+        <ul>
+          <li><strong><a class="term" href="../../glossary.html#artifact" data-def="AWS Artifact: a portal for AWS compliance reports and agreements.">AWS Artifact</a></strong>: download compliance reports such as SOC, ISO and PCI DSS, and manage agreements.</li>
+          <li><strong><a class="term" href="../../glossary.html#config" data-def="AWS Config: tracks resource configuration and evaluates compliance rules.">AWS Config</a></strong>: records resource configuration and checks it against rules.</li>
+          <li><strong>CloudTrail</strong>: records API activity for audit and investigation.</li>
+          <li><strong>Security Hub</strong>: aggregates findings and checks against security standards.</li>
+          <li><strong>Trusted Advisor</strong>: checks cost, performance, security, fault tolerance and service limits.</li>
+          <li><strong>IAM Access Analyzer</strong>: finds resources shared with external entities.</li>
+          <li><strong>AWS Organizations</strong> and <strong>SCPs</strong>: central governance and guardrails across accounts.</li>
+        </ul>
+
+        <div class="callout note">
+          <div class="callout-title">Compliance is shared too</div>
+          <p>AWS is responsible for the compliance <strong>of</strong> the cloud infrastructure. The customer is responsible for compliance <strong>in</strong> the cloud: data classification, access control, retention, encryption choices and evidence.</p>
+        </div>
+
+        <h3>Visual: shared responsibility</h3>
+        <svg viewBox="0 0 760 300" role="img" aria-label="Shared responsibility split between AWS and the customer" style="width:100%;height:auto;background:var(--surface-2);border:1px solid var(--border);border-radius:12px">
+          <rect x="24" y="28" width="340" height="244" rx="14" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="194" y="56" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="var(--blue)">AWS: security OF the cloud</text>
+          <text x="194" y="82" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">physical and managed infrastructure</text>
+          <rect x="48" y="100" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="194" y="120" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">data centers and physical security</text>
+          <rect x="48" y="138" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="194" y="158" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">hardware, network and hypervisor</text>
+          <rect x="48" y="176" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="194" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">managed service patching</text>
+          <rect x="48" y="214" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="194" y="234" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">availability of AWS services</text>
+
+          <rect x="396" y="28" width="340" height="244" rx="14" fill="var(--amber-soft)" stroke="var(--brand)" stroke-width="2"/>
+          <text x="566" y="56" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="var(--amber)">Customer: security IN the cloud</text>
+          <text x="566" y="82" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--muted)">data, identities and configuration</text>
+          <rect x="420" y="100" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="566" y="120" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">data classification and encryption</text>
+          <rect x="420" y="138" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="566" y="158" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">IAM users, roles and least privilege</text>
+          <rect x="420" y="176" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="566" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">guest OS and application patching</text>
+          <rect x="420" y="214" width="292" height="30" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+          <text x="566" y="234" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10" fill="var(--text)">security groups and firewall rules</text>
+        </svg>
+
+        <div class="callout trap">
+          <div class="callout-title">Exam traps</div>
+          <ul class="mb-0">
+            <li><strong>AWS Artifact</strong> provides reports; it does not make your workload compliant.</li>
+            <li><strong>AWS Config</strong> checks configuration; it is not a threat detection service.</li>
+            <li><strong>Trusted Advisor</strong> gives recommendations; it does not automatically fix resources.</li>
+            <li><strong>SCPs</strong> set maximum permissions in Organizations; they do not grant permissions.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <section id="exam-tips">
+        <h2>5. Exam tips, recap and lab</h2>
+
+        <h3>High-yield facts for AWS-07</h3>
+        <ul>
+          <li><strong>AWS</strong> secures the cloud infrastructure; the <strong>customer</strong> secures data, identities and configuration.</li>
+          <li><strong>IAM</strong> is global and free; use roles and temporary credentials.</li>
+          <li><strong>Least privilege</strong> and <strong>MFA on root</strong> are core best practices.</li>
+          <li><strong>CloudTrail</strong> = API audit; <strong>CloudWatch</strong> = monitoring.</li>
+          <li><strong>GuardDuty</strong> = threat detection; <strong>Inspector</strong> = vulnerabilities; <strong>Macie</strong> = sensitive S3 data.</li>
+          <li><strong>Shield</strong> = DDoS; <strong>WAF</strong> = web filtering; <strong>KMS</strong> = keys.</li>
+          <li><strong>Artifact</strong> = compliance reports; <strong>Config</strong> = configuration compliance.</li>
+        </ul>
+
+        <div class="callout trap">
+          <div class="callout-title">Common traps to avoid</div>
+          <ul class="mb-0">
+            <li>Do not say AWS is responsible for customer data or IAM permissions.</li>
+            <li>Do not use an IAM user with access keys when a role would work.</li>
+            <li>Do not confuse GuardDuty (threats) with Inspector (vulnerabilities).</li>
+            <li>Do not confuse Shield (DDoS) with WAF (HTTP filtering).</li>
+            <li>Do not confuse KMS (keys) with Secrets Manager (secrets).</li>
+          </ul>
+        </div>
+
+        <h3>Recap checklist</h3>
+        <ul class="checklist">
+          <li><span class="box">✓</span><span>I can split responsibilities between AWS and the customer.</span></li>
+          <li><span class="box">✓</span><span>I can explain IAM users, groups, roles and policies.</span></li>
+          <li><span class="box">✓</span><span>I know why roles are better than long-term access keys.</span></li>
+          <li><span class="box">✓</span><span>I can match GuardDuty, Inspector, Macie, Shield and WAF to scenarios.</span></li>
+          <li><span class="box">✓</span><span>I know the difference between CloudTrail and CloudWatch.</span></li>
+          <li><span class="box">✓</span><span>I know where to find compliance reports.</span></li>
+        </ul>
+
+        <h3>Free-tier lab: IAM least privilege</h3>
+        <div class="callout lab">
+          <div class="callout-title">Lab · about 25 minutes · clean up to avoid charges</div>
+          <ol class="mb-0">
+            <li>Enable MFA on the root user if it is not already enabled.</li>
+            <li>Create an IAM group named <code>ReadOnlyStudy</code> and attach a read-only policy.</li>
+            <li>Create an IAM user, add it to the group, and sign in as that user.</li>
+            <li>Try to create an S3 bucket and confirm access is denied.</li>
+            <li>Create an IAM role for EC2 with S3 read-only access.</li>
+            <li>Launch a small EC2 instance with that role and call S3 from the instance profile.</li>
+            <li>Delete the test user, group, role and instance.</li>
+          </ol>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">Study tip</div>
+          <p>For every security question, ask: "Is this a threat, a vulnerability, a configuration issue, an audit question or a compliance report?" The answer usually points to GuardDuty, Inspector, Config, CloudTrail or Artifact.</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="quiz.html">Take the 15-question quiz</a>
+          <a class="btn btn-ghost" href="../../glossary.html">Open the glossary</a>
+        </div>
+      </section>
+
+      <p class="footer-note">AWS-07 · Security & Compliance · Domain 2. Next: AWS-08 Cloud Technology & Services.</p>
+
+    </div>
+  </main>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

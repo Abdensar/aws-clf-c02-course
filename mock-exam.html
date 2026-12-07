@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock Exam · AWS CLF-C02</title>
+  <meta name="description" content="65-question timed AWS Certified Cloud Practitioner mock exam with a 90-minute limit and a 70% pass mark.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-root="" data-page="mock-exam" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">Study tool · timed simulation</div>
+        <h1>CLF-C02 Mock Exam</h1>
+        <p class="lead">65 questions · 90 minutes · pass mark 70%. The timer starts as soon as this page loads and submits automatically when time runs out.</p>
+        <div class="meta-row">
+          <span class="badge brand">65 questions</span>
+          <span class="badge">90 minutes</span>
+          <span class="badge blue">Pass 70%</span>
+        </div>
+      </header>
+
+      <div class="callout warn">
+        <div class="callout-title">Simulate exam conditions</div>
+        <p class="mb-0">Close other tabs, keep a timer visible and answer every question. There is no penalty for guessing, so never leave a question blank. You can review explanations after you submit.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p class="footer-note">Mock exam · 65 questions · 90 minutes · Pass mark 70%</p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+  "id": "mock-exam",
+  "title": "CLF-C02 Mock Exam",
+  "pass": 70,
+  "timeLimit": 5400,
+  "questions": [
+    {
+      "q": "Which statement best defines cloud computing?",
+      "options": [
+        "Buying physical servers and running them in your own building",
+        "On-demand delivery of IT resources over the internet with pay-as-you-go pricing",
+        "Renting a data center building for ten years",
+        "Installing software on your laptop"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Cloud computing is the on-demand delivery of IT resources over the internet with pay-as-you-go pricing. You do not buy or maintain the physical servers."
+    },
+    {
+      "q": "A company wants to stop buying servers in advance and pay only for what it uses. Which cloud benefit is this?",
+      "options": [
+        "Trade fixed expense for variable expense",
+        "Go global in minutes",
+        "Increase speed and agility",
+        "Stop guessing capacity"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "This is the shift from CapEx to OpEx: you pay for what you use instead of buying hardware upfront."
+    },
+    {
+      "q": "Which service model gives the customer the MOST control over the operating system and runtime?",
+      "options": [
+        "SaaS",
+        "PaaS",
+        "IaaS",
+        "FaaS"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "With IaaS you manage the operating system, runtime, applications and data. AWS manages the underlying infrastructure."
+    },
+    {
+      "q": "Which service model requires the LEAST management from the customer?",
+      "options": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "FaaS"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "With SaaS the provider manages the infrastructure, platform and application. You mainly manage users and data."
+    },
+    {
+      "q": "A developer wants to run code without provisioning or managing servers. Which AWS service fits best?",
+      "options": [
+        "Amazon EC2",
+        "AWS Lambda",
+        "Amazon EBS",
+        "AWS Outposts"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Lambda is a serverless (FaaS) service. You provide code and AWS handles the servers and scaling."
+    },
+    {
+      "q": "Which deployment model combines on-premises infrastructure with AWS?",
+      "options": [
+        "Public cloud",
+        "Private cloud",
+        "Hybrid cloud",
+        "Community cloud"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Hybrid cloud mixes on-premises or private cloud with a public cloud such as AWS."
+    },
+    {
+      "q": "Using two or more public cloud providers at the same time is called:",
+      "options": [
+        "Hybrid cloud",
+        "Multi-cloud",
+        "Private cloud",
+        "Community cloud"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Multi-cloud means two or more public cloud providers. Hybrid means on-premises plus public cloud."
+    },
+    {
+      "q": "What is an AWS Availability Zone?",
+      "options": [
+        "A single data center",
+        "One or more isolated data centers within a Region",
+        "A content cache close to users",
+        "A separate geographic area"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "An Availability Zone is one or more discrete data centers with redundant power and networking inside a Region."
+    },
+    {
+      "q": "What is the minimum number of Availability Zones in an AWS Region?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "A Region has at least two Availability Zones; most have three or more."
+    },
+    {
+      "q": "Which AWS component caches content close to users to reduce latency?",
+      "options": [
+        "Region",
+        "Availability Zone",
+        "Edge location",
+        "Data center"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Edge locations are used by Amazon CloudFront to cache content near users."
+    },
+    {
+      "q": "A company must keep customer data inside a specific country. Which factor should drive its Region choice?",
+      "options": [
+        "Price only",
+        "Compliance and data residency",
+        "Number of edge locations",
+        "Instance type"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Data residency laws can require data to stay in a country or region, so compliance is the first factor."
+    },
+    {
+      "q": "How many pillars does the AWS Well-Architected Framework have?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "The six pillars are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability."
+    },
+    {
+      "q": "Which of the following are AWS Well-Architected Framework pillars? (Select all that apply.)",
+      "options": [
+        "Security",
+        "Scalability",
+        "Reliability",
+        "Cost optimization"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Security, reliability and cost optimization are pillars. Scalability is a design concept, not a pillar."
+    },
+    {
+      "q": "What is the AWS Cloud Adoption Framework (CAF) mainly about?",
+      "options": [
+        "Designing a single workload",
+        "How an organization plans and manages its move to the cloud",
+        "Choosing an EC2 instance type",
+        "Encrypting S3 buckets"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "CAF provides guidance for organizational cloud adoption. The Well-Architected Framework is for designing workloads."
+    },
+    {
+      "q": "Which statements about scaling and elasticity are correct? (Select all that apply.)",
+      "options": [
+        "Vertical scaling means making an instance bigger.",
+        "Horizontal scaling means adding more instances.",
+        "Elasticity automatically adds and removes resources as demand changes.",
+        "Elasticity means paying a fixed monthly fee."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Vertical scaling means a bigger instance. Horizontal scaling means more instances. Elasticity is automatic scale up and down. Fixed monthly fees are not elasticity."
+    },
+    {
+      "q": "Under the shared responsibility model, which task belongs to the customer?",
+      "options": [
+        "Securing the physical data center",
+        "Patching the hypervisor",
+        "Managing IAM permissions and data",
+        "Maintaining the underlying network hardware"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "The customer is responsible for security in the cloud, including data, identities, IAM permissions and configuration. AWS secures the physical infrastructure and hypervisor."
+    },
+    {
+      "q": "What is the best practice for the AWS account root user?",
+      "options": [
+        "Use it for daily administration",
+        "Enable MFA and avoid using it for everyday tasks",
+        "Create access keys for it and share them with the team",
+        "Disable MFA to simplify login"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Enable MFA on the root user and avoid daily use. Root has full access and should be reserved for rare account-level tasks."
+    },
+    {
+      "q": "What does the principle of least privilege mean?",
+      "options": [
+        "Give every user administrator access",
+        "Grant only the permissions needed for the task",
+        "Use one shared account for all users",
+        "Disable logging to reduce costs"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Least privilege means granting only the permissions required to perform a task, and no more."
+    },
+    {
+      "q": "An application running on EC2 needs to read an S3 bucket. What is the best way to grant access?",
+      "options": [
+        "Store an IAM user's access keys in the application code",
+        "Attach an IAM role to the EC2 instance",
+        "Make the bucket public",
+        "Use the root user's access keys"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Attach an IAM role to the EC2 instance so the application gets temporary credentials automatically. Do not embed long-term access keys in code."
+    },
+    {
+      "q": "In IAM, what happens when an explicit Deny and an Allow both apply?",
+      "options": [
+        "The Allow wins",
+        "The Deny wins",
+        "IAM returns an error",
+        "The permissions are combined"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "An explicit Deny always overrides an Allow in IAM policy evaluation."
+    },
+    {
+      "q": "Which service records AWS API calls for auditing and investigation?",
+      "options": [
+        "Amazon CloudWatch",
+        "AWS CloudTrail",
+        "Amazon GuardDuty",
+        "AWS Config"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "AWS CloudTrail records API activity and account events, which supports auditing and investigations."
+    },
+    {
+      "q": "Which service detects malicious or unusual activity such as compromised credentials?",
+      "options": [
+        "Amazon Inspector",
+        "Amazon Macie",
+        "Amazon GuardDuty",
+        "AWS Artifact"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Amazon GuardDuty is a threat detection service that finds malicious or unusual activity."
+    },
+    {
+      "q": "Which service scans EC2 instances and containers for software vulnerabilities?",
+      "options": [
+        "Amazon Inspector",
+        "AWS Shield",
+        "AWS WAF",
+        "Amazon Macie"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "Amazon Inspector is a vulnerability management service that scans workloads for software vulnerabilities and network exposure."
+    },
+    {
+      "q": "Which service helps discover sensitive data such as personal information in S3 buckets?",
+      "options": [
+        "Amazon Macie",
+        "Amazon GuardDuty",
+        "AWS Config",
+        "AWS KMS"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "Amazon Macie uses machine learning and pattern matching to discover and protect sensitive data in Amazon S3."
+    },
+    {
+      "q": "Which service provides managed protection against Distributed Denial of Service (DDoS) attacks?",
+      "options": [
+        "AWS WAF",
+        "AWS Shield",
+        "Amazon Inspector",
+        "AWS Secrets Manager"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "AWS Shield provides managed DDoS protection. Shield Advanced adds enhanced protection and response support."
+    },
+    {
+      "q": "Which service filters HTTP and HTTPS requests to block SQL injection or bad bots?",
+      "options": [
+        "AWS WAF",
+        "AWS Shield",
+        "Amazon GuardDuty",
+        "AWS KMS"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "AWS WAF is a web application firewall that filters HTTP and HTTPS requests based on rules."
+    },
+    {
+      "q": "Which service creates and manages encryption keys used by other AWS services?",
+      "options": [
+        "AWS Secrets Manager",
+        "AWS KMS",
+        "AWS Certificate Manager",
+        "Amazon Cognito"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "AWS Key Management Service (KMS) creates and manages encryption keys and controls their use."
+    },
+    {
+      "q": "Where can a customer download AWS compliance reports such as SOC and ISO reports?",
+      "options": [
+        "AWS Artifact",
+        "AWS Config",
+        "Amazon CloudWatch",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "AWS Artifact is the portal for AWS compliance reports and agreements."
+    },
+    {
+      "q": "Which statements about the shared responsibility model are correct? (Select all that apply.)",
+      "options": [
+        "AWS is responsible for the physical security of data centers.",
+        "The customer is responsible for managing IAM permissions.",
+        "The customer is responsible for patching the guest operating system on EC2.",
+        "AWS is responsible for customer data classification.",
+        "The customer is responsible for the hypervisor.",
+        "Responsibility can shift depending on whether the service is IaaS, PaaS or SaaS."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "explain": "AWS secures facilities and the hypervisor. The customer manages identities, guest OS patching and data classification. The split changes with the service model."
+    },
+    {
+      "q": "Which security service matches are correct? (Select all that apply.)",
+      "options": [
+        "CloudTrail records API activity.",
+        "GuardDuty detects threats.",
+        "Inspector finds software vulnerabilities.",
+        "Shield protects against DDoS attacks.",
+        "Macie is a web application firewall.",
+        "KMS stores and rotates database passwords."
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explain": "CloudTrail audits API calls, GuardDuty detects threats, Inspector finds vulnerabilities and Shield protects against DDoS. Macie discovers sensitive S3 data, and Secrets Manager stores and rotates secrets."
+    },
+    {
+      "q": "Which statement best describes an AWS security group?",
+      "options": [
+        "A stateless firewall at the subnet level with allow and deny rules",
+        "A stateful firewall at the instance or ENI level with allow rules only",
+        "A routing table for the VPC",
+        "A virtual private network between two VPCs"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Security groups are stateful and act at the instance or elastic network interface level. They support allow rules only."
+    },
+    {
+      "q": "Which statement best describes a network ACL?",
+      "options": [
+        "A stateful firewall at the instance level",
+        "A stateless firewall at the subnet level with allow and deny rules",
+        "A managed NAT service",
+        "A DNS service for the VPC"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Network ACLs are stateless, apply at the subnet level, and support both allow and deny rules evaluated in numbered order."
+    },
+    {
+      "q": "A company must block traffic from one specific IP address to a subnet. Which VPC control can do this?",
+      "options": [
+        "A security group",
+        "A network ACL",
+        "A route table",
+        "An internet gateway"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Security groups have allow rules only. A network ACL supports deny rules, so it can block a specific IP at the subnet level."
+    },
+    {
+      "q": "Which statements about security groups and network ACLs are correct? (Select all that apply.)",
+      "options": [
+        "Security groups are stateful.",
+        "Network ACLs are stateless.",
+        "Security groups support deny rules.",
+        "Network ACLs are evaluated in numbered order.",
+        "Security groups apply at the subnet level.",
+        "Network ACLs can allow and deny traffic."
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "explain": "Security groups are stateful and allow-only at the instance level. Network ACLs are stateless, subnet-level, and support ordered allow and deny rules."
+    },
+    {
+      "q": "Which encryption option uses AWS KMS keys and provides key usage auditing through CloudTrail?",
+      "options": [
+        "SSE-S3",
+        "SSE-KMS",
+        "SSE-C",
+        "Client-side encryption"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "SSE-KMS uses AWS KMS keys and records key usage in CloudTrail, which helps with compliance and auditing."
+    },
+    {
+      "q": "What is Amazon EC2?",
+      "options": [
+        "A managed relational database service",
+        "A service that provides resizable virtual servers in the cloud",
+        "An object storage service for files and backups",
+        "A content delivery network for caching web pages"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Amazon Elastic Compute Cloud (EC2) provides resizable virtual servers, called instances, in the AWS cloud."
+    },
+    {
+      "q": "Which cloud service model does Amazon EC2 represent?",
+      "options": [
+        "SaaS",
+        "PaaS",
+        "IaaS",
+        "FaaS"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "EC2 is Infrastructure as a Service. AWS manages the physical hardware, and you manage the operating system, runtime, applications and data."
+    },
+    {
+      "q": "What is an Amazon Machine Image (AMI)?",
+      "options": [
+        "A backup of an EBS volume",
+        "A template that contains the operating system and software used to launch an instance",
+        "A virtual firewall that controls traffic",
+        "A static public IP address"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "An AMI is a template used to launch instances. It contains the operating system and optional software."
+    },
+    {
+      "q": "A developer stops an EC2 instance instead of terminating it. What is the main benefit?",
+      "options": [
+        "The instance and its EBS volumes are kept and can be started again",
+        "The instance store data is permanently deleted",
+        "The public IP address never changes",
+        "The instance no longer incurs any storage charges"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "Stopping keeps the instance and its EBS volumes so you can start it again later. You stop paying for compute, but you still pay for EBS storage."
+    },
+    {
+      "q": "Which storage loses its data when an EC2 instance is stopped or terminated?",
+      "options": [
+        "Amazon EBS volume",
+        "Amazon EFS file system",
+        "Instance store volume",
+        "Amazon S3 bucket"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Instance store is ephemeral block storage attached to the host. Its data survives a reboot but is lost on stop, hibernate or terminate."
+    },
+    {
+      "q": "Several Linux instances across multiple Availability Zones need to share the same file system. Which service fits best?",
+      "options": [
+        "Amazon EBS",
+        "Instance store",
+        "Amazon EFS",
+        "Amazon S3 Glacier"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Amazon EFS is a managed, elastic NFS file system that many Linux instances can mount at the same time, including across AZs."
+    },
+    {
+      "q": "Which port does SSH use by default to connect to a Linux EC2 instance?",
+      "options": [
+        "21",
+        "22",
+        "80",
+        "3389"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "SSH uses TCP port 22. RDP uses port 3389 for Windows instances."
+    },
+    {
+      "q": "In the instance type m5.2xlarge, what does the letter m represent?",
+      "options": [
+        "Memory optimized",
+        "Compute optimized",
+        "General purpose",
+        "Storage optimized"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "The first letter is the family. M is general purpose, C is compute optimized, R and X are memory optimized, and I, D and H are storage optimized."
+    },
+    {
+      "q": "A workload runs an in-memory database that needs a very large amount of RAM. Which instance family is the best fit?",
+      "options": [
+        "Compute optimized (C)",
+        "Memory optimized (R or X)",
+        "Storage optimized (I or D)",
+        "Accelerated computing (P or G)"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Memory optimized instances are designed for large in-memory databases, caching and real-time analytics."
+    },
+    {
+      "q": "A team needs GPUs for machine learning training. Which instance family should they choose?",
+      "options": [
+        "General purpose (T or M)",
+        "Compute optimized (C)",
+        "Accelerated computing (P or G)",
+        "Storage optimized (H)"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Accelerated computing instances include GPUs or other accelerators for machine learning, graphics and video workloads."
+    },
+    {
+      "q": "A company will run a predictable production workload continuously for three years and wants the largest discount with a commitment. Which option fits best?",
+      "options": [
+        "On-Demand Instances",
+        "Spot Instances",
+        "Reserved Instances or a Savings Plan",
+        "Dedicated Instances"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Reserved Instances and Savings Plans offer large discounts for a one- or three-year commitment to steady-state usage."
+    },
+    {
+      "q": "A fault-tolerant batch job can be interrupted and restarted. The team wants the lowest possible compute cost. Which purchasing option should they use?",
+      "options": [
+        "On-Demand Instances",
+        "Spot Instances",
+        "Reserved Instances",
+        "Dedicated Hosts"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Spot Instances use spare capacity at a large discount, but they can be interrupted with a two-minute notice. They suit fault-tolerant, flexible workloads."
+    },
+    {
+      "q": "A company must run software on a physical server that is fully dedicated to it for licensing and compliance reasons. Which option fits best?",
+      "options": [
+        "Spot Instances",
+        "Dedicated Hosts",
+        "Savings Plans",
+        "Capacity Reservations"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Dedicated Hosts give you a physical server dedicated to your use, which supports Bring Your Own License (BYOL) and compliance requirements."
+    },
+    {
+      "q": "Which statements about Amazon EBS and EBS snapshots are correct? (Select all that apply.)",
+      "options": [
+        "EBS volumes are tied to a single Availability Zone.",
+        "EBS snapshots are incremental after the first snapshot.",
+        "One EBS volume can be mounted by many instances in different Regions at the same time.",
+        "EBS snapshots can be copied to another Region.",
+        "EBS provides persistent block storage.",
+        "Instance store data is preserved when an instance is stopped."
+      ],
+      "answer": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "explain": "EBS is persistent block storage tied to one AZ, and snapshots are incremental and can be copied across Regions. A normal EBS volume is not shared across Regions, and instance store data is lost on stop."
+    },
+    {
+      "q": "Which of the following are EC2 purchasing options? (Select all that apply.)",
+      "options": [
+        "On-Demand Instances",
+        "Spot Instances",
+        "Reserved Instances",
+        "Savings Plans",
+        "Dedicated Hosts",
+        "S3 Intelligent-Tiering"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "explain": "On-Demand, Spot, Reserved Instances, Savings Plans and Dedicated Hosts are EC2 purchasing options. S3 Intelligent-Tiering is an Amazon S3 storage class."
+    },
+    {
+      "q": "What is Elastic Load Balancing designed to do?",
+      "options": [
+        "Store objects durably across multiple Availability Zones",
+        "Distribute incoming traffic across multiple healthy targets",
+        "Run code without provisioning or managing servers",
+        "Create isolated virtual networks for AWS resources"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Elastic Load Balancing distributes incoming traffic across targets such as EC2 instances, containers or IP addresses."
+    },
+    {
+      "q": "Which load balancer operates at Layer 7 and supports path-based routing?",
+      "options": [
+        "Network Load Balancer",
+        "Application Load Balancer",
+        "Gateway Load Balancer",
+        "Classic Load Balancer"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "The Application Load Balancer works at Layer 7 and can route based on HTTP host, path, headers and methods."
+    },
+    {
+      "q": "Which load balancer is best for ultra-high-performance TCP traffic and static IP addresses?",
+      "options": [
+        "Application Load Balancer",
+        "Network Load Balancer",
+        "Gateway Load Balancer",
+        "Classic Load Balancer"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "The Network Load Balancer operates at Layer 4, handles millions of requests per second, and supports static IP addresses."
+    },
+    {
+      "q": "What is Gateway Load Balancer mainly used for?",
+      "options": [
+        "Routing HTTP requests by URL path",
+        "Serving static websites from S3",
+        "Distributing traffic through third-party security appliances such as firewalls",
+        "Caching content at edge locations"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Gateway Load Balancer operates at Layer 3 and is designed for virtual appliances such as firewalls, intrusion detection systems and deep packet inspection."
+    },
+    {
+      "q": "What type of storage does Amazon S3 provide?",
+      "options": [
+        "Block storage",
+        "File storage",
+        "Object storage",
+        "Tape storage"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Amazon S3 is object storage. Objects are stored in buckets and identified by keys."
+    },
+    {
+      "q": "Which statement about S3 bucket names is correct?",
+      "options": [
+        "Bucket names must be unique within one AWS account only.",
+        "Bucket names must be globally unique across all AWS accounts.",
+        "Bucket names can be reused in different Regions.",
+        "Bucket names must contain uppercase letters."
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "S3 bucket names are globally unique across all AWS accounts and Regions."
+    },
+    {
+      "q": "Amazon S3 is designed for how much durability?",
+      "options": [
+        "99.9%",
+        "99.99%",
+        "99.999999999% (11 nines)",
+        "100%"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "S3 Standard is designed for 99.999999999% durability, often called 11 nines."
+    },
+    {
+      "q": "What does the AWS pay-as-you-go pricing model mean?",
+      "options": [
+        "You pay a fixed monthly fee for all services",
+        "You pay only for the resources you use",
+        "You must commit to a 3-year contract",
+        "You pay only when your application crashes"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Pay-as-you-go means you pay for the resources you consume, with no upfront commitment for On-Demand usage."
+    },
+    {
+      "q": "Which purchasing option offers a discount in exchange for a 1- or 3-year commitment for steady EC2 usage?",
+      "options": [
+        "Spot Instances",
+        "Reserved Instances",
+        "On-Demand Instances",
+        "Dedicated Hosts"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Reserved Instances provide a significant discount for a 1- or 3-year commitment, which suits steady, predictable workloads."
+    },
+    {
+      "q": "Which option can offer the largest discount but may be interrupted with little notice?",
+      "options": [
+        "On-Demand Instances",
+        "Reserved Instances",
+        "Spot Instances",
+        "Savings Plans"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "Spot Instances can be up to about 90% cheaper, but AWS can reclaim them when capacity is needed. Use them for fault-tolerant work."
+    },
+    {
+      "q": "What is the main advantage of Savings Plans over Reserved Instances?",
+      "options": [
+        "They are always free",
+        "They offer more flexibility across compute usage",
+        "They apply only to S3",
+        "They eliminate all data transfer charges"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Savings Plans commit to a spend amount and are more flexible across instance families and Regions than traditional Reserved Instances."
+    },
+    {
+      "q": "Which data transfer is usually free of charge?",
+      "options": [
+        "Data transfer out to the internet",
+        "Inbound data transfer to AWS",
+        "Cross-AZ data transfer",
+        "NAT Gateway processing"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "Inbound data transfer to AWS is generally free. Outbound internet transfer and some cross-AZ traffic are charged."
+    },
+    {
+      "q": "Which AWS tool estimates the cost of an architecture before you build it?",
+      "options": [
+        "AWS Cost Explorer",
+        "AWS Budgets",
+        "AWS Pricing Calculator",
+        "Cost and Usage Report"
+      ],
+      "answer": [
+        2
+      ],
+      "explain": "AWS Pricing Calculator estimates future costs for a planned architecture. Cost Explorer shows actual and forecast spend."
+    },
+    {
+      "q": "Which tool visualises past cost and usage and can forecast future spend?",
+      "options": [
+        "AWS Pricing Calculator",
+        "AWS Cost Explorer",
+        "AWS Artifact",
+        "AWS Config"
+      ],
+      "answer": [
+        1
+      ],
+      "explain": "AWS Cost Explorer visualises cost and usage over time and provides forecasts and recommendations."
+    },
+    {
+      "q": "Which tool sends an alert when actual or forecast spend exceeds a threshold?",
+      "options": [
+        "AWS Budgets",
+        "AWS Cost Explorer",
+        "AWS Pricing Calculator",
+        "AWS Trusted Advisor"
+      ],
+      "answer": [
+        0
+      ],
+      "explain": "AWS Budgets lets you set cost, usage or reservation budgets and alerts when thresholds are exceeded."
+    }
+  ]
+};
+  </script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

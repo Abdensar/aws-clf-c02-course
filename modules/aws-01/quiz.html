@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-01 Quiz · Cloud Computing Fundamentals</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-01-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-01 · Quiz · Domain 1</div>
+        <h1>Cloud Computing Fundamentals quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-01 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-01-quiz",
+      title: "AWS-01 Quiz · Cloud Computing Fundamentals",
+      pass: 70,
+      questions: [
+        {
+          q: "Which statement best defines cloud computing?",
+          options: [
+            "Buying physical servers and running them in your own building",
+            "On-demand delivery of IT resources over the internet with pay-as-you-go pricing",
+            "Renting a data center building for ten years",
+            "Installing software on your laptop"
+          ],
+          answer: [1],
+          explain: "Cloud computing is the on-demand delivery of IT resources over the internet with pay-as-you-go pricing. You do not buy or maintain the physical servers."
+        },
+        {
+          q: "A company wants to stop buying servers in advance and pay only for what it uses. Which cloud benefit is this?",
+          options: [
+            "Trade fixed expense for variable expense",
+            "Go global in minutes",
+            "Increase speed and agility",
+            "Stop guessing capacity"
+          ],
+          answer: [0],
+          explain: "This is the shift from CapEx to OpEx: you pay for what you use instead of buying hardware upfront."
+        },
+        {
+          q: "Which service model gives the customer the MOST control over the operating system and runtime?",
+          options: ["SaaS", "PaaS", "IaaS", "FaaS"],
+          answer: [2],
+          explain: "With IaaS you manage the operating system, runtime, applications and data. AWS manages the underlying infrastructure."
+        },
+        {
+          q: "Which service model requires the LEAST management from the customer?",
+          options: ["IaaS", "PaaS", "SaaS", "FaaS"],
+          answer: [2],
+          explain: "With SaaS the provider manages the infrastructure, platform and application. You mainly manage users and data."
+        },
+        {
+          q: "A developer wants to run code without provisioning or managing servers. Which AWS service fits best?",
+          options: ["Amazon EC2", "AWS Lambda", "Amazon EBS", "AWS Outposts"],
+          answer: [1],
+          explain: "Lambda is a serverless (FaaS) service. You provide code and AWS handles the servers and scaling."
+        },
+        {
+          q: "Which deployment model combines on-premises infrastructure with AWS?",
+          options: ["Public cloud", "Private cloud", "Hybrid cloud", "Community cloud"],
+          answer: [2],
+          explain: "Hybrid cloud mixes on-premises or private cloud with a public cloud such as AWS."
+        },
+        {
+          q: "Using two or more public cloud providers at the same time is called:",
+          options: ["Hybrid cloud", "Multi-cloud", "Private cloud", "Community cloud"],
+          answer: [1],
+          explain: "Multi-cloud means two or more public cloud providers. Hybrid means on-premises plus public cloud."
+        },
+        {
+          q: "What is an AWS Availability Zone?",
+          options: [
+            "A single data center",
+            "One or more isolated data centers within a Region",
+            "A content cache close to users",
+            "A separate geographic area"
+          ],
+          answer: [1],
+          explain: "An Availability Zone is one or more discrete data centers with redundant power and networking inside a Region."
+        },
+        {
+          q: "What is the minimum number of Availability Zones in an AWS Region?",
+          options: ["1", "2", "3", "4"],
+          answer: [1],
+          explain: "A Region has at least two Availability Zones; most have three or more."
+        },
+        {
+          q: "Which AWS component caches content close to users to reduce latency?",
+          options: ["Region", "Availability Zone", "Edge location", "Data center"],
+          answer: [2],
+          explain: "Edge locations are used by Amazon CloudFront to cache content near users."
+        },
+        {
+          q: "A company must keep customer data inside a specific country. Which factor should drive its Region choice?",
+          options: ["Price only", "Compliance and data residency", "Number of edge locations", "Instance type"],
+          answer: [1],
+          explain: "Data residency laws can require data to stay in a country or region, so compliance is the first factor."
+        },
+        {
+          q: "How many pillars does the AWS Well-Architected Framework have?",
+          options: ["4", "5", "6", "7"],
+          answer: [2],
+          explain: "The six pillars are operational excellence, security, reliability, performance efficiency, cost optimization and sustainability."
+        },
+        {
+          q: "Which of the following are AWS Well-Architected Framework pillars? (Select all that apply.)",
+          options: ["Security", "Scalability", "Reliability", "Cost optimization"],
+          answer: [0, 2, 3],
+          explain: "Security, reliability and cost optimization are pillars. Scalability is a design concept, not a pillar."
+        },
+        {
+          q: "What is the AWS Cloud Adoption Framework (CAF) mainly about?",
+          options: [
+            "Designing a single workload",
+            "How an organization plans and manages its move to the cloud",
+            "Choosing an EC2 instance type",
+            "Encrypting S3 buckets"
+          ],
+          answer: [1],
+          explain: "CAF provides guidance for organizational cloud adoption. The Well-Architected Framework is for designing workloads."
+        },
+        {
+          q: "Which statements about scaling and elasticity are correct? (Select all that apply.)",
+          options: [
+            "Vertical scaling means making an instance bigger.",
+            "Horizontal scaling means adding more instances.",
+            "Elasticity automatically adds and removes resources as demand changes.",
+            "Elasticity means paying a fixed monthly fee."
+          ],
+          answer: [0, 1, 2],
+          explain: "Vertical scaling means a bigger instance. Horizontal scaling means more instances. Elasticity is automatic scale up and down. Fixed monthly fees are not elasticity."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

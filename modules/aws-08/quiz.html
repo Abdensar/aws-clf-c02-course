@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS-08 Quiz · Cloud Technology & Services</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-page="aws-08-quiz" data-type="quiz">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <div class="content">
+
+      <header class="lesson-head">
+        <div class="eyebrow">AWS-08 · Quiz · Domains 1 + 3</div>
+        <h1>Cloud Technology & Services quiz</h1>
+        <p class="lead">15 questions. The pass mark is 70%. Answer everything first, then submit to see the explanations.</p>
+        <div class="meta-row">
+          <span class="badge brand">15 questions</span>
+          <span class="badge">Pass: 70%</span>
+          <span class="badge blue">2 multiple-response</span>
+        </div>
+      </header>
+
+      <div class="callout note">
+        <div class="callout-title">How scoring works</div>
+        <p class="mb-0">Single-answer questions use radio buttons. Questions that say <strong>"Select all that apply"</strong> use checkboxes, and you must select every correct option — with no wrong options — to earn the point. Your best score is saved in this browser.</p>
+      </div>
+
+      <div id="quiz"></div>
+
+      <p style="margin-top:22px"><a href="index.html">&larr; Back to the AWS-08 lesson</a></p>
+
+    </div>
+  </main>
+
+  <script>
+    window.QUIZ_DATA = {
+      id: "aws-08-quiz",
+      title: "AWS-08 Quiz · Cloud Technology & Services",
+      pass: 70,
+      questions: [
+        {
+          q: "Which service runs code as event-driven functions without provisioning servers?",
+          options: ["Amazon ECS", "AWS Lambda", "Amazon EKS", "AWS Elastic Beanstalk"],
+          answer: [1],
+          explain: "AWS Lambda runs functions in response to events without servers. You pay for requests and compute duration."
+        },
+        {
+          q: "What is the maximum timeout for an AWS Lambda function?",
+          options: ["1 minute", "5 minutes", "15 minutes", "60 minutes"],
+          answer: [2],
+          explain: "A Lambda function can run for up to 15 minutes per invocation."
+        },
+        {
+          q: "Which service provides serverless compute for containers?",
+          options: ["AWS Fargate", "Amazon ECR", "Amazon EKS", "AWS Batch"],
+          answer: [0],
+          explain: "AWS Fargate runs containers without requiring you to manage EC2 instances. It works with ECS and EKS."
+        },
+        {
+          q: "Which service is a managed Kubernetes service?",
+          options: ["Amazon ECS", "Amazon EKS", "AWS Fargate", "Amazon ECR"],
+          answer: [1],
+          explain: "Amazon EKS is a managed Kubernetes service. ECS is AWS's own container orchestration service."
+        },
+        {
+          q: "Which service is a managed message queue used to decouple application components?",
+          options: ["Amazon SNS", "Amazon SQS", "Amazon EventBridge", "Amazon Kinesis"],
+          answer: [1],
+          explain: "Amazon SQS is a queue. Each message is typically processed by one consumer, which helps decouple components."
+        },
+        {
+          q: "Which service provides pub/sub messaging where one message can reach many subscribers?",
+          options: ["Amazon SQS", "Amazon SNS", "AWS Step Functions", "Amazon API Gateway"],
+          answer: [1],
+          explain: "Amazon SNS is a publish/subscribe service that fans out messages to multiple subscribers."
+        },
+        {
+          q: "Which service creates and manages REST, HTTP and WebSocket APIs?",
+          options: ["Amazon API Gateway", "AWS App Runner", "Amazon Route 53", "AWS Global Accelerator"],
+          answer: [0],
+          explain: "Amazon API Gateway creates, publishes, secures and monitors APIs."
+        },
+        {
+          q: "Which service provides managed DNS and domain registration?",
+          options: ["Amazon CloudFront", "Amazon Route 53", "AWS Global Accelerator", "Amazon VPC"],
+          answer: [1],
+          explain: "Amazon Route 53 is a scalable DNS web service and domain registrar."
+        },
+        {
+          q: "Which service is a content delivery network that caches content at edge locations?",
+          options: ["Amazon CloudFront", "Amazon Route 53", "AWS Global Accelerator", "AWS Direct Connect"],
+          answer: [0],
+          explain: "Amazon CloudFront caches content at edge locations to reduce latency and offload the origin."
+        },
+        {
+          q: "A company wants to improve global network performance for TCP traffic without caching. Which service fits best?",
+          options: ["Amazon CloudFront", "AWS Global Accelerator", "Amazon S3 Transfer Acceleration", "Amazon Route 53"],
+          answer: [1],
+          explain: "AWS Global Accelerator uses the AWS global network and static anycast IPs to improve TCP/UDP performance. CloudFront is mainly for caching HTTP/HTTPS content."
+        },
+        {
+          q: "Which service helps manage servers at scale with Run Command, Patch Manager and Session Manager?",
+          options: ["AWS CloudFormation", "AWS Systems Manager", "AWS Config", "AWS Trusted Advisor"],
+          answer: [1],
+          explain: "AWS Systems Manager provides operational tools such as Run Command, Patch Manager and Session Manager."
+        },
+        {
+          q: "Which service provides infrastructure as code using JSON or YAML templates?",
+          options: ["AWS CloudFormation", "AWS Elastic Beanstalk", "AWS Config", "Amazon CloudWatch"],
+          answer: [0],
+          explain: "AWS CloudFormation defines infrastructure as code in templates, so resources can be created and updated repeatably."
+        },
+        {
+          q: "Which service is a managed platform for building, training and deploying machine learning models?",
+          options: ["Amazon Bedrock", "Amazon SageMaker", "Amazon Rekognition", "Amazon Comprehend"],
+          answer: [1],
+          explain: "Amazon SageMaker is an end-to-end machine learning platform. Bedrock provides access to managed foundation models."
+        },
+        {
+          q: "Which statements about serverless and messaging services are correct? (Select all that apply.)",
+          options: [
+            "AWS Lambda runs code without provisioning servers.",
+            "AWS Fargate runs containers without managing EC2 instances.",
+            "Amazon SQS is a queue.",
+            "Amazon SNS supports pub/sub fan-out.",
+            "AWS Lambda functions can run for up to 24 hours.",
+            "Amazon ECR is a container orchestration service."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "Lambda is serverless functions, Fargate is serverless containers, SQS is a queue and SNS is pub/sub. Lambda has a 15-minute limit, and ECR is a container registry, not an orchestrator."
+        },
+        {
+          q: "Which analytics service matches are correct? (Select all that apply.)",
+          options: [
+            "Amazon Athena runs SQL queries on data in S3.",
+            "AWS Glue provides ETL and a data catalog.",
+            "Amazon Kinesis handles real-time streaming data.",
+            "Amazon QuickSight provides business intelligence dashboards.",
+            "Amazon EMR is a DNS service.",
+            "AWS Lake Formation is a content delivery network."
+          ],
+          answer: [0, 1, 2, 3],
+          explain: "Athena queries S3, Glue provides ETL and catalog, Kinesis handles streaming and QuickSight provides BI dashboards. EMR is big data processing, and Lake Formation governs data lakes."
+        }
+      ]
+    };
+  </script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
